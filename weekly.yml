@@ -1,0 +1,57 @@
+# Every Sunday: pull IXXXIXI's chess.com games, re-scan them with Stockfish 19 and update mydata.js
+# (stats, lines from your games, branch lines, repeat-mistake puzzles, how often each line comes up).
+# Runs on GitHub's free servers; nothing to do on your side. "Run workflow" on the Actions tab runs it now.
+#
+# Security notes:
+# - Actions are pinned to full commit SHAs (a moved tag cannot change what runs). Dependabot proposes updates.
+# - The token is read-only by default; only this one job may push, and only to this repo.
+# - Triggers are schedule + manual only: no pull_request_target, no untrusted input reaches a shell.
+name: Weekly refresh
+on:
+  schedule:
+    - cron: '32 23 * * 0'   # Sunday 23:32 UTC = 6:32 PM New York
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run the pipeline
+        run: |
+          mkdir -p pipeline/site
+          cp openings.js mydata.js pipeline/site/
+          cd pipeline
+          chmod +x run.sh
+          ./run.sh | tee run.log
+          cp site/mydata.js ../mydata.js
+      - name: Check the new data before publishing
+        run: |
+          # mydata.js must still be plain data: refuse to publish anything that is not a module exporting MY and EXTRA.
+          node --input-type=module -e "const m = await import('./mydata.js'); if (typeof m.MY !== 'object' || typeof m.EXTRA !== 'object') process.exit(1);"
+          if grep -qiE '<script|javascript:' mydata.js; then echo "Unexpected markup in mydata.js"; exit 1; fi
+      - name: Publish the new data
+        run: |
+          git config user.name "review-board-bot"
+          git config user.email "review-board-bot@users.noreply.github.com"
+          git add mydata.js
+          if git diff --cached --quiet; then echo "No changes this week."; exit 0; fi
+          git commit -m "Weekly refresh $(date -u +%Y-%m-%d)"
+          git push
+      - name: Summary
+        if: always()
+        run: |
+          grep -E "^(CHANGES|GAPS|FREQ):|lines checked" pipeline/run.log >> "$GITHUB_STEP_SUMMARY" || true

@@ -1,0 +1,9 @@
+# Opens a pull request when a pinned GitHub Action or npm package has an update. Review before merging.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /pipeline
+    schedule: { interval: monthly }

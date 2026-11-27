@@ -1,0 +1,16 @@
+{
+  "name": "IXXXIXI Review Board",
+  "short_name": "Review Board",
+  "description": "Game review, opening drills and stats for IXXXIXI, with Stockfish 19 running on the device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#046274",
+  "theme_color": "#034e5d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
