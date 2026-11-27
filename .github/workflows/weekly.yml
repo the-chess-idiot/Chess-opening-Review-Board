@@ -1,15 +1,7 @@
-# Every Sunday: pull IXXXIXI's chess.com games, re-scan them with Stockfish 19 and update mydata.js
-# (stats, lines from your games, branch lines, repeat-mistake puzzles, how often each line comes up).
-# Runs on GitHub's free servers; nothing to do on your side. "Run workflow" on the Actions tab runs it now.
-#
-# Security notes:
-# - Actions are pinned to full commit SHAs (a moved tag cannot change what runs). Dependabot proposes updates.
-# - The token is read-only by default; only this one job may push, and only to this repo.
-# - Triggers are schedule + manual only: no pull_request_target, no untrusted input reaches a shell.
 name: Weekly refresh
 on:
   schedule:
-    - cron: '32 23 * * 0'   # Sunday 23:32 UTC = 6:32 PM New York
+    - cron: '32 23 * * 0'   # Sunday 6:32 PM New York
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,15 +24,15 @@ jobs:
           python-version: '3.12'
       - name: Run the pipeline
         run: |
-          mkdir -p pipeline/site
-          cp openings.js mydata.js pipeline/site/
-          cd pipeline
+          mkdir -p work/site
+          cp *.mjs *.py run.sh package.json package-lock.json requirements.txt base_starts.json work/
+          cp openings.js mydata.js work/site/
+          cd work
           chmod +x run.sh
           ./run.sh | tee run.log
           cp site/mydata.js ../mydata.js
       - name: Check the new data before publishing
         run: |
-          # mydata.js must still be plain data: refuse to publish anything that is not a module exporting MY and EXTRA.
           node --input-type=module -e "const m = await import('./mydata.js'); if (typeof m.MY !== 'object' || typeof m.EXTRA !== 'object') process.exit(1);"
           if grep -qiE '<script|javascript:' mydata.js; then echo "Unexpected markup in mydata.js"; exit 1; fi
       - name: Publish the new data
@@ -53,5 +45,4 @@ jobs:
           git push
       - name: Summary
         if: always()
-        run: |
-          grep -E "^(CHANGES|GAPS|FREQ):|lines checked" pipeline/run.log >> "$GITHUB_STEP_SUMMARY" || true
+        run: grep -E "^(CHANGES|GAPS|FREQ):|lines checked" work/run.log >> "$GITHUB_STEP_SUMMARY" || true
