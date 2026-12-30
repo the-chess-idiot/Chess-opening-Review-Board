@@ -25,15 +25,37 @@ export const SOURCES = [
   { id: 24, tier: 'A', name: 'Chess.com public API: your games and stats (IXXXIXI)', url: 'https://api.chess.com/pub/player/ixxxixi/stats' },
   { id: 25, tier: 'B', name: 'Soszynski, M. Scandinavian Defence: Winning with 2...Nf6 (MarekMedia, rev. 2023)', url: 'https://masterinchess.com/Media/2024/07/Scandinavian%20Defence%20Winning%20with%202.%20nf6.pdf' },
   { id: 27, tier: 'B', name: 'Chess.com: The Icelandic Gambit by GM Arun and GM Magesh', url: 'https://www.chess.com/article/the-icelandic-gambit-by-arun-and-magesh2' },
-  { id: 28, tier: 'A', name: 'Lichess Masters database: over-the-board games, both players rated 2200+ (about 2.7 million games), queried move by move on Nov 27 2026', url: 'https://lichess.org/analysis#explorer' },
+  { id: 28, tier: 'A', name: 'Lichess Masters database: over-the-board games, both players rated 2200+ (about 2.7 million games), queried move by move on Nov 27 and Dec 27 2026', url: 'https://lichess.org/analysis#explorer' },
   { id: 29, tier: 'A', name: 'lichess-org/chess-openings: ECO codes and standard opening names (open dataset)', url: 'https://github.com/lichess-org/chess-openings' },
   { id: 30, tier: 'A', name: 'Stockfish 19 check of every move of your side (depth 16, depth 20 where a move looked weak) and every puzzle answer', url: 'https://stockfishchess.org/' },
+  {"id":31,"tier":"B","name":"Wikipedia: French Defence","url":"https://en.wikipedia.org/wiki/French_Defence"},
+  {"id":32,"tier":"B","name":"Exeter Chess Club: The French Defence for Beginners II, Key Variations","url":"https://exeterchessclub.org.uk/node/825"},
+  {"id":33,"tier":"B","name":"Wikipedia: Caro-Kann Defence","url":"https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"},
+  {"id":34,"tier":"B","name":"Wikipedia: King's Gambit (Falkbeer Countergambit)","url":"https://en.wikipedia.org/wiki/King%27s_Gambit"},
+  {"id":35,"tier":"B","name":"Wikipedia: Elephant Gambit","url":"https://en.wikipedia.org/wiki/Elephant_Gambit"},
+  {"id":36,"tier":"B","name":"Wikipedia: Nimzowitsch Defence","url":"https://en.wikipedia.org/wiki/Nimzowitsch_Defence"},
+  {"id":37,"tier":"B","name":"Wikipedia: Alekhine's Defence","url":"https://en.wikipedia.org/wiki/Alekhine%27s_Defence"},
+  {"id":38,"tier":"B","name":"Wikipedia: Richter-Veresov Attack","url":"https://en.wikipedia.org/wiki/Richter%E2%80%93Veresov_Attack"},
+  { id: 39, tier: 'B', name: "Wikipedia: Vienna Game", url: 'https://en.wikipedia.org/wiki/Vienna_Game' },
+  { id: 40, tier: 'C', name: "Chessreps: Vienna Gambit", url: 'https://chessreps.com/opening/vienna-gambit' },
+  { id: 41, tier: 'B', name: "Wikipedia: Dutch Defence", url: 'https://en.wikipedia.org/wiki/Dutch_Defence' },
+  { id: 42, tier: 'B', name: "Chess.com: Dutch Defense", url: 'https://www.chess.com/openings/Dutch-Defense' },
 ];
 
 export const OPENINGS = [
   // =========================================================================================== ENGLISH
   {
     id: 'english', name: 'English Opening', short: '1.c4', side: 'w',
+    points: [
+      "You fight for d5 with a wing pawn, so your center stays flexible.",
+      "Your setup hardly changes: Nc3, g3, Bg2, then castle.",
+      "You choose the structure, and can steer into Queen's Gambit or Catalan positions.",
+      "The g2 bishop is your best piece. Many plans open its diagonal.",
+      "The cost is a slower start, so watch for Black taking the center with ...d5."],
+    tactics: [
+      {"name":"Uncovering the g2 bishop","text":"Moving the f3 knight with a threat opens the long diagonal toward b7. Look for it when b7 has no defender.","pgn":"1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. g3 d5 5. cxd5 Nxd5 6. Bg2 Be6 7. O-O Be7 8. d4"},
+      {"name":"Queen check on a4","text":"After ...dxc4, the check on a4 often wins the pawn back at once.","pgn":"1. c4 e6 2. Nf3 d5 3. g3 dxc4 4. Qa4+"},
+      {"name":"The center fork","text":"When Black's bishop is on c5, take on e5 with the knight. After Black takes back, d4 forks the bishop and knight and you win the piece back with a better center.","pgn":"1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. e3 Bc5 5. Nxe5 Nxe5 6. d4","win":"w"}],
     blurb: 'A flank opening. White fights for d5 from the side and keeps the center flexible. Black\'s main replies: 1...e5 (Reversed Sicilian), 1...c5 (Symmetrical), 1...Nf6 (Anglo-Indian), and 1...e6, 1...c6, 1...f5, 1...d5 or 1...b6.',
     plans: {
       you: ['Control d5 with Nc3, Bg2 and the c4 pawn.', 'Fianchetto (g3, Bg2) and castle short.', 'Gain queenside space with a3, Rb1 and b4, or play d3 and e4 (Botvinnik setup).', 'Transpose when it suits you: many lines turn into Queen\'s Gambit, Catalan or King\'s Indian structures.'],
@@ -129,6 +151,16 @@ export const OPENINGS = [
   // ===================================================================================== SCANDINAVIAN (MODERN 2...Nf6)
   {
     id: 'scandi', name: 'Scandinavian Defense: Modern (2...Nf6)', short: '1.e4 d5 2.exd5 Nf6', side: 'b',
+    points: [
+      "You decide the opening on move one, so there is little for White to choose.",
+      "With 2...Nf6 you avoid losing time with the queen.",
+      "Your pieces get out quickly: ...Bg4 or ...Bf5, ...Nc6 and often long castling.",
+      "The Portuguese and Icelandic gambits give real attacking chances.",
+      "The cost: White has more space after d4 and c4, so you must hit d4."],
+    tactics: [
+      {"name":"Loose g2 pawn","text":"With the light bishops traded, your queen on d5 looks at g2. If the defender leaves, take it.","pgn":"1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. Be2 Bxe2 5. Nxe2 Qxd5 6. Nbc3 Qxg2","win":"b","line":"scz-wuss"},
+      {"name":"Knight takes g4","text":"When White has pushed f3 and g4, giving a knight on g4 opens the check on h4.","pgn":"1. e4 d5 2. exd5 Nf6 3. d4 Bg4 4. f3 Bf5 5. c4 e6 6. g4 Nxg4 7. fxg4 Qh4+","win":"b","line":"scz-banker"},
+      {"name":"Jump to b4","text":"With White's queen on b7, a knight jump to b4 threatens a fork on c2.","pgn":"1. e4 d5 2. exd5 Nf6 3. c4 c6 4. d4 cxd5 5. Nc3 Nc6 6. Nf3 Bg4 7. cxd5 Nxd5 8. Qb3 Bxf3 9. Qxb7 Ndb4","win":"b","line":"scz-panov"}],
     blurb: 'Black challenges e4 and, after 2.exd5, recaptures with the knight instead of the queen (2...Nf6), so White cannot gain time with Nc3. Includes the Portuguese Gambit (3.d4 Bg4), the Icelandic Gambit (3.c4 e6), and answers to 3.Bb5+, 3.Nf3 and 3.Nc3. White can also avoid it with 2.e5, 2.Nc3 or the 2.d4 gambit.',
     plans: {
       you: ['Recapture on d5 with the knight, not the queen: your queen stays safe at home.', 'After 3.d4 choose: solid with ...Nxd5 and ...Bf5, or sharp with the Portuguese 3...Bg4.', 'In the gambits (Portuguese, Icelandic) develop fast, castle long, and use the open e- and d-files against the white king.', 'Aim pieces at d4 (...Nc6, ...Bg4, ...Bg7) and at c2 (...Bf5, ...Nb4).'],
@@ -236,6 +268,16 @@ export const OPENINGS = [
   // ====================================================================================== 1.d4 d5
   {
     id: 'd4d5', name: "Queen's Pawn: 1.d4 d5", short: '1.d4 d5', side: 'w',
+    points: [
+      "Both sides get a solid center, so games are decided by plans more than quick tricks.",
+      "With 2.c4 you offer a wing pawn to pull Black away from the center.",
+      "The London and Colle give you one setup against almost everything.",
+      "Knowing both sides helps, since you meet these positions as White and Black.",
+      "Watch the c8 bishop when you play Black. Shutting it in with ...e6 is the usual price."],
+    tactics: [
+      {"name":"Elephant Trap","text":"White wins a pawn on d5 and loses a piece, because Black gives up the queen and gets it back with check.","pgn":"1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 5. cxd5 exd5 6. Nxd5 Nxd5 7. Bxd8 Bb4+","win":"b","line":"qg-elephant"},
+      {"name":"Lasker Trap","text":"In the Albin, a pawn that reaches f2 can promote to a knight with check.","pgn":"1. d4 d5 2. c4 e5 3. dxe5 d4 4. e3 Bb4+ 5. Bd2 dxe3 6. Bxb4 exf2+ 7. Ke2 fxg1=N+","win":"b","line":"qg-lasker-trap"},
+      {"name":"Punishing ...b5","text":"If Black guards the c4 pawn with ...b5, break with a4 and swing the queen to f3.","pgn":"1. d4 d5 2. c4 dxc4 3. e3 b5 4. a4 c6 5. axb5 cxb5 6. Qf3","win":"w","line":"qg-salvio"}],
     blurb: "Closed games. After 2.c4 Black chooses the QGD (2...e6), Slav (2...c6), QGA (2...dxc4) or a sideline (Albin, Chigorin, Baltic, Marshall, Austrian). White can also skip c4 with the London, Colle, Jobava or the Blackmar-Diemer Gambit.",
     plans: {
       you: ['As White: develop, castle, then aim for c4 pressure, the e4 break (Colle, Catalan), the minority attack (Carlsbad) or a kingside attack (London, Colle).', 'As Black: support d5 with ...e6 or ...c6, free the light bishop, and break with ...c5 or ...e5 at the right moment.'],
@@ -391,6 +433,467 @@ export const OPENINGS = [
         pgn: `1. d4 d5 2. e4 dxe4 3. Nc3 e5 4. Nxe4 exd4 5. Bb5+ c6 6. Bc4 Be6 7. Qe2 Bxc4 {A blunder.} 8. Nf6# {Double check from the knight and the queen on the e-file: mate.}` },
     ],
   },
+  // =========================================================================================== VIENNA
+  {
+    id: 'vienna', name: "Vienna Game", short: "1.e4 e5 2.Nc3", side: 'w',
+    blurb: "A knight first, then f4. A safer King's Gambit with real attacking chances.",
+    points: ["You keep the f-pawn free, so f4 comes with e4 already protected.", "Black needs to know 3...d5. Other natural moves are worse.", "After castling your rook is on an open f-file.", "Your bishop and queen aim at f7 and h7."],
+    plans: { you: ["Play f4 when Black has a knight on f6.", "Castle short and attack down the f-file."], opp: ["Strike with ...d5 at once.", "Trade the knight on e4 or c3 to slow the attack."] },
+    mistakes: ["Forgetting about ...Qh4+ after the f-pawn has moved.", "Playing f4 against 2...Nc6, where e5 has no knight to chase.", "Taking on d5 instead of e5 after 3...d5."],
+    src: [39, 40], checked: 'Dec 28, 2026',
+    lines: [
+      {"id": "vi-main", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "3...d5 4.fxe5 Nxe4 5.Nf3 Be7", "as": "w", "src": [39, 40], "summary": "The best defense for Black. About equal, with easy moves for you.", "pgn": "1. e4 e5 2. Nc3 {Keeps the f-pawn free.} Nf6 3. f4 d5 {The best answer.} 4. fxe5 Nxe4 5. Nf3 {Stops a queen check on h4.} Be7 6. d4 O-O 7. Bd3 {Hits the knight and looks at h7.} f5 8. exf6 {Take in passing.} Nxf6 9. O-O"},
+      {"id": "vi-bg4", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "5...Bg4: ask with the queen", "as": "w", "src": [39], "summary": "Break the pin and question the knight on e4.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 Nxe4 5. Nf3 Bg4 6. Qe2 {Attacks the knight and steps out of the pin.} Nxc3 7. dxc3 {Opens the c1 bishop.} Be7 8. Bf4"},
+      {"id": "vi-nc6", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "5...Nc6: pin with Bb5", "as": "w", "src": [39], "summary": "Put pressure on the knight that attacks e5.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 Nxe4 5. Nf3 Nc6 6. Bb5 {Pins the knight.} Be7 7. O-O O-O 8. d3 {Ask the e4 knight to leave.}"},
+      {"id": "vi-bc5", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "5...Bc5: push d4", "as": "w", "src": [39], "summary": "Gain time on the bishop.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 Nxe4 5. Nf3 Bc5 6. d4 {Hits the bishop.} Bb4 7. Bd2 {Breaks the pin.}"},
+      {"id": "vi-exf4", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "3...exf4: chase the knight", "as": "w", "src": [39, 40], "summary": "The most common mistake. Engine check: clearly better for you.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 {The knight has no good square.} Ng8 5. Nf3 {Stops ...Qh4+.} d6 6. d4 dxe5 7. Qe2 {Pins the e5 pawn.} Be7 8. Qxe5"},
+      {"id": "vi-qe7", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "3...exf4 4.e5 Qe7", "as": "w", "src": [39], "summary": "Black pins your pawn for a moment. Engine check: winning for you.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 Qe7 5. Qe2 {Now e5 is really a threat.} Ng8 6. Nf3 Nc6 7. d4 d5 8. Nxd5 {Hits the queen and c7.} Qd8 9. Qe4"},
+      {"id": "vi-d6", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "3...d6: calm development", "as": "w", "src": [39, 40], "summary": "Black stays solid. You have more space. Engine check: a little better for you.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 d6 4. Nf3 Nc6 5. Bb5 {Pin.} Bd7 6. d3 {Everything is protected. Castle next.}"},
+      {"id": "vi-knc6", "group": "Vienna Gambit (2...Nf6 3.f4)", "name": "3...Nc6: roll the center", "as": "w", "src": [39, 40], "summary": "Each pawn push hits a knight. Engine check: clearly better for you.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4 Nc6 4. fxe5 {Take.} Nxe5 5. d4 {Push with tempo.} Ng6 6. e5 {And again.} Ng8 7. Nf3"},
+      {"id": "vi-2nc6", "group": "Other second moves", "name": "2...Nc6 3.Bc4 Nf6", "as": "w", "src": [39], "summary": "Calm play. The gambit has less point without a knight on f6 to chase.", "pgn": "1. e4 e5 2. Nc3 Nc6 3. Bc4 Nf6 4. d3 Bb4 5. Nf3 d6 6. O-O"},
+      {"id": "vi-qg4", "group": "Other second moves", "name": "2...Nc6 3.Bc4 Bc5 4.Qg4", "as": "w", "src": [39], "summary": "Attack g7 early. Black has to weaken the kingside.", "pgn": "1. e4 e5 2. Nc3 Nc6 3. Bc4 Bc5 4. Qg4 {Hits g7.} g6 5. Qf3 {Now f7.} Nf6 6. Nge2 d6 7. d3"},
+      {"id": "vi-2bc5", "group": "Other second moves", "name": "2...Bc5 3.Nf3", "as": "w", "src": [39], "summary": "Develop and open the center.", "pgn": "1. e4 e5 2. Nc3 Bc5 3. Nf3 d6 4. d4 exd4 5. Nxd4 Nf6 6. Bg5"},
+      {"id": "vi-fd", "group": "3.Bc4 systems", "name": "Frankenstein-Dracula: 3...Nxe4 4.Qh5", "as": "w", "src": [39], "summary": "The wild line. You win a rook and Black gets an attack. Learn it only for fun.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4 4. Qh5 {Threatens mate on f7.} Nd6 5. Bb3 Nc6 6. Nb5 {Going for c7.} g6 7. Qf3 f5 8. Qd5 {Mate threat again.} Qe7 9. Nxc7+ Kd8 10. Nxa8 b6 {Black plans ...Bb7 and attacks for the rook.}"},
+      {"id": "vi-fd-safe", "group": "3.Bc4 systems", "name": "3...Nxe4 4.Qh5 Nd6 5.Qxe5+", "as": "w", "src": [39], "summary": "The safe version. Win the pawn back and trade queens.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4 4. Qh5 Nd6 5. Qxe5+ {Takes the pawn back.} Qe7 6. Qxe7+ Bxe7 7. Bb3"},
+      {"id": "vi-g3", "group": "Quiet: 3.g3", "name": "3.g3 d5", "as": "w", "src": [39], "summary": "Bishop to g2, like your English.", "pgn": "1. e4 e5 2. Nc3 Nf6 3. g3 d5 4. exd5 Nxd5 5. Bg2 Nxc3 6. bxc3 Nc6 7. Nf3"}
+    ]
+  },
+  // =========================================================================================== DUTCH
+  {
+    id: 'dutch', name: "Dutch Defense", short: "1.d4 f5", side: 'b',
+    blurb: "Claim e4 with a side pawn and play for a kingside attack. Risky, but never dull.",
+    points: ["You control e4 from move one.", "You play for a win: the two sides attack in different places.", "The Stonewall gives you one plan for most games.", "The price is a weak diagonal from e8 to h5."],
+    plans: { you: ["Build a wall on the light squares or a bishop on g7, castle, then attack.", "Put a knight on e4."], opp: ["Open the center with e4.", "Trade your dark-squared bishop with Ba3."] },
+    mistakes: ["Chasing a bishop on g5 with ...h6 and ...g5.", "Leaving h5 open to a queen check.", "Attacking before the king is castled."],
+    src: [41, 42], checked: 'Dec 28, 2026',
+    lines: [
+      {"id": "du-stone", "group": "Stonewall", "name": "Stonewall against g3", "as": "b", "src": [41, 42], "summary": "Pawns on f5, e6, d5 and c6. The same plan every game.", "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 d5 {The wall.} 5. Nf3 c6 6. O-O Bd6 {Points at the king.} 7. b3 Qe7 {Stops Ba3.} 8. Ne5 O-O 9. Nd2 a5"},
+      {"id": "du-nf3", "group": "Stonewall", "name": "Stonewall against the quiet set-up", "as": "b", "src": [41, 42], "summary": "White keeps the bishop on d3. Build the same wall.", "pgn": "1. d4 f5 2. Nf3 Nf6 3. e3 e6 4. Bd3 d5 5. O-O Bd6 6. c4 c6 7. Nc3 O-O"},
+      {"id": "du-len", "group": "Leningrad and Classical", "name": "Leningrad", "as": "b", "src": [41, 42], "summary": "Your bishop goes to g7 and you play for ...e5. Engine check: White is a bit better.", "pgn": "1. d4 f5 2. g3 Nf6 3. Bg2 g6 4. Nf3 Bg7 5. O-O O-O 6. c4 d6 7. Nc3 Qe8 {Prepares ...e5.} 8. d5 a5"},
+      {"id": "du-class", "group": "Leningrad and Classical", "name": "Classical", "as": "b", "src": [41, 42], "summary": "Pawns on e6 and d6, knight to e4. Engine check: White is a bit better.", "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d6 7. Nc3 a5 {Stops b4.} 8. b3 Ne4"},
+      {"id": "du-london", "group": "Second-move sidelines", "name": "London set-up: 2.Bf4", "as": "b", "src": [41, 42], "summary": "Develop normally and get ready for ...e5. Engine check: White is a bit better.", "pgn": "1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. O-O d6 7. h3 Nc6"},
+      {"id": "du-hop", "group": "Second-move sidelines", "name": "Hopton Attack: 2.Bg5 g6", "as": "b", "src": [41, 42], "summary": "Do not chase the bishop with pawns.", "pgn": "1. d4 f5 2. Bg5 g6 {Covers h5 and makes room for the bishop.} 3. Nc3 Bg7 4. e4 fxe4 5. Nxe4 d5 6. Nc5 b6"},
+      {"id": "du-raph", "group": "Second-move sidelines", "name": "Raphael: 2.Nc3 Nf6 3.Bg5", "as": "b", "src": [41], "summary": "Take back with the e-pawn and develop.", "pgn": "1. d4 f5 2. Nc3 Nf6 3. Bg5 d5 4. Bxf6 exf6 {Opens your f8 bishop.} 5. e3 Be6 6. Bd3 Nc6"},
+      {"id": "du-korch", "group": "Second-move sidelines", "name": "2.h3 and 3.g4", "as": "b", "src": [41], "summary": "White wants the g-file. Answer in the center. Engine check: good for you.", "pgn": "1. d4 f5 2. h3 Nf6 3. g4 d5 {Do not take on g4.} 4. g5 Ne4 5. Nf3 e6"},
+      {"id": "du-krej", "group": "Second-move sidelines", "name": "Krejcik Gambit: 2.g4", "as": "b", "src": [41], "summary": "Give the pawn back by developing.", "pgn": "1. d4 f5 2. g4 d5 {Solid.} 3. gxf5 Bxf5"},
+      {"id": "du-staun", "group": "Staunton Gambit (2.e4)", "name": "4.Bg5 Nc6", "as": "b", "src": [41, 42], "summary": "Take the pawn and hit back with your knights.", "pgn": "1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 {Guards e4 and h5.} 4. Bg5 Nc6 5. d5 Ne5 6. Qd4 Nf7 7. Bxf6 exf6 8. Nxe4 f5"},
+      {"id": "du-staun-f3", "group": "Staunton Gambit (2.e4)", "name": "4.f3 d5", "as": "b", "src": [41], "summary": "White offers a real gambit. Hold the center.", "pgn": "1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. f3 d5 5. fxe4 dxe4 6. Bg5 Bf5 {Guards the pawn.} 7. Bc4 Nc6"}
+    ]
+  },
+  // ===== French Defense
+  { id: "french",
+    name: "French Defense",
+    short: "1.e4 e6 2.d4 d5",
+    side: "b",
+    blurb: "Black lets White take the center, then attacks it with ...d5 and ...c5. Solid and full of counterplay, but the bishop on c8 needs a plan.",
+    points: [
+      "You get the same pawn structure almost every game, so plans matter more than memory.",
+      "Your target is clear: hit d4 with ...c5, ...Nc6 and ...Qb6 until White has to defend.",
+      "White has more space on the kingside, so expect an attack there. Your play is on the queenside and in the center.",
+      "The c8 bishop is your problem piece. Trade it with ...b6 and ...Ba6, or bring it out with ...Bd7 and ...Bb5.",
+      "When White's pawn is on e5, the break ...f6 opens the game for your pieces."],
+    tactics: [
+      {"name":"The Bb5+ trick in the Advance","text":"White leaves d4 open on purpose. If your queen takes on d4 too early, the check on b5 wins it. Play ...Bd7 first.","pgn":"1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Nxd4 8. Nxd4 Qxd4 9. Bb5+","win":"w","line":"frz-bb5"},
+      {"name":"Greek gift: Bxh7+","text":"With your knight gone from f6, White can give the bishop on h7 for a queen and knight attack. Look for it before you castle.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. Nf3 Be7 6. Bd3 O-O 7. h4 c5 8. Bxh7+","win":"w","line":"frz-greek"},
+      {"name":"Fork on h4","text":"Take on e5 first. When White takes back, the queen check on h4 hits the king and the loose knight on d4.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. f4 c5 6. Nf3 Nc6 7. Be2 cxd4 8. Nxd4 Ndxe5 9. fxe5 Qh4+","win":"b","line":"frz-h4"},
+      {"name":"Nb5 jump","text":"After the dark bishops are traded, a White knight on b5 eyes c7 and d6. Castle before you play ...c5.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7 6. Bxe7 Qxe7 7. f4 c5 8. Nb5","win":"w"}],
+    plans: {"you":["Play ...c5 early and add pressure on d4 with ...Nc6 and ...Qb6.","Find a job for the c8 bishop before the endgame.","Break with ...f6 once you are developed."],"opp":["Use the kingside space: Qg4, h4-h5 or f4-f5.","Keep the e5 and d4 chain protected with c3 and Nf3."]},
+    mistakes: [
+      "Taking on d4 with the knight before stopping Bb5+.",
+      "Castling into a Bxh7+ attack.",
+      "Leaving the c8 bishop shut in for the whole game.",
+      "Waiting too long to play ...c5."],
+    src: [31,32,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"fr-adv-a3","group":"Advance (3.e5)","name":"5.Nf3 Qb6 6.a3 c4","as":"b","src":[31,32,28,29,30],"summary":"White prepares b4, so Black locks the queenside.","pgn":"1. e4 e6 2. d4 d5 {Hit e4 right away.} 3. e5 {White grabs space.} c5 {Attack the base of the chain, d4.} 4. c3 Nc6 5. Nf3 Qb6 {Pressure on d4 and b2.} 6. a3 {Plans b4.} c4 {Stops b4 and takes the b3 square.} 7. Nbd2 Na5 {The knight heads for b3.} 8. Be2 Bd7","check":{"md":16,"n":535,"plies":16,"eco":"C02","ecoName":"French Defense: Advance Variation, Main Line","eng":"ok"}},
+      {"id":"fr-adv-be2","group":"Advance (3.e5)","name":"6.Be2 cxd4 7.cxd4 Nh6","as":"b","src":[31,32,28,29,30],"summary":"The calm setup. Your knight goes to f5 to hit d4.","pgn":"1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nh6 {On its way to f5, where it attacks d4.} 8. Nc3 Nf5 9. Na4 Qa5+","check":{"md":18,"n":152,"plies":18,"eco":"C02","ecoName":"French Defense: Advance Variation, Paulsen Attack","eng":"ok"}},
+      {"id":"fr-milner","group":"Advance (3.e5)","name":"Milner-Barry Gambit: 6.Bd3","as":"b","src":[31,32,28,29,30],"summary":"White offers the d4 pawn for fast development. Play ...Bd7 first, then take.","pgn":"1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Bd7 {Stops the Bb5+ trick.} 8. O-O Nxd4 {Now the pawn is safe to take.} 9. Nxd4 Qxd4 10. Nc3 a6 {Keeps the knight out of b5.}","check":{"md":20,"n":195,"plies":20,"eco":"C02","ecoName":"French Defense: Advance Variation, Milner-Barry Gambit, Main Line","eng":"ok"}},
+      {"id":"fr-win-pp","group":"Winawer (3.Nc3 Bb4)","name":"Poisoned Pawn: 7.Qg4 Qc7","as":"b","src":[31,32,28,29,30],"summary":"The sharpest French line. White takes the kingside pawns and Black takes the center.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Bb4 {Pins the knight and renews the threat to e4.} 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 {Goes for g7.} Qc7 {Let it go and aim at c3.} 8. Qxg7 Rg8 9. Qxh7 cxd4 10. Ne2 Nbc6","check":{"md":20,"n":1855,"plies":20,"eco":"C18","ecoName":"French Defense: Winawer Variation, Poisoned Pawn Variation, Main Line","eng":"ok"}},
+      {"id":"fr-win-pos","group":"Winawer (3.Nc3 Bb4)","name":"Positional: 7.Nf3 Bd7","as":"b","src":[31,32,28,29,30],"summary":"White skips Qg4. Black develops and works against the doubled c-pawns.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Nf3 Bd7 {The bishop can go to a4 or c6.} 8. a4 Qa5 {Hits c3 and a4.} 9. Bd2 Nbc6","check":{"md":18,"n":189,"plies":18,"eco":"C19","ecoName":"French Defense: Winawer Variation, Positional Variation","eng":"ok"}},
+      {"id":"fr-steinitz","group":"Classical (3.Nc3 Nf6)","name":"Steinitz: 4.e5 Nfd7 5.f4","as":"b","src":[31,32,28,29,30],"summary":"White builds a big center and Black chips at it with ...c5.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 {Asks e4 what it wants to do.} 4. e5 Nfd7 5. f4 c5 6. Nf3 Nc6 7. Be3 cxd4 8. Nxd4 Bc5 {Every piece looks at d4.}","check":{"md":16,"n":2550,"plies":16,"eco":"C11","ecoName":"French Defense: Steinitz Variation, Boleslavsky Variation","eng":"ok"}},
+      {"id":"fr-classical","group":"Classical (3.Nc3 Nf6)","name":"4.Bg5 Be7 5.e5 Nfd7 6.Bxe7","as":"b","src":[31,32,28,29,30],"summary":"The old main line. Castle first, then play ...c5.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 {Pins the knight.} Be7 5. e5 Nfd7 6. Bxe7 Qxe7 7. f4 O-O {Castle before ...c5, because 7...c5 allows 8.Nb5.} 8. Nf3 c5 9. Qd2 Nc6","check":{"md":18,"n":458,"plies":18,"eco":"C14","ecoName":"French Defense: Classical Variation, Steinitz Variation","eng":"ok"}},
+      {"id":"fr-chatard","group":"Classical (3.Nc3 Nf6)","name":"Alekhine-Chatard: 6.h4 h6","as":"b","src":[31,32,28,29,30],"summary":"White offers a pawn to open the h-file. You do not have to take it.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Be7 5. e5 Nfd7 6. h4 {Offers a pawn for the h-file.} h6 {Declines and asks the bishop to decide.} 7. Be3 c5 8. Qg4 Kf8","check":{"md":16,"n":32,"plies":16,"eco":"C13","ecoName":"French Defense: Alekhine-Chatard Attack","eng":"ok"}},
+      {"id":"fr-macc","group":"Classical (3.Nc3 Nf6)","name":"MacCutcheon: 4.Bg5 Bb4","as":"b","src":[31,32,28,29,30],"summary":"A counterattack instead of breaking the pin.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Bb4 {Counterattack.} 5. e5 h6 6. Bd2 Bxc3 7. bxc3 Ne4 8. Qg4 g6 9. Bd3 Nxd2 10. Kxd2 c5 {White's king is stuck in the middle.}","check":{"md":20,"n":763,"plies":20,"eco":"C12","ecoName":"French Defense: McCutcheon Variation, Lasker Variation","eng":"ok"}},
+      {"id":"fr-burn","group":"Classical (3.Nc3 Nf6)","name":"Burn: 4.Bg5 dxe4 5.Nxe4 Be7","as":"b","src":[31,32,28,29,30],"summary":"A solid way to give up the center and develop easily.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 dxe4 5. Nxe4 Be7 6. Bxf6 Bxf6 {You have the bishop pair.} 7. Nf3 O-O 8. Qd2 Nd7","check":{"md":16,"n":176,"plies":16,"eco":"C13","ecoName":"French Defense: Classical Variation, Burn Variation, Main Line","eng":"ok"}},
+      {"id":"fr-rubin","group":"Rubinstein (3...dxe4)","name":"4.Nxe4 Nd7 5.Nf3 Ngf6","as":"b","src":[31,32,28,29,30],"summary":"The easiest French to learn. It works against both 3.Nc3 and 3.Nd2.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 {Supports ...Ngf6.} 5. Nf3 Ngf6 6. Nxf6+ Nxf6 7. Bd3 c5 {The freeing break.} 8. dxc5 Bxc5","check":{"md":16,"n":432,"plies":16,"eco":"C10","ecoName":"French Defense: Rubinstein Variation, Blackburne Defense","eng":"ok"}},
+      {"id":"fr-tar-open","group":"Tarrasch (3.Nd2)","name":"3...c5 4.exd5 exd5","as":"b","src":[31,32,28,29,30],"summary":"You accept an isolated d-pawn and get free piece play.","pgn":"1. e4 e6 2. d4 d5 3. Nd2 {Avoids the ...Bb4 pin.} c5 4. exd5 exd5 5. Ngf3 Nc6 6. Bb5 Bd6 7. dxc5 Bxc5 8. O-O Nge7 9. Nb3 Bd6","check":{"md":18,"n":1179,"plies":18,"eco":"C09","ecoName":"French Defense: Tarrasch Variation, Open System, Main Line","eng":"ok"}},
+      {"id":"fr-tar-closed","group":"Tarrasch (3.Nd2)","name":"3...Nf6 4.e5 Nfd7 5.Bd3 c5","as":"b","src":[31,32,28,29,30],"summary":"Break the chain from both ends with ...c5 and ...f6.","pgn":"1. e4 e6 2. d4 d5 3. Nd2 Nf6 4. e5 Nfd7 5. Bd3 c5 6. c3 Nc6 7. Ne2 cxd4 8. cxd4 f6 {The second break.} 9. exf6 Nxf6 10. O-O Bd6","check":{"md":20,"n":1770,"plies":20,"eco":"C06","ecoName":"French Defense: Tarrasch Variation, Closed Variation, Main Line","eng":"ok"}},
+      {"id":"fr-exch","group":"Exchange and rare 3rd moves","name":"Exchange: 3.exd5 exd5","as":"b","src":[31,32,28,29,30],"summary":"An even position. Your c8 bishop is free, so just develop.","pgn":"1. e4 e6 2. d4 d5 3. exd5 exd5 {The problem bishop is free now.} 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. Bg5 Bg4","check":{"md":14,"n":341,"plies":14,"eco":"C01","ecoName":"French Defense: Exchange Variation","eng":"ok"}},
+      {"id":"fr-monte","group":"Exchange and rare 3rd moves","name":"Monte Carlo: 3.exd5 exd5 4.c4","as":"b","src":[31,32,28,29,30],"summary":"White takes on an isolated pawn for activity.","pgn":"1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 Nf6 5. Nc3 Be7 6. Nf3 O-O 7. Be2 dxc4 8. Bxc4 Nbd7 {Head for b6 and block d5.}","check":{"md":16,"n":58,"plies":16,"eco":"C01","ecoName":"French Defense: Exchange Variation, Monte Carlo Variation","eng":"ok"}},
+      {"id":"fr-bd3","group":"Exchange and rare 3rd moves","name":"Schlechter: 3.Bd3","as":"b","src":[31,32,28,29,30],"summary":"You gain time on the bishop.","pgn":"1. e4 e6 2. d4 d5 3. Bd3 dxe4 4. Bxe4 Nf6 {Gains a move.} 5. Bf3 c5 6. Ne2 Nc6","check":{"md":12,"n":449,"plies":12,"eco":"C00","ecoName":"French Defense: Schlechter Variation","eng":"ok"}},
+      {"id":"fr-alapin","group":"Exchange and rare 3rd moves","name":"Alapin Gambit: 3.Be3","as":"b","src":[31,32,28,29,30],"summary":"Take the pawn and develop.","pgn":"1. e4 e6 2. d4 d5 3. Be3 dxe4 4. Nd2 Nf6 5. f3 exf3 6. Ngxf3 Be7 7. Bd3 b6","check":{"md":9,"n":11,"plies":14,"eco":"C00","ecoName":"French Defense: Alapin Gambit","eng":"ok"}},
+      {"id":"fr-diemer","group":"Exchange and rare 3rd moves","name":"Diemer-Duhm: 3.c4","as":"b","src":[31,32,28,29,30],"summary":"Take on e4 and pin the c3 knight. Engine check: Black is better by about 1.5.","pgn":"1. e4 e6 2. d4 d5 3. c4 dxe4 4. Nc3 Nf6 5. f3 Bb4 6. a3 Bxc3+ 7. bxc3 c5 {Hits the center while White is undeveloped.}","check":{"md":8,"n":6,"plies":14,"eco":"C00","ecoName":"French Defense: Diemer-Duhm Gambit Accepted","eng":"ok"}},
+      {"id":"fr-kia","group":"White avoids 2.d4","name":"King's Indian Attack: 2.d3 d5 3.Nd2","as":"b","src":[31,32,28,29,30],"summary":"White attacks on the kingside, so race on the queenside with ...b5.","pgn":"1. e4 e6 2. d3 d5 3. Nd2 Nf6 4. Ngf3 c5 5. g3 Nc6 6. Bg2 Be7 7. O-O O-O 8. Re1 b5 {Start the queenside race at once.}","check":{"md":16,"n":1149,"plies":16,"eco":"A08","ecoName":"King's Indian Attack: Sicilian Variation","eng":"ok"}},
+      {"id":"fr-2knights","group":"White avoids 2.d4","name":"Two Knights: 2.Nf3 d5 3.Nc3","as":"b","src":[31,32,28,29,30],"summary":"Usually becomes a Steinitz without f4.","pgn":"1. e4 e6 2. Nf3 d5 3. Nc3 Nf6 4. e5 Nfd7 5. d4 c5 6. dxc5 Nc6 7. Bf4 Bxc5","check":{"md":14,"n":543,"plies":14,"eco":"C00","ecoName":"French Defense: Two Knights Variation","eng":"ok"}},
+      {"id":"fr-wing","group":"White avoids 2.d4","name":"Wing Gambit: 2.Nf3 d5 3.e5 c5 4.b4","as":"b","src":[31,32,28,29,30],"summary":"Take the pawn, then return to safety.","pgn":"1. e4 e6 2. Nf3 d5 3. e5 c5 4. b4 cxb4 5. a3 Nc6 6. axb4 Bxb4 7. c3 Be7 8. d4 Nh6","check":{"md":16,"n":18,"plies":16,"eco":"C00","ecoName":"French Defense: Wing Gambit","eng":"ok"}},
+      {"id":"fr-pelikan","group":"White avoids 2.d4","name":"Pelikan: 2.Nc3 d5 3.f4","as":"b","src":[31,32,28,29,30],"summary":"Meet it like a Steinitz.","pgn":"1. e4 e6 2. Nc3 d5 3. f4 Nf6 4. e5 Nfd7 5. Nf3 c5 6. g3 Nc6 7. Bg2 Be7","check":{"md":14,"n":82,"plies":14,"eco":"C00","ecoName":"French Defense: Pelikan Variation","eng":"ok"}},
+      {"id":"fr-reti","group":"White avoids 2.d4","name":"Horwitz / Reti Gambit: 2.b3 d5 3.Bb2","as":"b","src":[31,32,28,29,30],"summary":"Take the pawn and keep developing.","pgn":"1. e4 e6 2. b3 d5 3. Bb2 dxe4 4. Nc3 Nf6 5. Qe2 Bb4 6. O-O-O Qe7","check":{"md":12,"n":37,"plies":12,"eco":"C00","ecoName":"French Defense: Horwitz Attack, Papa-Ticulat Gambit","eng":"ok"}},
+      {"id":"fr-labour","group":"White avoids 2.d4","name":"La Bourdonnais: 2.f4 d5 3.e5","as":"b","src":[31,32,28,29,30],"summary":"An Advance French where White's f-pawn gets in the way.","pgn":"1. e4 e6 2. f4 d5 3. e5 c5 4. Nf3 Nc6 5. c3 Nge7 6. Na3 Nf5","check":{"md":12,"n":34,"plies":12,"eco":"C00","ecoName":"French Defense: La Bourdonnais Variation","eng":"ok"}},
+      {"id":"fr-steiner","group":"White avoids 2.d4","name":"Steiner: 2.c4 d5","as":"b","src":[31,32,28,29,30],"summary":"Trade, then win the d5 square with pieces.","pgn":"1. e4 e6 2. c4 d5 3. cxd5 exd5 4. exd5 Nf6 5. Nc3 Nxd5 6. Nf3 Nc6","check":{"md":12,"n":12,"plies":12,"eco":"C00","ecoName":"French Defense: Steiner Variation","eng":"ok"}},
+      {"id":"frz-bb5","group":"Puzzles","name":"Puzzle: the Bb5+ trick (White to move)","as":"w","src":[31,32,28,29,30],"kind":"puzzle","puzzleAt":16,"summary":"See it from White's side so you never fall for it.","hint":"Which check attacks the king and uncovers your queen?","pgn":"1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 cxd4 7. cxd4 Nxd4 8. Nxd4 Qxd4 9. Bb5+ {The queen on d1 now attacks the queen on d4.} Bd7 10. Qxd4","check":{"md":13,"n":267,"plies":19,"eco":"C02","ecoName":"French Defense: Advance Variation, Milner-Barry Gambit","eng":"ok"}},
+      {"id":"frz-h4","group":"Puzzles","name":"Puzzle: win a pawn in the Steinitz (Black to move)","as":"b","src":[31,32,28,29,30],"kind":"puzzle","puzzleAt":15,"summary":"White's knight on d4 is only guarded once.","hint":"Take something, then find a queen check.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. f4 c5 6. Nf3 Nc6 7. Be2 cxd4 8. Nxd4 Ndxe5 9. fxe5 Qh4+ {Check, and d4 is next.} 10. g3 Qxd4","check":{"md":13,"n":5,"plies":20,"eco":"C11","ecoName":"French Defense: Steinitz Variation","eng":"ok"}},
+      {"id":"frz-greek","group":"Puzzles","name":"Puzzle: the Greek gift (White to move)","as":"w","src":[31,32,28,29,30],"kind":"puzzle","puzzleAt":14,"summary":"Learn the pattern that hits careless castling.","hint":"The king on g8 has no knight on f6 to help it.","pgn":"1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. Nf3 Be7 6. Bd3 O-O 7. h4 c5 8. Bxh7+ Kxh7 9. Ng5+","check":{"md":11,"n":29,"plies":17,"eco":"C11","ecoName":"French Defense: Classical Variation, Steinitz Variation","eng":"ok"}}
+    ] },
+  // ===== Caro-Kann Defense
+  { id: "caro",
+    name: "Caro-Kann Defense",
+    short: "1.e4 c6 2.d4 d5",
+    side: "b",
+    blurb: "Black supports ...d5 with the c-pawn, so the c8 bishop can come out before ...e6. One of the most solid answers to 1.e4.",
+    points: [
+      "Your light bishop gets outside the pawn chain, which fixes the main problem of the French.",
+      "The structure is sturdy, so you rarely lose quickly.",
+      "You often reach good endgames, because your pawns have few weaknesses.",
+      "The price is time: ...c6 and later ...c5 use two moves with one pawn.",
+      "It fits next to your Scandinavian. Many positions share the same ...c6, ...Bf5 and ...e6 setup."],
+    tactics: [
+      {"name":"Smothered mate on d6","text":"After ...Nd7, the move Qe2 pins your e-pawn. Playing ...Ngf6 allows mate in one.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Qe2 Ngf6 6. Nd6#","win":"w","line":"ckz-smother"},
+      {"name":"Queen check on h4 in the Fantasy","text":"White's f-pawn has moved, so e1 is weak. The check on h4 picks up the e4 pawn and the rook on h1.","pgn":"1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. dxe5 Qh4+ 6. g3 Qxe4+","win":"b","line":"ckz-fantasy"},
+      {"name":"Bxf7 mate","text":"If White has a queen on h5 and a knight on e5, taking the queen can lose to Bxf7 mate.","pgn":"1. e4 c6 2. Nc3 d5 3. Nf3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Ne5 Bh7 8. Qh5 g6 9. Bc4 gxh5 10. Bxf7#","win":"w","line":"ckz-f7"},
+      {"name":"Trapping the f5 bishop","text":"In the Advance, White chases your bishop with g4 and h4. Keep h6 or h5 ready so it always has a square.","pgn":"1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 e6 5. g4 Be4 6. f3 Bg6 7. h5","win":"w"}],
+    plans: {"you":["Get the light bishop out before ...e6.","Break with ...c5 once you are developed.","Trade pieces when White has more space."],"opp":["Gain space with e5 and chase the f5 bishop with g4 and h4.","In the Panov, use the open lines around the isolated d-pawn."]},
+    mistakes: [
+      "Playing ...Ngf6 after Qe2 and getting mated on d6.",
+      "Leaving the f5 bishop with no retreat after h4.",
+      "Playing ...e6 before the bishop is out.",
+      "Forgetting ...c5, which leaves you cramped."],
+    src: [33,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"ck-class","group":"Classical (3.Nc3 dxe4)","name":"4.Nxe4 Bf5 (main line)","as":"b","src":[33,28,29,30],"summary":"The bishop comes out first, then you build ...e6 and ...Ngf6.","pgn":"1. e4 c6 {Prepares ...d5.} 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 {Out before ...e6.} 5. Ng3 Bg6 6. h4 {Threatens h5 to trap the bishop.} h6 {Makes a home on h7.} 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6","check":{"md":20,"n":6788,"plies":20,"eco":"B15","ecoName":"Caro-Kann Defense","eng":"ok"}},
+      {"id":"ck-karpov","group":"Classical (3.Nc3 dxe4)","name":"Karpov: 4...Nd7 5.Ng5","as":"b","src":[33,28,29,30],"summary":"You prepare ...Ngf6 without damage to your pawns.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Ng5 {Eyes f7.} Ngf6 6. Bd3 e6 7. N1f3 Bd6 8. Qe2 h6 {Now the knight must go.} 9. Ne4 Nxe4 10. Qxe4","check":{"md":19,"n":1734,"plies":19,"eco":"B15","ecoName":"Caro-Kann Defense","eng":"ok"}},
+      {"id":"ck-tart","group":"Classical (3.Nc3 dxe4)","name":"Tartakower: 4...Nf6 5.Nxf6+ exf6","as":"b","src":[33,28,29,30],"summary":"Easy development and a safe king in return for doubled pawns.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ exf6 {Opens the e-file and the f8 bishop.} 6. c3 Bd6 7. Bd3 O-O 8. Qc2 Re8+ 9. Ne2 h5","check":{"md":18,"n":1337,"plies":18,"eco":"B15","ecoName":"Caro-Kann Defense: Tartakower Variation","eng":"ok"}},
+      {"id":"ck-larsen","group":"Classical (3.Nc3 dxe4)","name":"Bronstein-Larsen: 5...gxf6","as":"b","src":[33,28,29,30],"summary":"A fighting choice. Your king usually goes long. Engine check: White is better by about 1.1.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ gxf6 {Opens the g-file.} 6. c3 Bf5 7. Nf3 Qc7 8. g3 Nd7","check":{"md":16,"n":59,"plies":16,"eco":"B16","ecoName":"Caro-Kann Defense: Bronstein-Larsen Variation","eng":"ok"}},
+      {"id":"ck-gurg","group":"Classical (3.Nc3 dxe4)","name":"Gurgenidze: 3...g6","as":"b","src":[33,28,29,30],"summary":"A fianchetto that aims at d4. Engine check: White is better by about 0.6.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 g6 4. Nf3 Bg7 5. h3 dxe4 6. Nxe4 Nd7","check":{"md":12,"n":558,"plies":12,"eco":"B15","ecoName":"Caro-Kann Defense: Gurgenidze System","eng":"gambit","engNote":"Stockfish gives up about 7% of your winning chances on 3...g6; 3...dxe4 is stronger."}},
+      {"id":"ck-adv","group":"Advance (3.e5)","name":"Short: 4.Nf3 e6 5.Be2 c5","as":"b","src":[33,28,29,30],"summary":"The most solid White setup. Hit d4 quickly.","pgn":"1. e4 c6 2. d4 d5 3. e5 Bf5 {Better than the French: the bishop is outside.} 4. Nf3 e6 5. Be2 c5 {Attack the base.} 6. Be3 cxd4 7. Nxd4 Ne7","check":{"md":14,"n":1975,"plies":14,"eco":"B12","ecoName":"Caro-Kann Defense: Advance Variation, Short Variation","eng":"ok"}},
+      {"id":"ck-adv-tal","group":"Advance (3.e5)","name":"Tal: 4.h4 h5","as":"b","src":[33,28,29,30],"summary":"White wants to trap the bishop, so stop g4.","pgn":"1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 {Plans g4 and h5.} h5 {Stops it.} 5. c4 e6 6. Nc3 Ne7","check":{"md":12,"n":519,"plies":12,"eco":"B12","ecoName":"Caro-Kann Defense: Advance Variation, Tal Variation","eng":"ok"}},
+      {"id":"ck-adv-g4","group":"Advance (3.e5)","name":"4.Nc3 e6 5.g4 Bg6","as":"b","src":[33,28,29,30],"summary":"The sharpest try. Answer in the center.","pgn":"1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 e6 5. g4 Bg6 6. Nge2 c5 {Meet a flank attack in the center.} 7. h4 h5","check":{"md":14,"n":539,"plies":14,"eco":"B12","ecoName":"Caro-Kann Defense: Advance Variation, Van der Wiel Attack","eng":"ok"}},
+      {"id":"ck-adv-c5","group":"Advance (3.e5)","name":"Botvinnik-Carls: 3...c5","as":"b","src":[33,28,29,30],"summary":"Skip ...Bf5 and attack d4 at once.","pgn":"1. e4 c6 2. d4 d5 3. e5 c5 4. dxc5 e6 5. Nf3 Bxc5 6. Bd3 Nc6 7. O-O Nge7","check":{"md":14,"n":183,"plies":14,"eco":"B12","ecoName":"Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense","eng":"ok"}},
+      {"id":"ck-exch","group":"Exchange and Panov (3.exd5)","name":"Exchange: 4.Bd3 Nc6 5.c3","as":"b","src":[33,28,29,30],"summary":"A quiet game. Trade the light bishops if you can.","pgn":"1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 {Stops ...Bf5.} Nc6 5. c3 Nf6 6. Bf4 Bg4 7. Qb3 Qd7 {Guards b7.} 8. Nd2 e6","check":{"md":16,"n":660,"plies":16,"eco":"B13","ecoName":"Caro-Kann Defense: Exchange Variation, Rubinstein Variation","eng":"ok"}},
+      {"id":"ck-panov","group":"Exchange and Panov (3.exd5)","name":"Panov: 4.c4 Nf6 5.Nc3 e6","as":"b","src":[33,28,29,30],"summary":"White gets an isolated d-pawn. Block d5.","pgn":"1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Nf3 Bb4 7. cxd5 Nxd5 {A strong knight in front of the d-pawn.} 8. Bd2 Nc6","check":{"md":16,"n":1137,"plies":16,"eco":"B14","ecoName":"Caro-Kann Defense: Panov Attack, Main Line","eng":"ok"}},
+      {"id":"ck-fantasy","group":"Fantasy (3.f3)","name":"3...dxe4 4.fxe4 e5","as":"b","src":[33,28,29,30],"summary":"Strike before White finishes the center.","pgn":"1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 {Because 5.dxe5 loses to ...Qh4+.} 5. Nf3 Bg4 6. Bc4 Nd7 7. c3 Bd6 {Develop and guard e5.}","check":{"md":14,"n":20,"plies":14,"eco":"B12","ecoName":"Caro-Kann Defense: Maróczy Variation","eng":"ok"}},
+      {"id":"ck-fantasy-e6","group":"Fantasy (3.f3)","name":"3...e6 (solid)","as":"b","src":[33,28,29,30],"summary":"A calm answer that turns into a French.","pgn":"1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd3 b6","check":{"md":12,"n":51,"plies":12,"eco":"B12","ecoName":"Caro-Kann Defense: Maróczy Variation","eng":"ok"}},
+      {"id":"ck-2n","group":"White avoids 2.d4","name":"Two Knights: 2.Nc3 d5 3.Nf3 Bg4","as":"b","src":[33,28,29,30],"summary":"Pin the knight, trade it, then play ...e6.","pgn":"1. e4 c6 2. Nc3 d5 3. Nf3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. d4 Nf6 7. Bd3 dxe4 8. Nxe4 Qxd4","check":{"md":16,"n":78,"plies":16,"eco":"B11","ecoName":"Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line","eng":"ok"}},
+      {"id":"ck-goldman","group":"White avoids 2.d4","name":"Goldman: 2.Nc3 d5 3.Qf3","as":"b","src":[33,28,29,30],"summary":"White's queen comes out early. Develop with tempo.","pgn":"1. e4 c6 2. Nc3 d5 3. Qf3 dxe4 4. Nxe4 Nd7 5. d4 Ndf6","check":{"md":10,"n":53,"plies":10,"eco":"B10","ecoName":"Caro-Kann Defense: Goldman Variation","eng":"ok"}},
+      {"id":"ck-apoc","group":"White avoids 2.d4","name":"Apocalypse: 2.Nf3 d5 3.exd5 cxd5 4.Ne5","as":"b","src":[33,28,29,30],"summary":"Do not play 4...Bf5, because Bb5+ is awkward.","pgn":"1. e4 c6 2. Nf3 d5 3. exd5 cxd5 4. Ne5 Nc6 5. d4 e6 6. Bb5 Bd7","check":{"md":12,"n":79,"plies":12,"eco":"B10","ecoName":"Caro-Kann Defense: Apocalypse Attack","eng":"ok"}},
+      {"id":"ck-endgame","group":"White avoids 2.d4","name":"Endgame Offer: 2.Nf3 d5 3.d3","as":"b","src":[33,28,29,30],"summary":"Trade queens and enjoy an easy game.","pgn":"1. e4 c6 2. Nf3 d5 3. d3 dxe4 4. dxe4 Qxd1+ 5. Kxd1 Nf6 6. Nbd2 Bg4","check":{"md":12,"n":21,"plies":12,"eco":"B10","ecoName":"Caro-Kann Defense: Endgame Variation","eng":"ok"}},
+      {"id":"ck-accpanov","group":"White avoids 2.d4","name":"Accelerated Panov: 2.c4 d5","as":"b","src":[33,28,29,30],"summary":"Win the d5 pawn back with the knight.","pgn":"1. e4 c6 2. c4 d5 3. exd5 cxd5 4. cxd5 Nf6 {Do not rush with the queen.} 5. Nc3 Nxd5 6. Nf3 Nc6","check":{"md":12,"n":1122,"plies":12,"eco":"B10","ecoName":"Caro-Kann Defense: Accelerated Panov Attack, Modern Variation","eng":"ok"}},
+      {"id":"ck-breyer","group":"White avoids 2.d4","name":"Breyer: 2.d3 d5 3.Nd2 e5","as":"b","src":[33,28,29,30],"summary":"Take the center that White leaves you.","pgn":"1. e4 c6 2. d3 d5 3. Nd2 e5 {You own the center.} 4. Ngf3 Bd6 5. g3 Nf6 6. Bg2 O-O 7. O-O Re8","check":{"md":14,"n":427,"plies":14,"eco":"B10","ecoName":"Caro-Kann Defense: Breyer Variation","eng":"ok"}},
+      {"id":"ck-hillbilly","group":"White avoids 2.d4","name":"Hillbilly: 2.Bc4 d5 3.Bb3","as":"b","src":[33,28,29,30],"summary":"Take on e4. The Qh5 trick fails to ...e6.","pgn":"1. e4 c6 2. Bc4 d5 3. Bb3 dxe4 4. Qh5 e6 5. Nc3 Nf6","check":{"md":7,"n":15,"plies":10,"eco":"B10","ecoName":"Caro-Kann Defense: Hillbilly Attack, Schaeffer Gambit","eng":"ok"}},
+      {"id":"ck-labahn","group":"White avoids 2.d4","name":"Labahn: 2.b4 d5 3.b5","as":"b","src":[33,28,29,30],"summary":"Take on e4 and develop. Engine check: Black is better by about 2.8.","pgn":"1. e4 c6 2. b4 d5 3. b5 dxe4 4. bxc6 Nxc6 5. Bb2 Nf6","check":{"md":2,"n":111624,"plies":10,"eco":"B10","ecoName":"Caro-Kann Defense: Labahn Attack, Double Gambit","eng":"ok"}},
+      {"id":"ck-spike","group":"White avoids 2.d4","name":"Spike: 2.g4 d5 3.Nc3 d4","as":"b","src":[33,28,29,30],"summary":"Push past the knight, then take on g4. Engine check: Black is better by about 1.2.","pgn":"1. e4 c6 2. g4 d5 3. Nc3 d4 {Kicks the knight and uncovers the g4 pawn.} 4. Nce2 Bxg4 5. f3 Bd7","check":{"md":2,"n":111624,"plies":10,"eco":"B10","ecoName":"Caro-Kann Defense: Spike Variation","eng":"ok"}},
+      {"id":"ckz-smother","group":"Puzzles","name":"Puzzle: mate in one (White to move)","as":"w","src":[33,28,29,30],"kind":"puzzle","puzzleAt":10,"summary":"The trap every Caro-Kann player must know.","hint":"Your queen on e2 pins the e7 pawn.","pgn":"1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Qe2 Ngf6 6. Nd6# {The e7 pawn is pinned, so nothing can take.}","check":{"md":9,"n":31,"plies":11,"eco":"B15","ecoName":"Caro-Kann Defense","eng":"ok"}},
+      {"id":"ckz-fantasy","group":"Puzzles","name":"Puzzle: punish 5.dxe5 (Black to move)","as":"b","src":[33,28,29,30],"kind":"puzzle","puzzleAt":9,"summary":"White's king has no f2 pawn to hide behind.","hint":"Look for a queen check that also sees e4.","pgn":"1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. dxe5 Qh4+ 6. g3 Qxe4+ {Fork: king and rook.}","check":{"md":8,"n":516,"plies":12,"eco":"B12","ecoName":"Caro-Kann Defense: Maróczy Variation","eng":"ok"}},
+      {"id":"ckz-f7","group":"Puzzles","name":"Puzzle: mate after the queen is taken (White to move)","as":"w","src":[33,28,29,30],"kind":"puzzle","puzzleAt":18,"summary":"Black grabbed your queen. Finish the game.","hint":"The f7 square is guarded only by the king.","pgn":"1. e4 c6 2. Nc3 d5 3. Nf3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. h4 h6 7. Ne5 Bh7 8. Qh5 g6 9. Bc4 gxh5 10. Bxf7#","check":{"md":17,"n":7,"plies":19,"eco":"B10","ecoName":"Caro-Kann Defense: Two Knights Attack","eng":"ok"}}
+    ] },
+  // ===== Falkbeer Countergambit
+  { id: "falkbeer",
+    name: "Falkbeer Countergambit",
+    short: "1.e4 e5 2.f4 d5",
+    side: "b",
+    blurb: "Black answers the King's Gambit by striking in the center instead of taking on f4.",
+    points: [
+      "You take over the attack, which King's Gambit players dislike.",
+      "After ...e4 the pawn makes it hard for White to develop the g1 knight.",
+      "White's king is already loose because the f-pawn moved.",
+      "The honest cost: with best play White keeps a small edge, so know your lines.",
+      "The safest version is 3...exf4, which aims for quick development."],
+    tactics: [
+      {"name":"Queen check on h4","text":"If White takes on e5, the queen check wins the e4 pawn and then the rook on h1.","pgn":"1. e4 e5 2. f4 d5 3. fxe5 Qh4+ 4. g3 Qxe4+","win":"b","line":"fkz-h4"},
+      {"name":"Weak f2 square","text":"With the f-pawn gone, ...Bc5 looks at f2 and g1. White often cannot castle.","pgn":"1. e4 e5 2. f4 d5 3. exd5 e4 4. d3 Nf6 5. dxe4 Nxe4 6. Nf3 Bc5"}],
+    plans: {"you":["Develop fast and aim at f2 and e4.","Castle quickly and use the e-file."],"opp":["Remove the e4 pawn with d3.","Keep the extra pawn and trade pieces."]},
+    mistakes: [
+      "Trying to hold e4 for too long after d3.",
+      "Taking on d5 with the queen and losing time to Nc3.",
+      "Playing slowly when you are a pawn down."],
+    src: [34,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"fk-main","group":"Classical (3.exd5 e4)","name":"4.d3 Nf6 5.dxe4 Nxe4 6.Nf3 Bc5","as":"b","src":[34,28,29,30],"summary":"The old main line. Active pieces for a pawn.","pgn":"1. e4 e5 2. f4 d5 {Strike in the center.} 3. exd5 e4 {Takes away f3.} 4. d3 {The best answer.} Nf6 5. dxe4 Nxe4 6. Nf3 Bc5 {Eyes f2.} 7. Qe2 Bf5 8. Nc3 Qe7","check":{"md":16,"n":25,"plies":16,"eco":"C32","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Main Line","eng":"ok"}},
+      {"id":"fk-keres","group":"Classical (3.exd5 e4)","name":"Keres: 5.Nd2","as":"b","src":[34,28,29,30],"summary":"White attacks e4 with a piece.","pgn":"1. e4 e5 2. f4 d5 3. exd5 e4 4. d3 Nf6 5. Nd2 exd3 6. Bxd3 Nxd5","check":{"md":8,"n":135,"plies":12,"eco":"C32","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Keres Variation","eng":"ok"}},
+      {"id":"fk-bb5","group":"Classical (3.exd5 e4)","name":"Anderssen Attack: 4.Bb5+","as":"b","src":[34,28,29,30],"summary":"Block with the c-pawn and open lines.","pgn":"1. e4 e5 2. f4 d5 3. exd5 e4 4. Bb5+ c6 5. dxc6 Nxc6 6. d3 Nf6","check":{"md":6,"n":198,"plies":12,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Anderssen Attack","eng":"ok"}},
+      {"id":"fk-nimzo","group":"Nimzowitsch (3...c6)","name":"4.Nc3 exf4 5.Nf3 Bd6","as":"b","src":[34,28,29,30],"summary":"Give a pawn for easy development.","pgn":"1. e4 e5 2. f4 d5 3. exd5 c6 {Speed matters more than the pawn.} 4. Nc3 exf4 5. Nf3 Bd6 6. d4 Ne7 7. dxc6 Nbxc6","check":{"md":14,"n":35,"plies":14,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Nimzowitsch-Marshall Countergambit","eng":"ok"}},
+      {"id":"fk-qe2","group":"Nimzowitsch (3...c6)","name":"4.Qe2","as":"b","src":[34,28,29,30],"summary":"White pins the e-pawn, so take on d5.","pgn":"1. e4 e5 2. f4 d5 3. exd5 c6 4. Qe2 cxd5 5. fxe5 Nc6 6. c3 d4 7. Nf3 Nge7","check":{"md":11,"n":5,"plies":14,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Nimzowitsch-Marshall Countergambit","eng":"ok"}},
+      {"id":"fk-modern","group":"Modern (3...exf4)","name":"4.Nf3 Nf6 5.Bc4 Nxd5","as":"b","src":[34,28,29,30],"summary":"The most reliable choice today.","pgn":"1. e4 e5 2. f4 d5 3. exd5 exf4 {Turns into the Modern King's Gambit.} 4. Nf3 Nf6 5. Bc4 Nxd5 6. O-O Be7 7. Bxd5 Qxd5 8. Nc3 Qd8","check":{"md":16,"n":8,"plies":16,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Modern Transfer","eng":"ok"}},
+      {"id":"fk-nf3","group":"White does not take","name":"Blackburne: 3.Nf3 dxe4","as":"b","src":[34,28,29,30],"summary":"Take on e4 and chase the knight.","pgn":"1. e4 e5 2. f4 d5 3. Nf3 dxe4 4. Nxe5 Bd6 5. d4 exd3 6. Bxd3 Nf6","check":{"md":7,"n":7,"plies":12,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Blackburne Attack","eng":"ok"}},
+      {"id":"fk-nc3","group":"White does not take","name":"Milner-Barry: 3.Nc3","as":"b","src":[34,28,29,30],"summary":"Take on e4 and develop.","pgn":"1. e4 e5 2. f4 d5 3. Nc3 dxe4 4. fxe5 Nc6 5. Bb5 Nge7","check":{"md":4,"n":910,"plies":10,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Milner-Barry Variation","eng":"ok"}},
+      {"id":"fk-d4","group":"White does not take","name":"Hinrichsen Gambit: 3.d4","as":"b","src":[34,28,29,30],"summary":"White opens everything. Put your queen in the center and develop. Engine check: Black is better by about 1.5.","pgn":"1. e4 e5 2. f4 d5 3. d4 exd4 4. exd5 Qxd5 5. Nf3 Nc6 6. Nbd2 Bb4","check":{"md":5,"n":5,"plies":12,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit, Hinrichsen Gambit","eng":"ok"}},
+      {"id":"fkz-h4","group":"Puzzles","name":"Puzzle: punish 3.fxe5 (Black to move)","as":"b","src":[34,28,29,30],"kind":"puzzle","puzzleAt":5,"summary":"White took the wrong pawn.","hint":"The diagonal from h4 to e1 is open.","pgn":"1. e4 e5 2. f4 d5 3. fxe5 Qh4+ 4. g3 Qxe4+ {The rook on h1 falls next.}","check":{"md":4,"n":910,"plies":8,"eco":"C31","ecoName":"King's Gambit Declined: Falkbeer Countergambit","eng":"ok"}}
+    ] },
+  // ===== Elephant Gambit
+  { id: "elephant",
+    name: "Elephant Gambit",
+    short: "1.e4 e5 2.Nf3 d5",
+    side: "b",
+    blurb: "Black ignores the attack on e5 and strikes back in the center. A surprise weapon that is not fully sound.",
+    points: [
+      "It takes opponents out of the openings they know after 1.e4 e5 2.Nf3.",
+      "After ...e4 you chase the f3 knight and gain space.",
+      "The e-file often opens toward White's king.",
+      "The honest cost: White is better with good moves, so use it in fast games and not as your main defense.",
+      "If White reacts slowly, you get easy development and a free game."],
+    tactics: [
+      {"name":"The Wasp backfires","text":"The queen raid on g5 looks scary, but White can take on f7 with check and keep attacking. Avoid it.","pgn":"1. e4 e5 2. Nf3 d5 3. Nxe5 dxe4 4. Bc4 Qg5 5. Bxf7+ Ke7 6. d4 Qxg2 7. Rf1","win":"w"},
+      {"name":"Knight stuck after ...e4","text":"When the knight retreats to d4, your queen takes on d5 and gains more time.","pgn":"1. e4 e5 2. Nf3 d5 3. exd5 e4 4. Nd4 Qxd5","line":"elz-nd4"}],
+    plans: {"you":["Push ...e4 and develop quickly.","Castle and put a rook on e8."],"opp":["Hit e4 with Qe2 and d3.","Return material to finish development."]},
+    mistakes: [
+      "Playing 3...Qxd5, which loses time to Nc3.",
+      "Going for the queen raid with 4...Qg5.",
+      "Using it against well-prepared opponents."],
+    src: [35,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"el-paulsen","group":"3.exd5","name":"Paulsen: 3...e4 4.Qe2 Nf6","as":"b","src":[35,28,29,30],"summary":"Chase the knight, then win back d5. Engine check: White is better by about 1.8.","pgn":"1. e4 e5 2. Nf3 d5 3. exd5 e4 {Kicks the knight.} 4. Qe2 {The best reply.} Nf6 5. d3 Qxd5 6. Nbd2 Be7 7. dxe4 Qe6","check":{"md":11,"n":9,"plies":14,"eco":"C40","ecoName":"Elephant Gambit: Paulsen Countergambit","eng":"ok"}},
+      {"id":"el-maroczy","group":"3.exd5","name":"Maroczy: 3...Bd6 4.d4 e4","as":"b","src":[35,28,29,30],"summary":"Guard e5 first, then push.","pgn":"1. e4 e5 2. Nf3 d5 3. exd5 Bd6 4. d4 e4 5. Ne5 Nf6 6. Nc3 O-O 7. Bc4 Nbd7","check":{"md":10,"n":33,"plies":14,"eco":"C40","ecoName":"Elephant Gambit: Maróczy Gambit","eng":"ok"}},
+      {"id":"el-nxe5","group":"3.Nxe5","name":"3...Bd6 4.d4 dxe4 5.Bc4 Bxe5","as":"b","src":[35,28,29,30],"summary":"White threatens f7. Trade the knight and defend. Engine check: White is better by about 1.0.","pgn":"1. e4 e5 2. Nf3 d5 3. Nxe5 Bd6 4. d4 dxe4 5. Bc4 {Hits f7.} Bxe5 6. Qh5 Qf6 {Guards f7.} 7. dxe5 Qf5 {Offers a queen trade to calm things down.}","check":{"md":11,"n":6,"plies":14,"eco":"C40","ecoName":"Elephant Gambit","eng":"ok"}},
+      {"id":"el-d4","group":"Other 3rd moves","name":"3.d4 dxe4 4.Nxe5 Bd6","as":"b","src":[35,28,29,30],"summary":"An open, even fight.","pgn":"1. e4 e5 2. Nf3 d5 3. d4 dxe4 4. Nxe5 Bd6 5. Nc4 Nf6","check":{"md":10,"n":18,"plies":10,"eco":"C40","ecoName":"Elephant Gambit","eng":"ok"}},
+      {"id":"el-d3","group":"Other 3rd moves","name":"3.d3 dxe4 4.dxe4 Qxd1+","as":"b","src":[35,28,29,30],"summary":"White plays safe, so you equalize at once.","pgn":"1. e4 e5 2. Nf3 d5 3. d3 dxe4 4. dxe4 Qxd1+ 5. Kxd1 Nc6","check":{"md":5,"n":5,"plies":10,"eco":"C40","ecoName":"Elephant Gambit","eng":"ok"}},
+      {"id":"elz-nd4","group":"Puzzles","name":"Puzzle: the knight went to d4 (Black to move)","as":"b","src":[35,28,29,30],"kind":"puzzle","puzzleAt":7,"summary":"Win back your pawn and gain time.","hint":"Which piece is loose in the center?","pgn":"1. e4 e5 2. Nf3 d5 3. exd5 e4 4. Nd4 Qxd5 {Takes the pawn and attacks the knight.}","check":{"md":6,"n":73,"plies":8,"eco":"C40","ecoName":"Elephant Gambit: Paulsen Countergambit","eng":"ok"}}
+    ] },
+  // ===== Nimzowitsch: Scandinavian Variation
+  { id: "nimzoscandi",
+    name: "Nimzowitsch: Scandinavian Variation",
+    short: "1.e4 Nc6 2.d4 d5",
+    side: "b",
+    blurb: "A close cousin of your Scandinavian. The knight is already on c6, so pressure on d4 comes fast.",
+    points: [
+      "Many ideas carry over from the Scandinavian you already play.",
+      "With the knight on c6, ...Bg4 and long castling put real pressure on d4.",
+      "Few opponents know the theory.",
+      "After 3.e5 you get a French or Caro-Kann with the light bishop outside.",
+      "The honest cost: the c6 knight can be kicked by d5, and it blocks your c-pawn."],
+    tactics: [
+      {"name":"The f3 trick that fails","text":"When Nc3 hits your queen, taking on f3 looks clever. White takes your queen, then checks on c7 and wins the rook on a8. Play ...Qh5 instead.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nf3 Bg4 5. Nc3 Bxf3 6. Nxd5 Bxd1 7. Nxc7+","win":"w","line":"nzz-f3"},
+      {"name":"Break with ...e6","text":"After you castle long, your rook looks down the d-file. When White pushes d5, hit it with ...e6 before the pawn is supported.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nf3 Bg4 5. Be2 O-O-O 6. c4 Qh5 7. d5 e6"}],
+    plans: {"you":["Pressure d4 with ...Bg4 and ...O-O-O.","After e5, play ...Bf5, ...e6 and ...Nge7."],"opp":["Gain time on your queen with Nc3.","Push d5 to kick the c6 knight."]},
+    mistakes: [
+      "Letting d5 come with tempo when your knight has no good square.",
+      "Taking the d4 pawn when it loses too much time.",
+      "Taking on f3 when your queen is attacked by Nc3.",
+      "Playing 3...Nb4, which just loses a pawn."],
+    src: [36,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"nz-exd5","group":"Exchange (3.exd5)","name":"3...Qxd5 4.Nf3 Bg4 5.Be2 O-O-O","as":"b","src":[36,28,29,30],"summary":"Fast pressure on d4.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nf3 Bg4 {Pins the defender of d4.} 5. Be2 O-O-O 6. c4 Qh5 7. d5 e6 {The rook on d8 makes this break strong.} 8. Ng5 Ne5 9. Bxg4 Nxg4","check":{"md":12,"n":28,"plies":18,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation","eng":"ok"}},
+      {"id":"nz-e5b","group":"Exchange (3.exd5)","name":"4.Nf3 e5 5.Nc3 Bb4","as":"b","src":[36,28,29,30],"summary":"Open the center while White is undeveloped.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nf3 e5 5. Nc3 Bb4 6. Bd2 Bxc3 7. Bxc3 e4 8. Ne5 Nxe5 9. dxe5 Ne7","check":{"md":18,"n":46,"plies":18,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation","eng":"ok"}},
+      {"id":"nz-marshall","group":"Exchange (3.exd5)","name":"Marshall Gambit: 4.Nc3 Qxd4","as":"b","src":[36,28,29,30],"summary":"Take the pawn and then get your queen home.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nc3 Qxd4 5. Qe2 Bg4 6. f3 Bf5 7. Be3 Qd6","check":{"md":6,"n":136,"plies":14,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation, Marshall Gambit","eng":"ok"}},
+      {"id":"nz-adv","group":"Advance (3.e5)","name":"3...Bf5 4.c3 e6","as":"b","src":[36,28,29,30],"summary":"A French where the bad bishop is good.","pgn":"1. e4 Nc6 2. d4 d5 3. e5 Bf5 {Out before ...e6.} 4. c3 e6 5. Nf3 Nge7 6. Be2 Ng6 7. O-O Be7","check":{"md":10,"n":9,"plies":14,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Advance Variation","eng":"ok"}},
+      {"id":"nz-bogo","group":"Bogoljubow (3.Nc3)","name":"3...dxe4 4.d5 Ne5","as":"b","src":[36,28,29,30],"summary":"The knight comes to e5 and g6.","pgn":"1. e4 Nc6 2. d4 d5 3. Nc3 dxe4 4. d5 {Kicks the knight.} Ne5 5. Bf4 Ng6 6. Bg3 a6","check":{"md":12,"n":17,"plies":12,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Nimzowitsch Gambit","eng":"ok"}},
+      {"id":"nz-bogo-qd4","group":"Bogoljubow (3.Nc3)","name":"4.d5 Ne5 5.Qd4","as":"b","src":[36,28,29,30],"summary":"White centralizes the queen early.","pgn":"1. e4 Nc6 2. d4 d5 3. Nc3 dxe4 4. d5 Ne5 5. Qd4 Ng6 6. Qxe4 a6","check":{"md":12,"n":10,"plies":12,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Bogoljubow Variation, Nimzowitsch Gambit","eng":"ok"}},
+      {"id":"nz-hornung","group":"Rare 3rd moves","name":"Hornung Gambit: 3.Be3","as":"b","src":[36,28,29,30],"summary":"Take the pawn and develop.","pgn":"1. e4 Nc6 2. d4 d5 3. Be3 dxe4 4. d5 Ne5 5. Qd4 Ng4 {Goes after the e3 bishop.} 6. Bb5+ Bd7","check":{"md":4,"n":1118,"plies":12,"eco":"B00","ecoName":"Nimzowitsch Defense: Hornung Gambit","eng":"ok"}},
+      {"id":"nzz-f3","group":"Puzzles","name":"Puzzle: the f3 trick that fails (White to move)","as":"w","src":[36,28,29,30],"kind":"puzzle","puzzleAt":12,"summary":"Black thinks the queen trade was clever. Show why it was not.","hint":"One knight move hits the king and a rook.","pgn":"1. e4 Nc6 2. d4 d5 3. exd5 Qxd5 4. Nf3 Bg4 5. Nc3 Bxf3 6. Nxd5 Bxd1 7. Nxc7+ {Fork: king and rook.} Kd7 8. Nxa8","check":{"md":9,"n":15,"plies":15,"eco":"B00","ecoName":"Nimzowitsch Defense: Scandinavian Variation, Exchange Variation","eng":"ok"}}
+    ] },
+  // ===== Alekhine: Scandinavian Variation
+  { id: "alekscandi",
+    name: "Alekhine: Scandinavian Variation",
+    short: "1.e4 Nf6 2.Nc3 d5",
+    side: "b",
+    blurb: "Black attacks e4 with the knight, then hits the center with ...d5. After 3.exd5 it is the same as a line in your Scandinavian.",
+    points: [
+      "After 3.exd5 Nxd5 you reach a position you may already know from 1.e4 d5 2.exd5 Nf6 3.Nc3.",
+      "White avoids the big pawn center here, so you equalize without trouble.",
+      "Development is simple: ...Nc6 or ...e6, then castle.",
+      "The honest cost: 3.e5 is sharper, and you need to know one good answer."],
+    tactics: [
+      {"name":"Double attack with Qf3","text":"After ...Nxc3 White can play Qf3, which threatens mate on f7 and the knight. Block with ...e6.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. Bc4 Nxc3 5. Qf3 e6","line":"alz-qf3"},
+      {"name":"The e6 pawn wedge","text":"After 3.e5 Nfd7 White can throw in e6 to wreck your pawns. Take it and develop with ...g6.","pgn":"1. e4 Nf6 2. Nc3 d5 3. e5 Nfd7 4. e6 fxe6"}],
+    plans: {"you":["Trade on d5 and develop quickly.","After e5, choose ...Nfd7 or ...Ne4 and hit the center."],"opp":["Use Bc4 and Qf3 against f7.","Push e5 to gain space."]},
+    mistakes: [
+      "Missing the Qf3 threat on f7.",
+      "Losing time with the knight after e5."],
+    src: [37,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"al-nb6","group":"3.exd5 Nxd5","name":"4.Bc4 Nb6 5.Bb3 Nc6","as":"b","src":[37,28,29,30],"summary":"Kick the bishop and develop freely.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. Bc4 Nb6 {Gains time on the bishop.} 5. Bb3 Nc6 6. Nf3 Bf5 7. d4 e6","check":{"md":14,"n":30,"plies":14,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-nxc3","group":"3.exd5 Nxd5","name":"4.Bc4 Nxc3 5.Qf3 e6","as":"b","src":[37,28,29,30],"summary":"Know the Qf3 trick and you are fine.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. Bc4 Nxc3 5. Qf3 {Threatens mate on f7.} e6 6. Qxc3 Nc6 7. Nf3 Qf6","check":{"md":14,"n":12,"plies":14,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-nxd5","group":"3.exd5 Nxd5","name":"4.Nxd5 Qxd5","as":"b","src":[37,28,29,30],"summary":"Your queen is safe in the center because the c3 knight is gone.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. Nxd5 Qxd5 5. d4 Nc6 6. Nf3 Bg4","check":{"md":12,"n":5,"plies":12,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-g3","group":"3.exd5 Nxd5","name":"4.g3 Nxc3 5.bxc3 Qd5","as":"b","src":[37,28,29,30],"summary":"Trade queens for a comfortable game.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. g3 Nxc3 5. bxc3 Qd5 6. Qf3 Qe6+ 7. Qe2 Qxe2+ 8. Nxe2 Bd7","check":{"md":11,"n":7,"plies":16,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-geschev","group":"3.exd5 Nxd5","name":"Geschev Gambit: 3...c6","as":"b","src":[37,28,29,30],"summary":"A gambit for open lines. Riskier than taking back. Engine check: White is better by about 0.4.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 c6 4. dxc6 Nxc6 5. d3 e5","check":{"md":5,"n":753,"plies":10,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation, Geschev Gambit","eng":"gambit","engNote":"Stockfish gives up about 6% on 3...c6; 3...Nxd5 is stronger."}},
+      {"id":"al-nfd7","group":"3.e5","name":"3...Nfd7 4.d4 e6","as":"b","src":[37,28,29,30],"summary":"Turns into a French.","pgn":"1. e4 Nf6 2. Nc3 d5 3. e5 Nfd7 4. d4 e6 5. f4 c5 6. Nf3 Nc6","check":{"md":12,"n":13885,"plies":12,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-spiel","group":"3.e5","name":"Spielmann Gambit: 3...Nfd7 4.e6","as":"b","src":[37,28,29,30],"summary":"Take the pawn and use ...g6 for your bishop.","pgn":"1. e4 Nf6 2. Nc3 d5 3. e5 Nfd7 4. e6 fxe6 5. d4 g6 6. h4 Bg7","check":{"md":11,"n":7,"plies":12,"eco":"B02","ecoName":"Alekhine Defense: Spielmann Gambit","eng":"ok"}},
+      {"id":"al-ne4","group":"3.e5","name":"3...Ne4 4.Nce2 d4","as":"b","src":[37,28,29,30],"summary":"Active: stop White from trapping the knight.","pgn":"1. e4 Nf6 2. Nc3 d5 3. e5 Ne4 4. Nce2 d4 {Makes room for the knight.} 5. c3 Nc6 6. Nxd4 Nxd4 7. Qa4+ c6 8. Qxd4 Qxd4 9. cxd4 Ng5","check":{"md":18,"n":30,"plies":18,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-d4","group":"3.e5","name":"3...d4 4.exf6 dxc3","as":"b","src":[37,28,29,30],"summary":"Everything gets traded. White develops a bit faster.","pgn":"1. e4 Nf6 2. Nc3 d5 3. e5 d4 4. exf6 dxc3 5. fxg7 cxd2+ 6. Bxd2 Bxg7 7. Qf3 Nc6","check":{"md":13,"n":23,"plies":14,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}},
+      {"id":"al-myers","group":"Rare","name":"Myers Gambit: 3.d3 dxe4 4.Bg5","as":"b","src":[37,28,29,30],"summary":"Take the pawns and develop.","pgn":"1. e4 Nf6 2. Nc3 d5 3. d3 dxe4 4. Bg5 exd3 5. Bxd3 Nc6","check":{"md":6,"n":5,"plies":10,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation, Myers Gambit","eng":"ok"}},
+      {"id":"alz-qf3","group":"Puzzles","name":"Puzzle: stop the mate (Black to move)","as":"b","src":[37,28,29,30],"kind":"puzzle","puzzleAt":9,"summary":"White threatens mate on f7 and your knight.","hint":"Block one diagonal and defend f7 at once.","pgn":"1. e4 Nf6 2. Nc3 d5 3. exd5 Nxd5 4. Bc4 Nxc3 5. Qf3 e6 {Closes the bishop's diagonal.} 6. Qxc3","check":{"md":11,"n":34,"plies":11,"eco":"B02","ecoName":"Alekhine Defense: Scandinavian Variation","eng":"ok"}}
+    ] },
+  // ===== Sicilian with 2...d5
+  { id: "sicd5",
+    name: "Sicilian with 2...d5",
+    short: "1.e4 c5, then 2...d5",
+    side: "b",
+    blurb: "When White skips the Open Sicilian, ...d5 at once is often the simplest answer. The main case is the Alapin, 2.c3 d5.",
+    points: [
+      "After 2.c3 the knight cannot go to c3, so your queen is safe on d5.",
+      "You open the center before White is ready.",
+      "Black often plays against an isolated pawn on d4.",
+      "Against 2.f4 it gives you easy piece play.",
+      "You only need this if you play the Sicilian, but the ideas match your Scandinavian."],
+    tactics: [
+      {"name":"Weak pawns after gxf3","text":"Trading on f3 can win the d4 pawn, but check for Nb5 with a fork on c7 before you grab it.","pgn":"1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 cxd4 5. cxd4 Nc6 6. Nf3 Bg4 7. Nc3 Bxf3 8. gxf3 Qxd4 9. Qxd4 Nxd4 10. Nb5","win":"w"},
+      {"name":"The d5 push","text":"Watch for White playing d5 when your king is still in the center. Castle soon.","pgn":"1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nc6 5. Nf3 Bg4 6. Be2 cxd4 7. cxd4 e6 8. h3 Bh5 9. Nc3 Qa5 10. d5","win":"w","line":"siz-d5"}],
+    plans: {"you":["Develop with ...Nc6, ...Bg4 and ...e6.","Block d5 and attack the d4 pawn."],"opp":["Gain time on your queen with Nc3 or c4.","Push d5 when your king is in the middle."]},
+    mistakes: [
+      "Grabbing d4 without checking Nb5.",
+      "Leaving the king in the center.",
+      "Letting White push d5 for free."],
+    src: [6,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"si-nc6","group":"Alapin (2.c3)","name":"3.exd5 Qxd5 4.d4 Nc6 5.Nf3 Bg4","as":"b","src":[6,28,29,30],"summary":"Pressure d4 and castle.","pgn":"1. e4 c5 2. c3 d5 {The c3 pawn takes the knight's best square.} 3. exd5 Qxd5 4. d4 Nc6 5. Nf3 Bg4 6. Be2 cxd4 7. cxd4 e6 8. Nc3 Bb4","check":{"md":16,"n":83,"plies":16,"eco":"B22","ecoName":"Sicilian Defense: Alapin Variation, Barmen Defense","eng":"ok"}},
+      {"id":"si-nf6","group":"Alapin (2.c3)","name":"Modern: 4.d4 Nf6 5.Nf3 Bg4","as":"b","src":[6,28,29,30],"summary":"Flexible and solid.","pgn":"1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 Bg4 6. Be2 e6 7. h3 Bh5 8. O-O Nc6","check":{"md":16,"n":463,"plies":16,"eco":"B22","ecoName":"Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line","eng":"ok"}},
+      {"id":"si-gambit","group":"Alapin (2.c3)","name":"Anti-Alapin Gambit: 3...Nf6","as":"b","src":[6,28,29,30],"summary":"Like your 2...Nf6 Scandinavian, but White can hold the pawn.","pgn":"1. e4 c5 2. c3 d5 3. exd5 Nf6 4. d4 cxd4 5. Qxd4 Qxd5","check":{"md":10,"n":7,"plies":10,"eco":"B22","ecoName":"Sicilian Defense: Alapin Variation, Anti-Alapin Gambit","eng":"ok"}},
+      {"id":"si-e5","group":"Alapin (2.c3)","name":"3.e5 Nc6 4.d4 Bf5","as":"b","src":[6,28,29,30],"summary":"A Caro-Kann Advance with an extra move.","pgn":"1. e4 c5 2. c3 d5 3. e5 Nc6 4. d4 Bf5 5. Nf3 e6","check":{"md":10,"n":14,"plies":10,"eco":"B22","ecoName":"Sicilian Defense: Alapin Variation","eng":"ok"}},
+      {"id":"si-tal","group":"McDonnell (2.f4)","name":"Tal Gambit: 3.exd5 Nf6","as":"b","src":[6,28,29,30],"summary":"Offer a pawn for open lines.","pgn":"1. e4 c5 2. f4 d5 3. exd5 Nf6 {Better than taking with the queen.} 4. Bb5+ Bd7 5. Bxd7+ Qxd7 6. c4 e6 7. Qe2 Bd6","check":{"md":14,"n":123,"plies":14,"eco":"B21","ecoName":"Sicilian Defense: McDonnell Attack, Tal Gambit","eng":"ok"}},
+      {"id":"si-toilet","group":"McDonnell (2.f4)","name":"3.Nc3 dxe4","as":"b","src":[6,28,29,30],"summary":"Take on e4 and develop.","pgn":"1. e4 c5 2. f4 d5 3. Nc3 dxe4 4. Nxe4 e6 5. Nf3 Nc6","check":{"md":10,"n":152,"plies":10,"eco":"B21","ecoName":"Sicilian Defense: McDonnell Attack, Toilet Variation","eng":"ok"}},
+      {"id":"si-batavo","group":"McDonnell (2.f4)","name":"Batavo Gambit: 3.Nf3 dxe4","as":"b","src":[6,28,29,30],"summary":"Take the pawn and hold it as long as it is easy. Engine check: Black is better by about 1.3.","pgn":"1. e4 c5 2. f4 d5 3. Nf3 dxe4 4. Ng5 Nf6 5. Nc3 Bf5","check":{"md":8,"n":23,"plies":10,"eco":"B21","ecoName":"Bird Opening: Dutch Variation, Batavo Gambit","eng":"ok"}},
+      {"id":"si-b3","group":"Other","name":"2.b3 d5 3.exd5 Qxd5","as":"b","src":[6,28,29,30],"summary":"White is slow, so take the center. Engine check: White is better by about 0.9.","pgn":"1. e4 c5 2. b3 d5 3. exd5 Qxd5 4. Nc3 Qe6+ 5. Be2 Nc6","check":{"md":7,"n":25,"plies":10,"eco":"B20","ecoName":"Sicilian Defense: Czerniak Attack","eng":"ok"}},
+      {"id":"si-prins","group":"Other","name":"Prins Gambit: 2.b3 d5 3.Bb2 dxe4","as":"b","src":[6,28,29,30],"summary":"Take the pawn and finish development.","pgn":"1. e4 c5 2. b3 d5 3. Bb2 dxe4 4. Nc3 Nf6 5. Qe2 Nc6","check":{"md":4,"n":38,"plies":10,"eco":"B20","ecoName":"Sicilian Defense: Euwe Attack, Prins Gambit","eng":"ok"}},
+      {"id":"siz-d5","group":"Puzzles","name":"Puzzle: the d5 push (White to move)","as":"w","src":[6,28,29,30],"kind":"puzzle","puzzleAt":18,"summary":"See the danger from White's side.","hint":"Black's king is still on e8. Open the center.","pgn":"1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nc6 5. Nf3 Bg4 6. Be2 cxd4 7. cxd4 e6 8. h3 Bh5 9. Nc3 Qa5 10. d5","check":{"md":19,"n":80,"plies":19,"eco":"B22","ecoName":"Sicilian Defense: Alapin Variation, Barmen Defense","eng":"ok"}}
+    ] },
+  // ===== Other 1.e4 lines with 2...d5
+  { id: "opend5",
+    name: "Other 1.e4 lines with 2...d5",
+    short: "1.e4 e5 or d6, then 2...d5",
+    side: "b",
+    blurb: "Rare second moves after 1.e4 where Black can play ...d5 at once. Good to know, because they appear in fast games.",
+    points: [
+      "When White plays a slow second move, ...d5 takes over the center.",
+      "Against 2.c3 and 2.d3 it is simply a good move.",
+      "Against 2.Bc4, 2.c4 and 2.d4 it is a real gambit. The engine prefers White, so save it for fast games.",
+      "The main idea is always the same: open lines while White is undeveloped."],
+    tactics: [
+      {"name":"Queen trade that costs castling","text":"Taking on d1 or d8 early leaves a king in the center. Check who is better developed first.","pgn":"1. e4 e5 2. d3 d5 3. exd5 Qxd5 4. Nc3 Bb4"},
+      {"name":"Early Qh5","text":"When the queen comes to h5, defend e5 with a developing move, then gain time with ...Nf6.","pgn":"1. e4 e5 2. c3 d5 3. Qh5 Bd6 4. exd5 Nf6","line":"opz-qh5"}],
+    plans: {"you":["Open the center and develop with tempo."],"opp":["Take the pawn and catch up in development."]},
+    mistakes: [
+      "Treating the Khan Gambit as sound. White keeps an extra pawn.",
+      "Chasing pawns instead of developing."],
+    src: [6,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"op-macleod","group":"White is slow","name":"2.c3 d5 3.exd5 Qxd5","as":"b","src":[6,28,29,30],"summary":"The c3 pawn blocks the knight, so your queen is happy.","pgn":"1. e4 e5 2. c3 d5 3. exd5 Qxd5 4. d4 exd4 5. cxd4 Nc6 6. Nf3 Bg4","check":{"md":4,"n":9,"plies":12,"eco":"C20","ecoName":"King's Pawn Game: MacLeod Attack","eng":"ok"}},
+      {"id":"op-norwalde","group":"White is slow","name":"Norwalde Gambit: 2.c3 d5 3.Qh5 Bd6","as":"b","src":[6,28,29,30],"summary":"Defend e5, then hit the queen. Engine check: Black is better by about 1.3.","pgn":"1. e4 e5 2. c3 d5 3. Qh5 Bd6 4. exd5 Nf6 5. Qe2 O-O","check":{"md":4,"n":9,"plies":10,"eco":"C20","ecoName":"King's Pawn Game: MacLeod Attack, Norwalde Gambit","eng":"ok"}},
+      {"id":"op-d3","group":"White is slow","name":"2.d3 d5 3.exd5 Qxd5","as":"b","src":[6,28,29,30],"summary":"Free development in the center.","pgn":"1. e4 e5 2. d3 d5 3. exd5 Qxd5 4. Nc3 Bb4 5. Bd2 Bxc3 6. Bxc3 Nc6","check":{"md":5,"n":5,"plies":12,"eco":"C20","ecoName":"King's Pawn Game: Leonardis Variation","eng":"ok"}},
+      {"id":"op-weber","group":"White is slow","name":"Weber Gambit: 2.d3 d5 3.exd5 c6","as":"b","src":[6,28,29,30],"summary":"A pawn for quick development.","pgn":"1. e4 e5 2. d3 d5 3. exd5 c6 4. dxc6 Nxc6 5. Nf3 Bc5","check":{"md":5,"n":5,"plies":10,"eco":"C20","ecoName":"King's Pawn Game: Weber Gambit","eng":"ok"}},
+      {"id":"op-bavarian","group":"Gambits","name":"Bavarian Gambit: 2.c4 d5","as":"b","src":[6,28,29,30],"summary":"The hole on d4 is your reward. Engine check: White is better by about 0.6.","pgn":"1. e4 e5 2. c4 d5 3. cxd5 c6 4. dxc6 Nxc6 {Your knight heads for d4.} 5. Nf3 Nf6 6. d3 Bc5","check":{"md":3,"n":39,"plies":12,"eco":"C20","ecoName":"King's Pawn Game: Bavarian Gambit","eng":"gambit","engNote":"A gambit: Stockfish gives up about 14% on 2...d5; 2...Bc5 is stronger."}},
+      {"id":"op-khan","group":"Gambits","name":"Khan Gambit: 2.Bc4 d5","as":"b","src":[6,28,29,30],"summary":"Risky: White keeps the pawn with good play.","pgn":"1. e4 e5 2. Bc4 d5 3. Bxd5 Nf6 4. Nc3 Nxd5 5. exd5 Bd6 6. Nf3 O-O","check":{"md":3,"n":9627,"plies":12,"eco":"C23","ecoName":"Bishop's Opening: Khan Gambit","eng":"ok"}},
+      {"id":"op-beyer","group":"Gambits","name":"Beyer Gambit: 2.d4 d5","as":"b","src":[6,28,29,30],"summary":"Queens often come off early. Engine check: White is better by about 2.0.","pgn":"1. e4 e5 2. d4 d5 3. dxe5 dxe4 4. Qxd8+ Kxd8 5. Nc3 Bb4","check":{"md":4,"n":10,"plies":10,"eco":"C20","ecoName":"King's Pawn Game: Beyer Gambit","eng":"gambit","engNote":"A gambit: Stockfish gives up about 11% on 2...d5; 2...exd4 is stronger."}},
+      {"id":"op-fuller","group":"Gambits","name":"Fuller Gambit: 1...d6 2.f4 d5","as":"b","src":[6,28,29,30],"summary":"A delayed Scandinavian where White's f-pawn has moved.","pgn":"1. e4 d6 2. f4 d5 3. exd5 Nf6 4. Nc3 Nxd5 5. Nxd5 Qxd5","check":{"md":6,"n":17,"plies":10,"eco":"B00","ecoName":"Rat Defense: Fuller Gambit","eng":"ok"}},
+      {"id":"opz-qh5","group":"Puzzles","name":"Puzzle: gain time on the queen (Black to move)","as":"b","src":[6,28,29,30],"kind":"puzzle","puzzleAt":7,"summary":"White's queen came out too early.","hint":"Develop a piece with a threat.","pgn":"1. e4 e5 2. c3 d5 3. Qh5 Bd6 4. exd5 Nf6 {Attacks the queen, and d5 is next.}","check":{"md":4,"n":9,"plies":8,"eco":"C20","ecoName":"King's Pawn Game: MacLeod Attack, Norwalde Gambit","eng":"ok"}}
+    ] },
+  // ===== Against the English: 2...d5
+  { id: "engd5",
+    name: "Against the English: 2...d5",
+    short: "1.c4, then 2...d5",
+    side: "b",
+    blurb: "How Black meets the English with a quick ...d5. You play the English as White, so this also shows you what is coming.",
+    points: [
+      "Black gets a full share of the center right away.",
+      "The setups are sound and flexible: ...e6 for solid, ...c6 for safe, ...Nf6 for active.",
+      "Many lines turn into the Queen's Gambit, Catalan or Slav, so learn the structures.",
+      "In the Anglo-Grunfeld, Black trades on d5 and uses the g7 bishop.",
+      "Because you play 1.c4, every line here is also practice for your White games."],
+    tactics: [
+      {"name":"Queen check on a4","text":"After an early ...dxc4, White can win the pawn back with a check on a4. Do not count on keeping it.","pgn":"1. c4 e6 2. Nf3 d5 3. g3 dxc4 4. Qa4+"},
+      {"name":"Pressure down the long diagonal","text":"White's g2 bishop looks at b7. If Black moves the c8 bishop, check whether b7 hangs to Qb3.","pgn":"1. c4 c6 2. Nf3 d5 3. g3 Nf6 4. Bg2 Bf5 5. cxd5 cxd5 6. Qb3"}],
+    plans: {"you":["Hold d5 and develop behind it.","Break with ...c5 or ...e5."],"opp":["Pressure d5 with g3, Bg2 and b3.","Use the half-open c-file after cxd5."]},
+    mistakes: [
+      "Trying to hold the c4 pawn.",
+      "Leaving b7 loose after ...Bf5.",
+      "Letting White play e4 for free."],
+    src: [1,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"ed-neo","group":"Agincourt (1...e6)","name":"Neo-Catalan: 3.g3 Nf6 4.Bg2 Be7","as":"b","src":[1,28,29,30],"summary":"Solid. Castle, then play ...c5.","pgn":"1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. b3 c5 7. Bb2 Nc6","check":{"md":14,"n":1472,"plies":14,"eco":"A14","ecoName":"English Opening: Agincourt Defense, Neo-Catalan Declined","eng":"ok"}},
+      {"id":"ed-cat","group":"Agincourt (1...e6)","name":"Into the Catalan: 6.d4 dxc4","as":"b","src":[1,17,28,29,30],"summary":"Take on c4 and expand with ...a6 and ...b5.","pgn":"1. c4 e6 2. Nf3 d5 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. d4 dxc4 7. Qc2 a6 8. Qxc4 b5 9. Qc2 Bb7","check":{"md":18,"n":4233,"plies":18,"eco":"A14","ecoName":"English Opening: Agincourt Defense, Neo-Catalan Declined","eng":"ok"}},
+      {"id":"ed-b3","group":"Agincourt (1...e6)","name":"3.b3 Nf6 4.Bb2 Be7","as":"b","src":[1,28,29,30],"summary":"A quiet double-bishop setup.","pgn":"1. c4 e6 2. Nf3 d5 3. b3 Nf6 4. Bb2 Be7 5. e3 O-O 6. Nc3 c5","check":{"md":12,"n":656,"plies":12,"eco":"A13","ecoName":"English Opening: Agincourt Defense","eng":"ok"}},
+      {"id":"ed-qgd","group":"Agincourt (1...e6)","name":"3.d4 Nf6 4.Nc3 Be7","as":"b","src":[1,5,28,29,30],"summary":"This is now a Queen's Gambit Declined.","pgn":"1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 h6 6. Bh4 O-O 7. e3 b6","check":{"md":14,"n":6459,"plies":14,"eco":"A13","ecoName":"English Opening: Agincourt Defense","eng":"ok"}},
+      {"id":"ed-gr-g3","group":"Anglo-Grunfeld (1...Nf6 2.Nc3 d5)","name":"3.cxd5 Nxd5 4.g3 g6","as":"b","src":[1,28,29,30],"summary":"Both bishops go to the long diagonals.","pgn":"1. c4 Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. g3 g6 5. Bg2 Nb6 6. d3 Bg7","check":{"md":12,"n":571,"plies":12,"eco":"A16","ecoName":"English Opening: Anglo-Indian Defense, Anglo-Grünfeld Variation","eng":"ok"}},
+      {"id":"ed-gr-korch","group":"Anglo-Grunfeld (1...Nf6 2.Nc3 d5)","name":"Korchnoi: 4.Nf3 g6 5.g3 Bg7 6.Bg2 e5","as":"b","src":[1,28,29,30],"summary":"Take the center when White allows it.","pgn":"1. c4 Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. Nf3 g6 5. g3 Bg7 6. Bg2 e5 7. O-O O-O","check":{"md":14,"n":12,"plies":14,"eco":"A16","ecoName":"English Opening: Anglo-Grünfeld Defense, Korchnoi Variation","eng":"ok"}},
+      {"id":"ed-gr-e4","group":"Anglo-Grunfeld (1...Nf6 2.Nc3 d5)","name":"4.Nf3 g6 5.e4 Nxc3 6.dxc3 Qxd1+","as":"b","src":[1,28,29,30],"summary":"An early queen trade.","pgn":"1. c4 Nf6 2. Nc3 d5 3. cxd5 Nxd5 4. Nf3 g6 5. e4 Nxc3 6. dxc3 Qxd1+ 7. Kxd1 f6 {Prepares ...e5.}","check":{"md":14,"n":437,"plies":14,"eco":"A16","ecoName":"English Opening: Anglo-Indian Defense, Anglo-Grünfeld Variation","eng":"ok"}},
+      {"id":"ed-scand","group":"Anglo-Scandinavian (2.Nf3 d5)","name":"1...Nf6 2.Nf3 d5 3.cxd5 Nxd5","as":"b","src":[1,28,29,30],"summary":"Trade on d5 and use the knight.","pgn":"1. c4 Nf6 2. Nf3 d5 3. cxd5 Nxd5 4. e4 Nb6 5. d4 Bg4","check":{"md":10,"n":8,"plies":10,"eco":"A15","ecoName":"English Opening: Anglo-Indian Defense, Scandinavian Defense, Exchange Variation","eng":"ok"}},
+      {"id":"ed-slav-bf5","group":"Anglo-Slav (1...c6)","name":"3.g3 Nf6 4.Bg2 Bf5","as":"b","src":[1,28,29,30],"summary":"Slav pawns with an active bishop.","pgn":"1. c4 c6 2. Nf3 d5 3. g3 Nf6 4. Bg2 Bf5 5. O-O e6 6. d3 Be7","check":{"md":12,"n":109,"plies":12,"eco":"A11","ecoName":"Réti Opening: Anglo-Slav Variation, with g3","eng":"ok"}},
+      {"id":"ed-slav-dxc4","group":"Anglo-Slav (1...c6)","name":"3.g3 Nf6 4.Bg2 dxc4","as":"b","src":[1,28,29,30],"summary":"Take the pawn to make White spend time.","pgn":"1. c4 c6 2. Nf3 d5 3. g3 Nf6 4. Bg2 dxc4 5. O-O Nbd7 6. Na3 Nb6","check":{"md":12,"n":520,"plies":12,"eco":"A11","ecoName":"Réti Opening: Anglo-Slav Variation, with g3","eng":"ok"}},
+      {"id":"ed-gurevich","group":"Anglo-Slav (1...c6)","name":"Gurevich: 3.e3 Nf6 4.Nc3 e6","as":"b","src":[1,28,29,30],"summary":"A Semi-Slav where White waits with d4.","pgn":"1. c4 c6 2. Nf3 d5 3. e3 Nf6 4. Nc3 e6 5. b3 Nbd7 6. Qc2 Bd6","check":{"md":12,"n":535,"plies":12,"eco":"A11","ecoName":"Réti Opening: Anglo-Slav Variation, Gurevich System","eng":"ok"}}
+    ] },
+  // ===== Queen's Pawn with 2...d5
+  { id: "d4d5two",
+    name: "Queen's Pawn with 2...d5",
+    short: "1.d4 Nf6 or f5, then 2...d5",
+    side: "b",
+    blurb: "White plays 1.d4 without c4 and Black sets up ...d5 on move two. Includes the Veresov, the Jobava London and the London.",
+    points: [
+      "It stops White from playing e4 for free.",
+      "You keep the knight flexible on f6 and meet most systems the same way.",
+      "Against the London, ...c5 and ...Qb6 test b2 and d4.",
+      "Against the Veresov, be ready for a fast e4 with f3.",
+      "You play 1.d4 d5 positions too, so these fit your repertoire."],
+    tactics: [
+      {"name":"The poisoned b2 pawn","text":"Against the London, taking on b2 can lose to Nb5, which threatens a fork on c7.","pgn":"1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6 5. Nc3 Qxb2 6. Nb5","win":"w","line":"dqz-nb5"},
+      {"name":"Nb5 in the Jobava","text":"With the bishop on f4 and knight on c3, White wants Nb5 and a fork on c7. A quick ...a6 ends the idea.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Bf4 a6"}],
+    plans: {"you":["Hit d4 with ...c5.","Get the light bishop out before ...e6 when it is safe."],"opp":["Prepare e4 with Nc3 and f3.","Use Nb5 against c7."]},
+    mistakes: [
+      "Taking on b2 without checking Nb5.",
+      "Forgetting Nb5 against the Jobava.",
+      "Allowing e4 with full support."],
+    src: [38,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"dq-ver-g6","group":"Veresov (2.Nc3 d5 3.Bg5)","name":"3...Nbd7 4.Nf3 g6","as":"b","src":[38,28,29,30],"summary":"Solid, with a fianchetto.","pgn":"1. d4 Nf6 2. Nc3 d5 {Stops e4.} 3. Bg5 Nbd7 {Keeps the pawns healthy.} 4. Nf3 g6 5. e3 Bg7 6. Bd3 O-O 7. O-O c5","check":{"md":14,"n":98,"plies":14,"eco":"D01","ecoName":"Richter-Veresov Attack: Two Knights System, Grünfeld Defense","eng":"ok"}},
+      {"id":"dq-ver-f3","group":"Veresov (2.Nc3 d5 3.Bg5)","name":"3...Nbd7 4.f3 c6 5.e4","as":"b","src":[38,28,29,30],"summary":"White gets e4, so strike with ...e5.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Bg5 Nbd7 4. f3 c6 5. e4 dxe4 6. fxe4 e5 7. dxe5 Qa5","check":{"md":14,"n":31,"plies":14,"eco":"D01","ecoName":"Richter-Veresov Attack","eng":"ok"}},
+      {"id":"dq-ver-bf5","group":"Veresov (2.Nc3 d5 3.Bg5)","name":"3...Bf5 4.Bxf6 exf6","as":"b","src":[38,28,29,30],"summary":"You get the bishop pair and easy development.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Bg5 Bf5 4. Bxf6 exf6 5. e3 Bb4 6. Bd3 Bxd3 7. Qxd3 c6","check":{"md":12,"n":6,"plies":14,"eco":"D01","ecoName":"Richter-Veresov Attack: Veresov Variation","eng":"ok"}},
+      {"id":"dq-ver-malich","group":"Veresov (2.Nc3 d5 3.Bg5)","name":"3...c5 4.Bxf6 gxf6 5.e4","as":"b","src":[38,28,29,30],"summary":"Sharp. Take on e4 and open the game.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Bg5 c5 4. Bxf6 gxf6 5. e4 dxe4 6. dxc5 f5","check":{"md":12,"n":43,"plies":12,"eco":"D01","ecoName":"Richter-Veresov Attack","eng":"ok"}},
+      {"id":"dq-jobava","group":"Jobava and gambits (2.Nc3 d5)","name":"Jobava London: 3.Bf4 a6","as":"b","src":[38,28,29,30],"summary":"Stop Nb5, then play ...e6 and ...c5.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Bf4 a6 4. e3 e6 5. Nf3 c5 6. Be2 Nc6","check":{"md":12,"n":31,"plies":12,"eco":"A45","ecoName":"Queen's Pawn Game: Chigorin Variation","eng":"ok"}},
+      {"id":"dq-hubsch","group":"Jobava and gambits (2.Nc3 d5)","name":"Hubsch Gambit: 3.e4 Nxe4","as":"b","src":[38,28,29,30],"summary":"Take twice and return the pawn if needed. Engine check: Black is better by about 1.0.","pgn":"1. d4 Nf6 2. Nc3 d5 3. e4 Nxe4 4. Nxe4 dxe4 5. Bc4 Nc6 6. c3 e5","check":{"md":12,"n":6,"plies":12,"eco":"D00","ecoName":"Queen's Pawn Game: Hübsch Gambit","eng":"ok"}},
+      {"id":"dq-amazon","group":"Jobava and gambits (2.Nc3 d5)","name":"Amazon Attack: 3.Qd3","as":"b","src":[38,28,29,30],"summary":"White's queen helps e4. Hit the center first.","pgn":"1. d4 Nf6 2. Nc3 d5 3. Qd3 c5 4. dxc5 Nc6","check":{"md":5,"n":14,"plies":8,"eco":"A45","ecoName":"Amazon Attack: Siberian Attack","eng":"ok"}},
+      {"id":"dq-london","group":"2.Nf3 d5","name":"London: 3.Bf4 c5 4.e3 Nc6 5.c3 Qb6","as":"b","src":[38,28,29,30],"summary":"Pressure b2 and d4 at the same time.","pgn":"1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Nc6 5. c3 Qb6 6. Qb3 c4","check":{"md":12,"n":936,"plies":12,"eco":"A46","ecoName":"Indian Defense: Knights Variation","eng":"ok"}},
+      {"id":"dq-colle","group":"2.Nf3 d5","name":"Anti-Colle: 3.e3 Bf5","as":"b","src":[38,28,29,30],"summary":"Put the bishop on the diagonal White wants.","pgn":"1. d4 Nf6 2. Nf3 d5 3. e3 Bf5 4. Bd3 e6 5. Bxf5 exf5 6. Qd3 Qc8","check":{"md":12,"n":23,"plies":12,"eco":"A46","ecoName":"Indian Defense: Knights Variation","eng":"ok"}},
+      {"id":"dq-c4","group":"2.Nf3 d5","name":"3.c4 e6 4.e3 b6","as":"b","src":[38,28,29,30],"summary":"A calm Queen's Gambit with both bishops developed.","pgn":"1. d4 Nf6 2. Nf3 d5 3. c4 e6 4. e3 b6 5. b3 Bb7 6. Bd3 Nbd7 7. O-O Bd6 8. Bb2 O-O 9. Nbd2 Ne4","check":{"md":18,"n":152,"plies":18,"eco":"E14","ecoName":"Queen's Indian Defense, with e3","eng":"ok"}},
+      {"id":"dq-f3","group":"2.f3 d5","name":"3.e4 dxe4 4.Nc3","as":"b","src":[38,28,29,30],"summary":"A Blackmar-Diemer. Take or decline calmly.","pgn":"1. d4 Nf6 2. f3 d5 3. e4 dxe4 4. Nc3 exf3 5. Nxf3 g6","check":{"md":10,"n":84,"plies":10,"eco":"A45","ecoName":"Indian Defense: Paleface Attack, Blackmar-Diemer Gambit Deferred","eng":"ok"}},
+      {"id":"dq-gedult","group":"2.f3 d5","name":"Gedult Attack: 3.g4","as":"b","src":[38,28,29,30],"summary":"White loosens the kingside. Hit the center.","pgn":"1. d4 Nf6 2. f3 d5 3. g4 c5 4. g5 Nfd7","check":{"md":4,"n":87,"plies":8,"eco":"A45","ecoName":"Indian Defense: Gedult Attack","eng":"ok"}},
+      {"id":"dq-dutch","group":"Dutch move order (1...f5)","name":"2.Nc3 d5 3.Bf4","as":"b","src":[38,28,29,30],"summary":"A Stonewall where ...a6 stops Nb5.","pgn":"1. d4 f5 2. Nc3 d5 3. Bf4 a6 4. e3 e6 5. Nf3 Nf6","check":{"md":10,"n":11,"plies":10,"eco":"A80","ecoName":"Queen's Pawn Game: Veresov Attack, Dutch System","eng":"ok"}},
+      {"id":"dq-kingfisher","group":"Dutch move order (1...f5)","name":"Kingfisher Gambit: 2.Nc3 d5 3.e4","as":"b","src":[38,28,29,30],"summary":"Take and develop.","pgn":"1. d4 f5 2. Nc3 d5 3. e4 dxe4 4. f3 e5 5. dxe5 Qxd1+","check":{"md":10,"n":13,"plies":10,"eco":"A80","ecoName":"Dutch Defense: Kingfisher Gambit","eng":"ok"}},
+      {"id":"dq-manhattan","group":"Dutch move order (1...f5)","name":"Manhattan Gambit: 2.Qd3 d5 3.g4","as":"b","src":[38,28,29,30],"summary":"Do not rush to take. Solid moves keep you safe.","pgn":"1. d4 f5 2. Qd3 d5 3. g4 fxg4 4. h3 Nf6","check":{"md":8,"n":12,"plies":8,"eco":"A80","ecoName":"Dutch Defense: Manhattan Gambit, Anti-Stonewall","eng":"ok"}},
+      {"id":"dqz-nb5","group":"Puzzles","name":"Puzzle: the poisoned b2 pawn (White to move)","as":"w","src":[38,28,29,30],"kind":"puzzle","puzzleAt":10,"summary":"Black's queen went pawn hunting.","hint":"Your knight can threaten a fork on c7.","pgn":"1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6 5. Nc3 Qxb2 6. Nb5","check":{"md":9,"n":142,"plies":11,"eco":"D02","ecoName":"London System: Poisoned Pawn Variation","eng":"ok"}}
+    ] },
+  // ===== Against flank openings: 2...d5
+  { id: "flankd5",
+    name: "Against flank openings: 2...d5",
+    short: "1.Nf3, 1.g3, 1.f4 and others",
+    side: "b",
+    blurb: "When White starts on the side of the board, take the center. This covers the King's Indian Attack and the odd first moves you meet in fast games.",
+    points: [
+      "If White does not take the center, you should.",
+      "With pawns on d5 and e5 you have space and easy development.",
+      "Against the King's Indian Attack, ...c6 with ...Bg4 or ...Bf5 is simple and sound.",
+      "Odd first moves are not losing, so play normal chess instead of trying to punish them at once."],
+    tactics: [
+      {"name":"Opening the king after ...exf4","text":"In the Paris Gambit, White's kingside pawns are gone. Bring your queen and bishop toward h2 and g1.","pgn":"1. g3 e5 2. Nh3 d5 3. f4 Bxh3 4. Bxh3 exf4 5. O-O fxg3 6. hxg3 Nf6","win":"b"},
+      {"name":"The Grob check on a4","text":"White wins the c4 pawn back with a check on a4. Block with ...c6, which also shuts the g2 bishop out of b7, then hit the queen.","pgn":"1. g4 e5 2. Bg2 d5 3. c4 dxc4 4. Qa4+ c6 5. Qxc4 Be6","win":"b"}],
+    plans: {"you":["Build a pawn center and develop behind it.","Castle early."],"opp":["Attack your center from the side with c4, e4 or f4.","Use the long diagonal."]},
+    mistakes: [
+      "Trying to win by force against odd openings.",
+      "Overextending the center pawns."],
+    src: [6,28,29,30],
+    checked: "Dec 27, 2026",
+    lines: [
+      {"id":"fl-kia-bg4","group":"King's Indian Attack","name":"1.Nf3 Nf6 2.g3 d5: ...c6 and ...Bg4","as":"b","src":[6,28,29,30],"summary":"Develop the bishop, then play ...e5.","pgn":"1. Nf3 Nf6 2. g3 d5 3. Bg2 c6 4. O-O Bg4 5. d3 Nbd7 6. Nbd2 e5 7. e4 dxe4 8. dxe4 Be7","check":{"md":16,"n":154,"plies":16,"eco":"A07","ecoName":"King's Indian Attack: Yugoslav Variation","eng":"ok"}},
+      {"id":"fl-kia-bf5","group":"King's Indian Attack","name":"...c6 and ...Bf5","as":"b","src":[6,28,29,30],"summary":"Keep h6 ready so the bishop can hide on h7.","pgn":"1. Nf3 Nf6 2. g3 d5 3. Bg2 c6 4. O-O Bf5 5. d3 e6 6. Nbd2 h6 {A home on h7.} 7. b3 Be7","check":{"md":14,"n":267,"plies":14,"eco":"A07","ecoName":"King's Indian Attack, with Bf5","eng":"ok"}},
+      {"id":"fl-kia-e6","group":"King's Indian Attack","name":"...e6, ...Be7 and ...c5","as":"b","src":[6,28,29,30],"summary":"White attacks on the kingside and you play on the queenside.","pgn":"1. Nf3 Nf6 2. g3 d5 3. Bg2 e6 4. O-O Be7 5. d3 O-O 6. Nbd2 c5 7. e4 Nc6 8. Re1 b5","check":{"md":16,"n":1149,"plies":16,"eco":"A07","ecoName":"King's Indian Attack, with e6","eng":"ok"}},
+      {"id":"fl-double-duck","group":"Odd first moves","name":"Double Duck: 1.f4 f5 2.d4 d5","as":"b","src":[6,28,29,30],"summary":"A symmetrical Stonewall.","pgn":"1. f4 f5 2. d4 d5 3. Nf3 Nf6 4. e3 e6 5. Bd3 Bd6","check":{"md":2,"n":45,"plies":10,"eco":"A02","ecoName":"Bird Opening: Double Duck Formation","eng":"ok"}},
+      {"id":"fl-grob","group":"Odd first moves","name":"Grob: 1.g4 e5 2.Bg2 d5 3.c4","as":"b","src":[6,28,29,30],"summary":"Take the pawn. The queen check costs you nothing. Engine check: Black is better by about 1.5.","pgn":"1. g4 e5 2. Bg2 d5 3. c4 dxc4 4. Qa4+ c6 5. Qxc4 Be6 {Gains time on the queen.}","check":{"md":3,"n":16,"plies":10,"eco":"A00","ecoName":"Grob Opening: Spike, Hurst Attack","eng":"ok"}},
+      {"id":"fl-paris","group":"Odd first moves","name":"Paris Gambit: 1.g3 e5 2.Nh3 d5 3.f4","as":"b","src":[6,28,29,30],"summary":"Take what White offers and develop. Engine check: Black is better by about 1.2.","pgn":"1. g3 e5 2. Nh3 d5 3. f4 Bxh3 4. Bxh3 exf4 5. O-O fxg3 6. hxg3 Nf6","check":{"md":2,"n":3168,"plies":12,"eco":"A00","ecoName":"Hungarian Opening: Paris Gambit","eng":"ok"}},
+      {"id":"fl-burk","group":"Odd first moves","name":"Burk Gambit: 1.g3 e5 2.a3 d5 3.Nf3","as":"b","src":[6,28,29,30],"summary":"Push past and gain space. Engine check: Black is better by about 0.9.","pgn":"1. g3 e5 2. a3 d5 3. Nf3 e4 4. Nh4 Be7 5. Ng2 Nf6","check":{"md":2,"n":3168,"plies":10,"eco":"A00","ecoName":"Hungarian Opening","eng":"ok"}},
+      {"id":"fl-asten","group":"Odd first moves","name":"1.g3 Nc6 2.Nc3 d5 3.d4","as":"b","src":[6,28,29,30],"summary":"Develop normally. The Asten Gambit with 3...e5 is not needed.","pgn":"1. g3 Nc6 2. Nc3 d5 3. d4 Bf5 4. Bg2 Nf6","check":{"md":2,"n":26,"plies":8,"eco":"A00","ecoName":"Hungarian Opening","eng":"ok"}},
+      {"id":"fl-geet-e3","group":"Odd first moves","name":"Van Geet: 1.Nc3 e5 2.e3 d5 3.Qh5","as":"b","src":[6,28,29,30],"summary":"Defend e5 with a calm move.","pgn":"1. Nc3 e5 2. e3 d5 3. Qh5 Nc6 4. Bb5 Qd6","check":{"md":2,"n":319,"plies":8,"eco":"A00","ecoName":"Van Geet Opening: Reversed Nimzowitsch","eng":"ok"}},
+      {"id":"fl-geet-b3","group":"Odd first moves","name":"Van Geet: 1.Nc3 e5 2.b3 d5 3.e4","as":"b","src":[6,28,29,30],"summary":"Gain space with ...d4.","pgn":"1. Nc3 e5 2. b3 d5 3. e4 d4 4. Nce2 Nf6","check":{"md":2,"n":319,"plies":8,"eco":"A00","ecoName":"Van Geet Opening: Reversed Nimzowitsch","eng":"ok"}},
+      {"id":"fl-kruijs","group":"Odd first moves","name":"Van't Kruijs: 1.e3 e5 2.Nc3 d5 3.f4","as":"b","src":[6,28,29,30],"summary":"Take and develop. Engine check: Black is better by about 1.9.","pgn":"1. e3 e5 2. Nc3 d5 3. f4 exf4 4. Nf3 fxe3 5. dxe3 Nf6","check":{"md":2,"n":133,"plies":10,"eco":"A00","ecoName":"Van't Kruijs Opening: Keoni-Hiva Gambit, Ekolu Variation","eng":"ok"}},
+      {"id":"fl-ware-b6","group":"Odd first moves","name":"Ware: 1.a4 b6 2.d4 d5","as":"b","src":[6,28,29,30],"summary":"Defend d5 with the knight. The Cologne Gambit gives a pawn for little.","pgn":"1. a4 b6 2. d4 d5 3. Nc3 Nf6 4. Bg5 e6","check":{"md":1,"n":30,"plies":8,"eco":"A00","ecoName":"Ware Opening","eng":"ok"}},
+      {"id":"fl-ware-e5","group":"Odd first moves","name":"Ware: 1.a4 e5 2.a5 d5","as":"b","src":[6,28,29,30],"summary":"White wasted two moves. Take the center.","pgn":"1. a4 e5 2. a5 d5 3. e3 Nf6 4. d4 e4","check":{"md":2,"n":10,"plies":8,"eco":"A00","ecoName":"Ware Opening","eng":"ok"}},
+      {"id":"fl-hippo-b3","group":"Odd first moves","name":"Anderssen's: 1.a3 e5 2.b3 d5","as":"b","src":[6,28,29,30],"summary":"Protect e5 and develop.","pgn":"1. a3 e5 2. b3 d5 3. Bb2 Bd6 4. e3 Nf6 5. c4 c6","check":{"md":2,"n":172,"plies":10,"eco":"A00","ecoName":"Anderssen's Opening","eng":"ok"}},
+      {"id":"fl-hippo-g3","group":"Odd first moves","name":"Anderssen's: 1.a3 e5 2.g3 d5","as":"b","src":[6,28,29,30],"summary":"A big center and quick castling.","pgn":"1. a3 e5 2. g3 d5 3. Bg2 Nf6 4. d3 Be7 5. Nf3 Nc6","check":{"md":2,"n":172,"plies":10,"eco":"A00","ecoName":"Anderssen's Opening","eng":"ok"}}
+    ] }
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -403,7 +906,8 @@ Research at least 10 searches. Grade every source A/B/C and use at least two ind
 1. The 4 to 6 main lines of the ${name} as SAN, each at least 8 plies long.
 2. For each line, a short idea after the important moves, written as PGN comments like: 1. c4 {why this move} e5 {why this reply}
 3. Plans for both sides, the traps (as separate "puzzle" lines with the move number where the puzzle starts), and the typical mistakes at 1000 to 1400.
-4. The source list with tiers, and say which lines are single-sourced.
+4. The points of playing this opening (4 to 6 plain sentences, with its honest downsides) and the common tactics in it (each with a name, one or two sentences and the exact moves).
+5. The source list with tiers, and say which lines are single-sourced.
 
 Then output ONLY the lines in this exact format so I can paste them into the Review Board:
 

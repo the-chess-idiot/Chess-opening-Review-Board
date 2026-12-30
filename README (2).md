@@ -18,7 +18,7 @@ Opening names: lichess-org/chess-openings. Master-game checks: Lichess Masters d
 
 This repository is public. It contains only public chess.com data for IXXXIXI (games, ratings, opponents' public usernames)
 and statistics made from it. The app stores your settings and progress in your own browser; nothing is sent anywhere except
-requests to the chess.com public API when you press "Fetch my recent chess.com games".
+requests to the chess.com public API: when you press "Fetch my recent chess.com games", and once a week when you open the app, to update the second account (HesaplagueTony).
 
 ## Setting up the repo safely (one time)
 
