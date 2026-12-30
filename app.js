@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798657575';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798657575';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798657575';
-import { GUIDES, trapLines } from './guides.js?v=1798657575';
-import { CONCEPTS } from './concepts.js?v=1798657575';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798657575';
+import { Chess } from './chess.js?v=1798663436';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798663436';
+import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798663436';
+import { GUIDES, trapLines } from './guides.js?v=1798663436';
+import { CONCEPTS } from './concepts.js?v=1798663436';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798663436';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -1159,7 +1159,7 @@ function shutPromo(){ const p = $('promo'); if (p) p.hidden = true; }
 const opHome = l => l.lp ? 'puzzles' : l.cl ? 'concepts' : 'openings';
 function setTab(t){ document.body.dataset.tab = t; if (S.op && t !== opHome(S.op.l)) closeOp(); S.tab = t; document.querySelectorAll('.side [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === t))); for (const [b, p, n] of [['tReview','pReview','review'],['tReport','pReport','report'],['tAn','pAnalysis','analysis'],['tOpen','pOpen','openings'],['tCon','pCon','concepts'],['tPuz','pPuz','puzzles'],['tStats','pStats','stats'],['tLoad','pLoad','load']]) { $(b).setAttribute('aria-selected', String(t === n)); $(p).hidden = t !== n; } const wasAn = !!S.anWas; S.anWas = t === 'analysis'; if (wasAn && t !== 'analysis' && eng2) eng2.cancelAll(); if (wasAn !== S.anWas) { prevPieces = null; renderBoard(); }
   if (t === 'analysis') { if (!S.an) anLoadSaved(); prevPieces = null; renderBoard(); renderAnalysis(); anEngine(); }
-  $('pheadTxt').textContent = t === 'analysis' ? 'Analysis' : t === 'openings' ? 'Opening Lab' : t === 'puzzles' ? 'Puzzles' : t === 'stats' ? 'My Stats' : t === 'load' ? 'Load a Game' : 'Game Review'; if (t === 'report') renderReport(); if (t === 'openings') renderOpenings(); if (t === 'puzzles') renderPuz(); if (t === 'concepts') renderConcepts(); if (t === 'stats') renderStats(); window.World.tab(t); }
+  $('pheadTxt').textContent = t === 'analysis' ? 'Analysis' : t === 'openings' ? 'Opening Lab' : t === 'puzzles' ? 'Puzzles' : t === 'stats' ? 'My Stats' : t === 'load' ? 'Load a Game' : 'Game Review'; if (t === 'report') renderReport(); if (t === 'openings') renderOpenings(); if (t === 'puzzles') renderPuz(); if (t === 'concepts') renderConcepts(); if (t === 'stats') renderStats(); window.World.tab(t); if (window.RB_NAV) window.RB_NAV(t); }
 $('tReview').onclick = () => setTab('review'); $('tReport').onclick = () => setTab('report'); $('tOpen').onclick = () => setTab('openings'); $('tStats').onclick = () => setTab('stats'); $('tCon').onclick = () => setTab('concepts'); $('tPuz').onclick = () => setTab('puzzles'); $('tAn').onclick = () => setTab('analysis'); $('bAn').onclick = () => openAnalysisHere(); $('tLoad').onclick = () => setTab('load');
 
 /* ---------------- analysis board ---------------- */
@@ -1424,7 +1424,7 @@ function renderStats(){
     if (s.mistakes.length) h += `<div class="lbl">Opening mistakes you repeat</div>` + s.mistakes.map(d => `<div class="srow"><span>${esc(d.t)}</span><span class="note">${d.n}× · −${d.loss}%</span>${d.line ? `<button class="btn pri sm" data-opopen="${o.id}|${d.line}">Fix it</button>` : ''}</div>`).join('');
     h += `</div></details>`;
   }
-  h += M.custom ? '<p class="note">Engine: Stockfish 19 Lite in this browser, depth 12 for the moves you repeat and depth 16 to confirm every mistake.</p>' : `<p class="note">Engine: Stockfish 19 lite, depth 12 for the scan of all ${M.scanned} games and depth 16 to 20 to confirm every mistake and correction. Accuracy uses the Lichess formula.</p>`;
+  h += pkHtml(); h += M.custom ? '<p class="note">Engine: Stockfish 19 Lite in this browser, depth 12 for the moves you repeat and depth 16 to confirm every mistake.</p>' : `<p class="note">Engine: Stockfish 19 lite, depth 12 for the scan of all ${M.scanned} games and depth 16 to 20 to confirm every mistake and correction. Accuracy uses the Lichess formula.</p>`;
   el.innerHTML = h;
 }
 
@@ -2114,7 +2114,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798657575')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798663436')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },
@@ -2267,6 +2267,7 @@ loadPgnText(recent.length ? recent[0].pgn : SAMPLE);
 window.RB = { isMe, toast, get HOMEUSER(){ return HOME.user; }, refresh(){ prevPieces = null; buildSquares(); renderAll(); if (S.tab === 'analysis') renderAnalysis(); }, S, store, OPENINGS, OP, PZ, XP, CLS, BAD, esc, pct, winPct, fmtScore, moveLabel, setTab, goPly, opGo, nextUp, getOpening, levelOf, streak, mastery, validLines, resultFor, current, compiled, loadPgnText, SAMPLE, fq, scopeTxt, get MY(){ return MY; } };
 window.World.start();
 if (FIRST) { $('hiSheet').hidden = false; $('hiUser').focus({ preventScroll: true }); }
+/*<weekly_ui.js>*/
 /* ---------------- weekly update of the second account (only on the copy hosted outside Claude, see standalone.py) ---------------- */
 const WK = { busy: false, stop: false, pct: 0 };
 const wkLine = () => { if (!window.RB_HOSTED) return ''; const t = store.get('alt_at', 0); return `<p class="note" id="wkLine">${WK.busy ? `Updating ${ALTS[0]}, ${WK.pct}%. Keep the app open.` : t ? `${ALTS[0]} last checked ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. New games are added once a week, when you open the app.` : `${ALTS[0]} updates once a week, when you open the app.`}</p>`; };
@@ -2296,4 +2297,52 @@ async function weekly(){
   finally { if (e) e.kill(); WK.busy = false; wkDraw(); }
 }
 if (window.RB_HOSTED) { setTimeout(weekly, 4000); document.addEventListener('visibilitychange', () => setTimeout(weekly, 1500)); }
+/*</weekly_ui.js>*/
+/*<mobile_ui.js>*/
+/* ---------------- copy progress between devices, or keep it safe ---------------- */
+const PK = ['user', 'who', 'rating', 'side', 'depth', 'pieces', 'coach', 'recent', 'an_tree', 'cn_q', 'cn_sel', 'op_custom', 'op_sel', 'op_sort', 'op_stats', 'op_xp', 'pz_done', 'pz_lv', 'pz_me', 'pz_seen', 'pz_th'];
+const pkHtml = () => `<div class="opcard" id="pk"><h3 class="h3">Move or back up your progress</h3><p class="note">Solved puzzles, opening scores and saved games stay on this device. Copy them here, then paste them into the board on another device.</p><div class="acts"><button class="btn sm" data-pk="copy">Copy my progress</button><button class="btn sm" data-pk="paste">Paste progress</button></div><div id="pkBox"></div></div>`;
+const pkPack = () => { const d = {}; for (const k of PK) { const v = store.get(k, null); if (v != null) d[k] = v; } if (d.who === 'mine') delete d.who; return JSON.stringify({ reviewBoard: 1, saved: new Date().toISOString(), d }); };
+function pkRead(t){ let j; try { j = JSON.parse(t.trim()); } catch (e) { return null; } if (!j || j.reviewBoard !== 1 || !j.d || typeof j.d !== 'object') return null; const base = pkKinds(); const d = {}; for (const k of PK) if (k in j.d && j.d[k] != null && (!(k in base) || base[k] === kindOf(j.d[k]))) d[k] = j.d[k]; return Object.keys(d).length ? { d, saved: j.saved } : null; }
+const kindOf = v => Array.isArray(v) ? 'array' : typeof v;
+const pkKinds = () => ({ user: 'string', who: 'string', rating: 'number', recent: 'array', op_custom: 'array', op_stats: 'object', op_xp: kindOf(store.get('op_xp', 0)), pz_done: kindOf(store.get('pz_done', PZ.done || {})), pz_me: kindOf(PZ.me) });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-pk]'); if (!b) return; const a = b.dataset.pk, box = $('pkBox');
+  if (a === 'copy') {
+    const t = pkPack(); try { await navigator.clipboard.writeText(t); toast('Progress copied. Paste it on the other device.'); box.innerHTML = ''; }
+    catch (x) { box.innerHTML = '<div class="field"><label for="pkOut">Select all of this and copy it</label><textarea id="pkOut" readonly rows="4"></textarea></div>'; $('pkOut').value = t; $('pkOut').select(); }
+  } else if (a === 'paste') { box.innerHTML = '<div class="field"><label for="pkIn">Paste your copied progress</label><textarea id="pkIn" rows="4" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea></div><p class="note" id="pkMsg" role="status">This replaces the progress saved on this device.</p><div class="acts"><button class="btn pri sm" data-pk="put">Replace my progress</button></div>'; $('pkIn').focus(); }
+  else if (a === 'put') { const r = pkRead($('pkIn').value); if (!r) { $('pkMsg').textContent = 'That is not a complete copy. Go back to the other device and press Copy my progress again.'; return; }
+    for (const k of Object.keys(r.d)) store.set(k, r.d[k]); location.reload(); }
+});
+
+/* ---------------- things a browser does that the home screen app has to do itself (hosted copy only) ---------------- */
+if (window.RB_HOSTED) {
+  const TABS = ['home', 'review', 'report', 'analysis', 'openings', 'concepts', 'puzzles', 'stats', 'load'], at = {};
+  document.documentElement.classList.toggle('tch', matchMedia('(hover: none)').matches);
+  // the phone's Back button and the swipe from the edge
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  let back = false; history.replaceState({ t: S.tab }, '');
+  window.RB_NAV = t => { store.set('last_tab', { t, at: Date.now() }); if (!back && history.state && history.state.t !== t) { history.pushState({ t }, ''); } };
+  addEventListener('scroll', () => { at[S.tab] = scrollY; }, { passive: true });
+  const again = t => { if (t !== S.tab) history.pushState({ t: S.tab }, ''); };
+  addEventListener('popstate', e => {
+    const t = e.state && TABS.includes(e.state.t) ? e.state.t : 'home', sheet = !$('optSheet').hidden;
+    if (sheet) { $('optClose').click(); again(t); return; }
+    if (S.op) { closeOp(); again(t); return; }
+    const y = at[t] || 0; back = true; try { setTab(t); } finally { back = false; } requestAnimationFrame(() => scrollTo(0, y));
+  });
+  $('bOpt').addEventListener('click', () => history.pushState({ t: S.tab }, ''));
+  // a second tap on the open tab goes to the top
+  $('wn').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-current') === 'true' && scrollY > 0) { e.stopPropagation(); e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, true);
+  // phones close apps in the background: come back to the same place within half an hour
+  { const go = new URLSearchParams(location.search).get('go'), l = store.get('last_tab', null); if (go) history.replaceState({ t: 'home' }, '', './'); const t = TABS.includes(go) ? go : l && Date.now() - l.at < 18e5 ? l.t : ''; if (!FIRST && t && t !== 'home' && TABS.includes(t)) setTab(t); }
+  // ask the phone not to clear saved progress when space runs low
+  addEventListener('pointerup', () => { try { navigator.storage.persist().catch(() => {}); } catch (e) {} }, { once: true });
+  // there is no reload button, so say when a new version is ready
+  let seen = 0; const look = async () => { if (document.hidden || Date.now() - seen < 6e5 || $('upd')) return; seen = Date.now();
+    try { const m = (await (await fetch('sw.js', { cache: 'no-store' })).text()).match(/rb-app-(\d+)/); if (m && +m[1] > +window.RB_V) { const d = document.createElement('div'); d.id = 'upd'; d.setAttribute('role', 'status'); d.innerHTML = '<span>A new version is ready.</span><button class="btn pri sm">Update</button><button class="btn sm">Later</button>'; document.body.append(d); const [y, n] = d.querySelectorAll('button'); y.onclick = () => location.reload(); n.onclick = () => d.remove(); } } catch (e) {} };
+  setTimeout(look, 8000); document.addEventListener('visibilitychange', look);
+}
+/*</mobile_ui.js>*/
 window.__S = S; window.__anPgn = () => anPgn(); window.__anImport = t => anImport(t);
