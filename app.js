@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798747985';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798747985';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798747985';
-import { GUIDES, trapLines } from './guides.js?v=1798747985';
-import { CONCEPTS } from './concepts.js?v=1798747985';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798747985';
+import { Chess } from './chess.js?v=1798749884';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798749884';
+import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798749884';
+import { GUIDES, trapLines } from './guides.js?v=1798749884';
+import { CONCEPTS } from './concepts.js?v=1798749884';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798749884';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -1402,7 +1402,7 @@ function ratingSvg(hist){
   let grid = ''; for (let r = lo; r <= hi; r += 200) grid += `<line x1="${pad}" x2="${W}" y1="${y(r)}" y2="${y(r)}" stroke="currentColor" opacity=".12"/><text x="0" y="${y(r) + 4}" font-size="10" fill="currentColor" opacity=".6">${r}</text>`;
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(' ');
   const area = d + ` L${x(pts.length - 1)} ${H - 16} L${pad} ${H - 16} Z`;
-  const lab = pts.map((p, i) => (i === 0 || i === pts.length - 1 || p[0].endsWith('/01')) ? `<text x="${x(i)}" y="${H - 2}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${p[0].replace('/', '-')}</text>` : '').join('');
+  const lab = pts.map((p, i) => (i === 0 || i === pts.length - 1 || p[0].endsWith('/01')) ? `<text x="${x(i)}" y="${H - 2}" font-size="10" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" fill="currentColor" opacity=".6">${p[0].replace('/', '-')}</text>` : '').join('');
   const dots = pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[1])}" r="2.6" fill="var(--accent)"><title>${p[0]}: ${p[1]} (${p[2]} games)</title></circle>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="rchart" role="img" aria-label="Rapid rating by month">${grid}<path d="${area}" fill="var(--accent)" opacity=".14"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>${dots}${lab}</svg>`;
 }
@@ -2114,7 +2114,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798747985')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798749884')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },

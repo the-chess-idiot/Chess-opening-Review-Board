@@ -307,3 +307,24 @@ button,summary,.btn,[role=tab],#wn{-webkit-user-select:none;user-select:none;-we
 @media(max-width:980px){#wn{padding-inline:2px;gap:1px}#wn button{flex:1 1 auto;min-width:40px;font-size:12px!important}#wn button b{letter-spacing:-.02em}#wn button:last-child b::after{font-size:12px!important}}
 .bfr{width:100%;box-sizing:border-box}.bfr .gb+.acts,.bfr>.cqb+.acts{margin-top:18px}.bfr .acts{margin-top:16px}.bfset .gj button{background:var(--panel-2)!important}.bfset .gj [aria-pressed=true]{background:var(--accent)!important}
 @media(min-width:981px){.bfr>.cqb:not(.bfs),.bfr>.gb{width:max(300px,min(100%,calc(100vh - 430px)));margin-inline:auto}}
+
+/* ---------- 16. fold-out sections: full width, text flows into two columns ---------- */
+@media(min-width:981px){
+body[data-tab=openings]:not(.inline) .op{columns:auto}
+body[data-tab=openings]:not(.inline) .op>details.opd{margin-bottom:0}
+body[data-tab=openings]:not(.inline) .op>.note{margin-top:16px}
+body[data-tab=openings]:not(.inline) .opd>.body{display:block;columns:2;column-gap:40px;padding-bottom:22px}
+.opd>.body>*,.opd>.body li{break-inside:avoid}.opd>.body>ul{break-inside:auto}
+body[data-tab=openings]:not(.inline) .opd>.body>.opline{margin-bottom:6px}
+body[data-tab=openings]:not(.inline) .opd>.body>.tac{border-bottom:0;padding:0 0 18px}
+}
+@media(min-width:981px){
+body[data-tab=stats] .op>details.opd{column-span:all;margin-bottom:0}
+body[data-tab=stats] .op>details.opd+:not(details){margin-top:16px}
+body[data-tab=stats] .opd>.body{display:block;columns:2;column-gap:40px;padding-bottom:22px}
+body[data-tab=stats] .opd>.body>.kpis{column-span:all;margin-bottom:14px}
+body[data-tab=stats] .opd>.body>:is(.lbl,.h3){break-after:avoid}
+#g-tips ul{max-width:none}
+}
+.guide :is(p,li),.opd :is(p,li),.opcard :is(p,li),#concepts :is(p,li),#blind :is(p,li),.note{text-wrap:pretty}
+@media(min-width:981px){.opd>.body>ul>li{margin:0 0 5px!important}}
