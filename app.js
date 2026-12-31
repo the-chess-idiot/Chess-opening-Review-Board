@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798691070';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798691070';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798691070';
-import { GUIDES, trapLines } from './guides.js?v=1798691070';
-import { CONCEPTS } from './concepts.js?v=1798691070';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798691070';
+import { Chess } from './chess.js?v=1798747985';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798747985';
+import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798747985';
+import { GUIDES, trapLines } from './guides.js?v=1798747985';
+import { CONCEPTS } from './concepts.js?v=1798747985';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798747985';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -1157,10 +1157,10 @@ $('bFlip').onclick = () => flip();
 function flip(){ S.flipped = !S.flipped; buildSquares(); renderBoard(); }
 function shutPromo(){ const p = $('promo'); if (p) p.hidden = true; }
 const opHome = l => l.lp ? 'puzzles' : l.cl ? 'concepts' : 'openings';
-function setTab(t){ document.body.dataset.tab = t; if (S.op && t !== opHome(S.op.l)) closeOp(); S.tab = t; document.querySelectorAll('.side [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === t))); for (const [b, p, n] of [['tReview','pReview','review'],['tReport','pReport','report'],['tAn','pAnalysis','analysis'],['tOpen','pOpen','openings'],['tCon','pCon','concepts'],['tPuz','pPuz','puzzles'],['tStats','pStats','stats'],['tLoad','pLoad','load']]) { $(b).setAttribute('aria-selected', String(t === n)); $(p).hidden = t !== n; } const wasAn = !!S.anWas; S.anWas = t === 'analysis'; if (wasAn && t !== 'analysis' && eng2) eng2.cancelAll(); if (wasAn !== S.anWas) { prevPieces = null; renderBoard(); }
+function setTab(t){ document.body.dataset.tab = t; if (S.op && t !== opHome(S.op.l)) closeOp(); S.tab = t; document.querySelectorAll('.side [data-nav]').forEach(b => b.setAttribute('aria-current', String(b.dataset.nav === t))); for (const [b, p, n] of [['tReview','pReview','review'],['tReport','pReport','report'],['tAn','pAnalysis','analysis'],['tOpen','pOpen','openings'],['tCon','pCon','concepts'],['tBl','pBl','blind'],['tPuz','pPuz','puzzles'],['tStats','pStats','stats'],['tLoad','pLoad','load']]) { $(b).setAttribute('aria-selected', String(t === n)); $(p).hidden = t !== n; } const wasAn = !!S.anWas; S.anWas = t === 'analysis'; if (wasAn && t !== 'analysis' && eng2) eng2.cancelAll(); if (wasAn !== S.anWas) { prevPieces = null; renderBoard(); }
   if (t === 'analysis') { if (!S.an) anLoadSaved(); prevPieces = null; renderBoard(); renderAnalysis(); anEngine(); }
-  $('pheadTxt').textContent = t === 'analysis' ? 'Analysis' : t === 'openings' ? 'Opening Lab' : t === 'puzzles' ? 'Puzzles' : t === 'stats' ? 'My Stats' : t === 'load' ? 'Load a Game' : 'Game Review'; if (t === 'report') renderReport(); if (t === 'openings') renderOpenings(); if (t === 'puzzles') renderPuz(); if (t === 'concepts') renderConcepts(); if (t === 'stats') renderStats(); window.World.tab(t); if (window.RB_NAV) window.RB_NAV(t); }
-$('tReview').onclick = () => setTab('review'); $('tReport').onclick = () => setTab('report'); $('tOpen').onclick = () => setTab('openings'); $('tStats').onclick = () => setTab('stats'); $('tCon').onclick = () => setTab('concepts'); $('tPuz').onclick = () => setTab('puzzles'); $('tAn').onclick = () => setTab('analysis'); $('bAn').onclick = () => openAnalysisHere(); $('tLoad').onclick = () => setTab('load');
+  $('pheadTxt').textContent = t === 'analysis' ? 'Analysis' : t === 'openings' ? 'Opening Lab' : t === 'puzzles' ? 'Puzzles' : t === 'stats' ? 'My Stats' : t === 'load' ? 'Load a Game' : 'Game Review'; if (t === 'report') renderReport(); if (t === 'openings') renderOpenings(); if (t === 'puzzles') renderPuz(); if (t === 'concepts') renderConcepts(); if (t === 'blind') renderBlind(); if (t === 'stats') renderStats(); window.World.tab(t); if (window.RB_NAV) window.RB_NAV(t); }
+$('tReview').onclick = () => setTab('review'); $('tReport').onclick = () => setTab('report'); $('tOpen').onclick = () => setTab('openings'); $('tStats').onclick = () => setTab('stats'); $('tCon').onclick = () => setTab('concepts'); $('tBl').onclick = () => setTab('blind'); $('tPuz').onclick = () => setTab('puzzles'); $('tAn').onclick = () => setTab('analysis'); $('bAn').onclick = () => openAnalysisHere(); $('tLoad').onclick = () => setTab('load');
 
 /* ---------------- analysis board ---------------- */
 // A free board with a move tree (variations), a live multi-line engine, a position editor and FEN/PGN import and export.
@@ -2114,7 +2114,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798691070')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798747985')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },
@@ -2267,6 +2267,226 @@ loadPgnText(recent.length ? recent[0].pgn : SAMPLE);
 window.RB = { isMe, toast, get HOMEUSER(){ return HOME.user; }, refresh(){ prevPieces = null; buildSquares(); renderAll(); if (S.tab === 'analysis') renderAnalysis(); }, S, store, OPENINGS, OP, PZ, XP, CLS, BAD, esc, pct, winPct, fmtScore, moveLabel, setTab, goPly, opGo, nextUp, getOpening, levelOf, streak, mastery, validLines, resultFor, current, compiled, loadPgnText, SAMPLE, fq, scopeTxt, get MY(){ return MY; } };
 window.World.start();
 if (FIRST) { $('hiSheet').hidden = false; $('hiUser').focus({ preventScroll: true }); }
+/*<blind_ui.js>*/
+/* ---------------- blindfold: from square colors to a whole game without seeing it ---------------- */
+const BF = Object.assign({ q: 0, box: {}, last: {}, lv: { hold: 3, follow: 6, solve: 5 }, games: [] }, store.get('bf', {}));
+const bfSave = () => store.set('bf', BF);
+const bfPick = a => a[Math.floor(Math.random() * a.length)];
+const bfMix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const BF_ALL = [...FILES].flatMap(f => [1, 2, 3, 4, 5, 6, 7, 8].map(r => f + r));
+const bfXY = s => [FILES.indexOf(s[0]), +s[1] - 1], bfSq = (x, y) => x >= 0 && x < 8 && y >= 0 && y < 8 ? FILES[x] + (y + 1) : '';
+const bfDark = s => { const [x, y] = bfXY(s); return (x + y) % 2 === 0; };
+const bfHops = s => { const [x, y] = bfXY(s); return [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]].map(d => bfSq(x + d[0], y + d[1])).filter(Boolean); };
+const bfFar = (a, b) => { let set = [a], n = 0; const seen = new Set(set); while (!set.includes(b)) { set = set.flatMap(bfHops).filter(s => !seen.has(s) && seen.add(s)); n++; } return n; };
+const bfPath = (a, b) => { const [x, y] = bfXY(a), [u, v] = bfXY(b), n = Math.abs(u - x), out = [a]; for (let i = 1; i <= n; i++) out.push(bfSq(x + i * Math.sign(u - x), y + i * Math.sign(v - y))); return out; };
+const bfTurn = (a, b) => BF_ALL.filter(s => { const on = (p, q) => { const [x, y] = bfXY(p), [u, v] = bfXY(q); return p !== q && Math.abs(x - u) === Math.abs(y - v); }; return on(a, s) && on(s, b); })[0];
+const bfWord = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' }, bfCap = t => t[0].toUpperCase() + t.slice(1);
+const bfName = p => p ? `${p.color === 'w' ? 'White' : 'Black'} ${bfWord[p.type]}` : 'Nothing';
+
+const BF_STEPS = [
+  { id: 'color', name: 'Square colors', one: 'Know at once if a square is light or dark.', goal: 'Goal: 18 of your last 20 right, most of them within 3 seconds.', fast: 3000,
+    how: ['Number the letters from a=1 to h=8 and add the rank. An even total is dark, an odd total is light. So f6 is 6 + 6 = 12: dark.', 'You only need one quarter of the board. The squares a1 to d4 have the same pattern as the other three quarters, so e5 matches a1 and h8 matches d4. The questions stay in that quarter until you know it.', 'Use the sum at first. After a few days, answer before you count.'] },
+  { id: 'find', name: 'Finding squares', one: 'Go from a name to its place, and back.', goal: 'Goal: 18 of your last 20 right, most of them within 4 seconds.', fast: 4000,
+    how: ['Hook onto squares you already know: the kings start on e1 and e8, the four centre squares are d4, e4, d5 and e5, and the corners are a1, h1, a8 and h8.', 'Find the letter first, then climb. For g5: the g-file is next to the edge, and the 5th rank is just past the middle.', 'Once you have 30 right, half of the questions turn the board to Black\'s side. A square keeps its name, only your seat changes.'] },
+  { id: 'line', name: 'Bishop lines', one: 'See which squares share a diagonal.', goal: 'Goal: 18 of your last 20 right, most of them within 8 seconds.', fast: 8000,
+    how: ['Check the color first. A bishop never leaves its color, so if the colors differ, the answer is never.', 'Same color? Count files and ranks between the two squares. If the counts are equal, one move is enough: c1 to g5 is 4 files and 4 ranks. If not, it takes two moves.', 'Learn the long diagonals by heart: a1 to h8 is dark, h1 to a8 is light.'] },
+  { id: 'hop', name: 'Knight jumps', one: 'Know where a knight can land.', goal: 'Goal: 18 of your last 20 right, most of them within 10 seconds.', fast: 10000,
+    how: ['A knight always lands on the other color. From a dark square it can only reach light ones, which removes half of the answers.', 'Go two one way and one to the side. From g1: up two and across one gives f3 and h3, and across two and up one gives e2.', 'After 30 right, you will also be asked how many jumps a trip takes. An odd number of jumps changes the color, an even number keeps it.'] },
+  { id: 'hold', name: 'Hold a few pieces', one: 'Keep a small position in mind while it changes.',
+    how: ['Read the list once and place each piece by what it does, not only by its name. "Rook on e1, looking up the e-file" stays longer than "rook e1".', 'Say the kings first. Everything else sits around them.', 'When a piece moves, think about both squares: the one it left is empty now.'] },
+  { id: 'follow', name: 'Follow a game', one: 'Play through the opening moves in your head.',
+    how: ['Start from the full board you know. Only remember what changed.', 'Group pieces: "White has castled, knight on f3" is one thought, not four pieces.', 'If you lose the thread, go back to the last position you were sure of and replay from there.'] },
+  { id: 'solve', name: 'Solve unseen', one: 'Find the winning move from a list of pieces.',
+    how: ['Build the position in this order: kings, then the big pieces, then pawns.', 'Look at every check first. With few pieces there are only a few.', 'Name the squares the king could run to, and ask which piece covers each one.'] },
+  { id: 'play', name: 'Play unseen', one: 'A whole game, with less help each time.',
+    how: ['Start with discs. You see where pieces stand but not what they are. In experiments, swapping pieces for dots barely hurt good players\' memory, so the places will carry you.', 'Move down one kind of help when you finish a game with 3 looks or fewer.', 'Before every move, ask what the last move attacks and what it left behind. Play openings you know, so the first moves are free.'] }
+];
+const bfStep = id => BF_STEPS.find(s => s.id === id);
+const bfRec = id => { const a = BF.last[id] || [], ok = a.filter(x => x[0]).length, ms = a.filter(x => x[0]).map(x => x[1]).sort((x, y) => x - y); return { n: a.length, ok, mid: ms.length ? ms[ms.length >> 1] : 0 }; };
+const BF_TOP = { hold: 7, follow: 20, solve: 8 };
+function bfDone(id){ const s = bfStep(id); if (s.fast) { const r = bfRec(id); return r.n >= 20 && r.ok >= 18 && r.mid <= s.fast; } if (id === 'play') return BF.games.some(g => g.help >= 2 && g.looks <= 3 && g.n >= 20); return BF.lv[id] >= BF_TOP[id]; }
+function bfNote(id){ if (bfDone(id)) return 'Reached'; const r = bfRec(id); if (bfStep(id).fast) return r.n ? `${r.ok} of last ${r.n}` : ''; if (id === 'play') return BF.games.length ? `${BF.games.length} game${BF.games.length > 1 ? 's' : ''}` : ''; const t = BF.lv[id]; return (BF.last[id] || []).length ? (id === 'follow' ? `${t} moves` : `${t} pieces`) : ''; }
+
+/* missed items come back after 3 questions, then 10, then in 1, 3, 7 and 21 days */
+const bfKey = (k, ok) => { const b = BF.box[k] || { b: 0 }; b.b = ok ? Math.min(6, b.b + 1) : 0; if (b.b < 2) { b.q = BF.q + (b.b ? 10 : 3); delete b.t; } else { b.t = Date.now() + [1, 3, 7, 21, 21][b.b - 2] * 864e5; delete b.q; } BF.box[k] = b; };
+const bfDue = k => { const b = BF.box[k]; return !!b && (b.q != null ? b.q <= BF.q : b.t <= Date.now()); };
+const bfDueN = () => Object.keys(BF.box).filter(k => BF.box[k].t && BF.box[k].t <= Date.now()).length;
+function bfNextSq(pre, pool, not){ const p = pool.filter(s => s !== not), due = p.filter(s => bfDue(pre + s)), fresh = p.filter(s => !BF.box[pre + s]); return due.length && (Math.random() < .75 || !fresh.length) ? bfPick(due) : fresh.length ? bfPick(fresh) : bfPick(p.slice().sort((a, b) => BF.box[pre + a].b - BF.box[pre + b].b).slice(0, 12)); }
+
+/* ---------- questions ---------- */
+let bf = null; // the round or game on screen
+const bfQuarter = () => { const q = BF_ALL.filter(s => s[0] < 'e' && +s[1] < 5); return q.every(s => (BF.box['c' + s] || { b: 0 }).b >= 2) ? BF_ALL : q; };
+const bfMake = {
+  color(p){ const s = bfNextSq('c', bfQuarter(), p), [x, y] = bfXY(s), d = bfDark(s); return { s, key: 'c' + s, big: s, ask: 'Light or dark?', opts: ['Light', 'Dark'], ans: d ? 'Dark' : 'Light', why: `${s[0]} is ${x + 1}, plus ${y + 1} makes ${x + y + 2}. That is ${d ? 'even, so dark' : 'odd, so light'}.`, show: [s] }; },
+  find(p){ const s = bfNextSq('f', BF_ALL, p), n = (BF.box.nf || { n: 0 }).n, flip = n >= 30 && Math.random() < .5; if (Math.random() < .5) return { s, key: 'f' + s, big: s, ask: `Tap this square. You sit on ${flip ? 'Black' : 'White'}'s side.`, tap: true, flip, ans: s, why: `This is ${s}.`, show: [s] };
+    const [x, y] = bfXY(s), near = bfMix([bfSq(x + 1, y), bfSq(x - 1, y), bfSq(x, y + 1), bfSq(x, y - 1), bfSq(7 - x, y), bfSq(x, 7 - y), bfSq(y, x)].filter(q => q && q !== s)); return { s, key: 'f' + s, ask: `Which square is marked? You sit on ${flip ? 'Black' : 'White'}'s side.`, mark: s, flip, opts: bfMix([s, ...new Set(near)].slice(0, 4)), ans: s, why: `It is ${s}.`, show: [s] }; },
+  line(p){ const s = bfNextSq('l', BF_ALL, p), k = bfPick([0, 1, 1, 2, 2]), [x, y] = bfXY(s), same = q => bfDark(q) === bfDark(s) && q !== s, on = q => { const [u, v] = bfXY(q); return q !== s && Math.abs(u - x) === Math.abs(v - y); };
+    const t = bfPick(BF_ALL.filter(q => k === 0 ? !same(q) && q !== s : k === 1 ? on(q) && Math.abs(bfXY(q)[0] - x) > 1 || on(q) && Math.random() < .2 : same(q) && !on(q))), A = ['Never', 'In one move', 'In two moves'], u = t && k === 2 ? bfTurn(s, t) : ''; if (!t) return bfMake.line(s);
+    return { s, key: 'l' + s, big: `${s} to ${t}`, ask: 'A bishop on an empty board. Can it get there?', opts: ['In one move', 'In two moves', 'Never'], ans: A[k], why: k === 0 ? `${s} is ${bfDark(s) ? 'dark' : 'light'} and ${t} is ${bfDark(t) ? 'dark' : 'light'}.` : k === 1 ? `The diagonal runs ${bfPath(s, t).join(', ')}.` : `Both are ${bfDark(s) ? 'dark' : 'light'}, but not on one diagonal. Going by ${u} works.`, show: k === 1 ? bfPath(s, t) : k === 2 ? [s, u, t] : [s, t] }; },
+  hop(p){ const s = bfNextSq('h', BF_ALL, p), h = bfHops(s), n = (BF.box.nh || { n: 0 }).n; if (n >= 30 && Math.random() < .35) { const t = bfPick(BF_ALL.filter(q => q !== s && bfFar(s, q) < 5)), d = bfFar(s, t); return { s, key: 'h' + s, big: `${s} to ${t}`, ask: 'How many knight jumps at least?', opts: ['1', '2', '3', '4'], ans: String(d), why: `It takes ${d}. The colors are ${bfDark(s) === bfDark(t) ? 'the same, so the number is even' : 'different, so the number is odd'}.`, show: [s, t] }; }
+    const [x, y] = bfXY(s), t = bfPick(h), bad = bfMix(BF_ALL.filter(q => q !== s && !h.includes(q) && Math.max(Math.abs(bfXY(q)[0] - x), Math.abs(bfXY(q)[1] - y)) < 4)).slice(0, 3); return { s, key: 'h' + s, big: s, ask: 'A knight stands here. Where can it jump?', opts: bfMix([t, ...bad]), ans: t, why: `From ${s} it reaches ${h.join(', ')}.`, show: [s, ...h] }; }
+};
+
+/* ---------- boards ---------- */
+function bfGrid(o = {}){ // squares you can tap, with whatever is allowed to show
+  const flip = !!o.flip; let h = '', back = '';
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const s = FILES[flip ? 7 - f : f] + (flip ? r + 1 : 8 - r); h += `<button type="button" data-bs="${s}" class="${(o.on || []).includes(s) ? 'sel' : ''}${o.good === s ? ' ok' : ''}${o.bad === s ? ' no' : ''}" aria-label="${o.hide ? `row ${r + 1}, column ${f + 1}` : s}"${o.off ? ' disabled' : ''}></button>`; }
+  if (o.discs) { const g = new Chess(o.discs); for (const s of BF_ALL) { const p = g.get(s); if (!p) continue; const [x, y] = bfXY(s); back += `<i class="bfd ${o.one ? 'x' : p.color}" style="left:${(flip ? 7 - x : x) * 12.5}%;top:${(flip ? y : 7 - y) * 12.5}%"></i>`; } }
+  return `<div class="cqb">${gBoard(o.fen || '8/8/8/8/8/8/8/8 w - - 0 1', flip, { marks: [], last: o.last || [], alt: 'Board' })}${o.hide ? '' : cnCo(flip)}${back}<div class="cqs">${h}</div></div>`;
+}
+const bfShow = (list, flip) => `<div class="cqb bfs">${gBoard('8/8/8/8/8/8/8/8 w - - 0 1', flip, { last: list, alt: list.join(', ') })}${cnCo(flip)}</div>`;
+
+/* ---------- pages ---------- */
+function bfIndex(){
+  const nx = BF_STEPS.find(s => !bfDone(s.id)) || BF_STEPS[7], due = bfDueN(), on = store.get('bf_game', null);
+  return `<div class="cnx bfx"><h2>Blindfold</h2><p class="lede">Learn to play without seeing the board, starting from the squares themselves. Ten minutes a day beats an hour on Sunday.</p>
+    <div class="acts"><button class="btn pri" data-bf="${nx.id}">${(BF.last[nx.id] || []).length ? 'Go on' : 'Start'}: ${esc(nx.name.toLowerCase())}</button>${on ? '<button class="btn" data-bfa="resume">Back to your unseen game</button>' : ''}${due ? `<button class="btn" data-bfa="due">Repeat ${Math.min(due, 20)} from earlier days</button>` : ''}</div>
+    <section><h2>The empty board</h2><p>Steps 1 to 4. Without these, every later step is much harder.</p><ul>${BF_STEPS.slice(0, 4).map(bfRow).join('')}</ul></section>
+    <section><h2>Pieces in your head</h2><p>Steps 5 to 8. Each one gets longer when you do well and shorter when you don't.</p><ul>${BF_STEPS.slice(4).map(bfRow).join('')}</ul></section>
+    <section class="bfw"><h2>What the research says</h2><p><b>You don't need a sharp picture.</b> Alekhine described only a vague, colorless surface. In experiments, players leaned on their sense of place, not on words or on what the pieces look like.</p><p><b>Meaning beats memorizing.</b> Players remember what a piece is doing far better than pieces that do nothing.</p><p><b>Quiz yourself and spread it out.</b> Those are the two study methods with the best support, so missed questions return here after a few turns and again on later days.</p><p><b>What isn't proven:</b> the order of these steps comes from coaches, not from an experiment, and nobody has measured how long it takes. Expect months.</p><p class="note">From Campitelli and Gobet 2005, Robbins 1996, Saariluoma and Kalakoski 1998, Hearst 2009, and Dunlosky 2013.</p></section></div>`;
+}
+const bfRow = s => `<li><button data-bf="${s.id}"><b>${BF_STEPS.indexOf(s) + 1}. ${esc(s.name)}</b><span>${esc(s.one)}</span><i>${bfNote(s.id)}</i></button></li>`;
+function bfPage(s){
+  const i = BF_STEPS.indexOf(s), pv = BF_STEPS[i - 1], nx = BF_STEPS[i + 1], r = bfRec(s.id);
+  const lvl = s.id === 'hold' ? `You are at ${BF.lv.hold} pieces. Goal: ${BF_TOP.hold}.` : s.id === 'follow' ? `You are at ${BF.lv.follow} moves, counting both sides. Goal: ${BF_TOP.follow}.` : s.id === 'solve' ? `Positions with up to ${BF.lv.solve} pieces. Goal: ${BF_TOP.solve}.` : s.id === 'play' ? 'Goal: a game of 20 moves or more on an empty board, with 3 looks or fewer.' : s.goal;
+  return `<article class="guide lesson bfp"><button class="btn sm" data-bf="">All steps</button><h2 id="bfT" tabindex="-1">${esc(s.name)}</h2><p class="lede">${esc(s.one)}</p>
+    <section><h3>How to do it</h3><ul>${s.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${s.id === 'color' ? `<div class="bfq">${bfShow([], false)}<i aria-hidden="true"></i></div><p class="note">Learn the marked quarter. The other three repeat it.</p>` : ''}</section>
+    <section><h3>${s.id === 'play' ? 'New game' : 'Practice'}</h3><p>${lvl}${s.fast && r.n ? ` Right now: ${r.ok} of ${r.n}, usually in ${(r.mid / 1000).toFixed(1)} seconds.` : ''}</p>${s.id === 'play' ? bfSetup() : `<div class="acts"><button class="btn pri" data-bfa="go">${s.fast ? 'Ask me 10' : 'Start'}</button></div>`}</section>
+    <nav class="cnn" aria-label="Other steps">${pv ? `<button data-bf="${pv.id}"><small>Before</small>${esc(pv.name)}</button>` : '<i></i>'}${nx ? `<button data-bf="${nx.id}"><small>Next</small>${esc(nx.name)}</button>` : ''}</nav></article>`;
+}
+const BF_HELP = [['Discs in two colors', 'You see where each side stands.'], ['Discs in one color', 'You see where something stands.'], ['Empty board', 'You tap squares, but no pieces show.'], ['No board', 'You only read moves and type yours.']];
+const bfSet = () => Object.assign({ side: 'w', lv: 0, help: 0, say: false }, store.get('bf_set', {}));
+function bfSetup(){ const c = bfSet(), seg = (k, a) => `<div class="gj" role="group">${a.map((x, i) => { const v = Array.isArray(x) ? x[1] : i; return `<button type="button" data-bfs="${k}" data-v="${v}" aria-pressed="${c[k] === v}">${Array.isArray(x) ? x[0] : x}</button>`; }).join('')}</div>`;
+  return `<div class="bfset"><h4>What you see</h4>${seg('help', BF_HELP.map(x => x[0]))}<p class="note">${BF_HELP[c.help][1]}</p><h4>You play</h4>${seg('side', [['White', 'w'], ['Black', 'b']])}<h4>Opponent</h4>${seg('lv', ['Easy', 'Medium', 'Hard'])}${'speechSynthesis' in window ? `<label class="bfl"><input type="checkbox" data-bfs="say"${c.say ? ' checked' : ''}> Read the opponent's moves aloud</label>` : ''}<div class="acts"><button class="btn pri" data-bfa="new">Start the game</button>${store.get('bf_game', null) ? '<button class="btn" data-bfa="resume">Back to your unfinished game</button>' : ''}</div></div>`; }
+
+/* ---------- a round of 10 questions ---------- */
+function bfRound(id, keys){ bf = { id, kind: 'round', i: 0, ok: 0, n: keys ? Math.min(keys.length, 20) : 10, miss: [], keys }; bfAsk(); }
+function bfAsk(){
+  if (bf.i >= bf.n) { bf.over = true; renderBlind(); bfFocus(); return; }
+  if (bf.keys) { const k = bf.keys[bf.i], id = { c: 'color', f: 'find', l: 'line', h: 'hop' }[k[0]], was = bfNextSq; bf.id = id; bfNextSq = () => k.slice(1); try { bf.q = bfMake[id](); } finally { bfNextSq = was; } }
+  else bf.q = bfMake[bf.id](bf.q && bf.q.s);
+  bf.pick = null; bf.t = performance.now(); renderBlind(); bfFocus();
+}
+const bfFocus = () => { const e = document.querySelector('#blind .bfgo') || document.querySelector('#blind .bfa'); if (e) e.focus({ preventScroll: true }); };
+function bfAnswer(v){
+  const q = bf.q; if (bf.pick != null) return; const ms = Math.min(60000, performance.now() - bf.t), ok = v === q.ans; bf.pick = v; bf.good = ok; bf.ms = ms; if (ok) bf.ok++; else bf.miss.push(q);
+  BF.q++; bfKey(q.key, ok); const nk = 'n' + q.key[0]; BF.box[nk] = { n: ((BF.box[nk] || {}).n || 0) + (ok ? 1 : 0) }; (BF.last[bf.id] = BF.last[bf.id] || []).push([ok ? 1 : 0, Math.round(ms)]); BF.last[bf.id] = BF.last[bf.id].slice(-20); bfSave(); renderBlind();
+  if (ok && ms < bfStep(bf.id).fast) { const me = bf, i = bf.i; setTimeout(() => { if (bf === me && bf.i === i && bf.pick != null) { bf.i++; bfAsk(); } }, 650); } else bfFocus();
+}
+function bfRoundHtml(){
+  const s = bfStep(bf.id); if (bf.over) { const nx = BF_STEPS[BF_STEPS.indexOf(s) + 1]; return `<div class="bfr"><h2 class="bfa" tabindex="-1">${bf.ok} of ${bf.n} right</h2>${bf.miss.length ? `<p>These come back soon:</p><ul class="bfm">${bf.miss.map(q => `<li><b>${esc(q.big || q.ans)}</b> ${esc(q.why)}</li>`).join('')}</ul>` : '<p>No mistakes.</p>'}<div class="acts"><button class="btn pri bfgo" data-bfa="${bf.keys ? 'quit' : 'go'}">${bf.keys ? 'Done' : 'Ask me 10 more'}</button>${!bf.keys && nx && bfDone(s.id) ? `<button class="btn" data-bf="${nx.id}">Next step: ${esc(nx.name.toLowerCase())}</button>` : ''}${bf.keys ? '' : '<button class="btn" data-bfa="quit">Stop</button>'}</div></div>`; }
+  const q = bf.q, p = bf.pick, no = p != null && !bf.good;
+  return `<div class="bfr"><p class="bfn"><span>${esc(s.name)}, ${bf.i + 1} of ${bf.n}</span><button class="btn sm" data-bfa="quit">Stop</button></p>
+    ${q.big ? `<p class="bfbig bfa" tabindex="-1">${esc(q.big)}</p>` : ''}<p class="bfask">${esc(q.ask)}</p>
+    ${q.tap ? bfGrid({ flip: q.flip, hide: true, off: p != null, good: p != null ? q.ans : '', bad: no ? p : '' }) : q.mark ? bfGrid({ flip: q.flip, hide: true, off: true, on: [q.mark] }) : ''}
+    ${q.opts ? `<div class="bfo n${q.opts.length}">${q.opts.map((o, i) => `<button type="button" data-bo="${esc(o)}" class="${p != null && o === q.ans ? 'ok' : no && o === p ? 'no' : ''}"${p != null ? ' disabled' : ''}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>` : ''}
+    <div class="bff" role="status">${p == null ? '' : bf.good ? `<p class="good">Right${bf.ms >= s.fast ? `, in ${(bf.ms / 1000).toFixed(1)} seconds` : ''}. ${bf.ms >= s.fast ? esc(q.why) : ''}</p>` : `<p class="bad">It is ${esc(q.opts && !/^[a-h][1-8]$/.test(q.ans) ? q.ans.toLowerCase() : q.ans)}. ${esc(q.why)}</p>${q.tap || q.mark ? '' : bfShow(q.show, false)}`}</div>
+    ${p != null && !(bf.good && bf.ms < s.fast) ? '<div class="acts"><button class="btn pri bfgo" data-bfa="next">Next</button></div>' : ''}</div>`;
+}
+
+/* ---------- hold a few pieces, follow a game ---------- */
+const bfList = (g, c) => { const a = []; for (const t of 'kqrbnp') for (const s of BF_ALL) { const p = g.get(s); if (p && p.color === c && p.type === t) a.push([t, s]); } const by = {}; a.forEach(([t, s]) => (by[t] = by[t] || []).push(s)); return Object.keys(by).map(t => `${bfWord[t]}${by[t].length > 1 ? 's' : ''} ${by[t].join(', ')}`).join('; '); };
+const bfListHtml = g => `<dl class="bfpc"><div><dt>White</dt><dd>${bfList(g, 'w')}</dd></div><div><dt>Black</dt><dd>${bfList(g, 'b')}</dd></div></dl>`;
+function bfSmall(n){ for (let k = 0; k < 400; k++) { const sq = bfMix(BF_ALL), g = new Chess(); g.clear(); const kinds = ['r', 'n', 'b', 'q', 'p', 'r', 'n', 'p']; let ok = g.put({ type: 'k', color: 'w' }, sq.pop()) && g.put({ type: 'k', color: 'b' }, sq.pop()); for (let i = 2; ok && i < n; i++) { const t = kinds[Math.floor(Math.random() * kinds.length)]; let s = sq.pop(); if (t === 'p') while (s && (s[1] === '1' || s[1] === '8' || s[1] === '2' || s[1] === '7')) s = sq.pop(); ok = s && g.put({ type: t, color: i % 2 ? 'b' : 'w' }, s); }
+  if (!ok) continue; try { const f = g.fen().split(' '); f[1] = 'w'; f[2] = '-'; f[3] = '-'; const a = new Chess(f.join(' ')); f[1] = 'b'; const b = new Chess(f.join(' ')); if (a.inCheck() || b.inCheck() || a.moves().length < 6 || b.moves().length < 3) continue; return a; } catch (e) {} } return null; }
+const bfQs = (g, touched) => { // three questions about the position now in your head
+  const out = [], on = BF_ALL.filter(s => g.get(s)), t = [...new Set(touched)]; const a = bfPick(t.filter(s => g.get(s))) || bfPick(on), left = bfPick(t.filter(s => !g.get(s) && s !== a)), pool = ['k', 'q', 'r', 'b', 'n', 'p'].flatMap(x => [{ type: x, color: 'w' }, { type: x, color: 'b' }]);
+  const what = s => { const p = g.get(s), n = bfName(p); const near = bfMix([...new Set(on.map(x => bfName(g.get(x))).concat(pool.map(bfName)))].filter(x => x !== n)).slice(0, 3); if (p && !near.includes('Nothing')) near[2] = 'Nothing'; return { ask: `What stands on ${s}?`, opts: bfMix([n, ...near]), ans: n, at: s }; };
+  out.push(what(a)); if (left) out.push(what(left)); const one = bfMix(on).find(s => { const p = g.get(s); return s !== a && p.type !== 'p' && on.filter(x => { const y = g.get(x); return y.type === p.type && y.color === p.color; }).length === 1; }); if (one) out.push({ ask: `Where is the ${bfName(g.get(one)).replace(/^./, c => c.toLowerCase())}?`, tap: true, ans: one, at: one });
+  while (out.length < 3) { const s = bfPick(on.filter(x => !out.some(q => q.at === x))); if (!s) break; out.push(what(s)); } return bfMix(out); };
+function bfMind(id){
+  const b = { id, kind: 'mind', step: 0, k: 0, ok: 0, res: [] };
+  if (id === 'hold') { const n = BF.lv.hold, g = bfSmall(n); if (!g) return bfMind(id); b.g0 = g.fen(); b.phase = 'read'; b.mv = []; b.touch = []; const h = new Chess(b.g0), m = n < 4 ? 2 : n < 6 ? 3 : 4; for (let i = 0; i < m; i++) { const ms = h.moves({ verbose: true }); if (!ms.length) break; const quiet = ms.filter(x => !x.captured && !x.promotion), x = bfPick(quiet.length && Math.random() < .8 ? quiet : ms); h.move(x.san); b.mv.push(x.san); b.touch.push(x.from, x.to); } b.end = h.fen(); b.from = b.g0; b.lab = `${n} pieces`; }
+  else { const L = OPENINGS.flatMap(o => o.lines.filter(l => l.kind !== 'puzzle' && !l.fen && l.pgn).map(l => [o, l])); let c, x; for (let i = 0; i < 40; i++) { x = bfPick(L); try { c = compiled(x[1]); } catch (e) { c = null; } if (c && c.moves.length >= BF.lv.follow) break; } const n = Math.min(BF.lv.follow, c.moves.length); b.mv = c.moves.slice(0, n).map(m => m.san); b.touch = c.moves.slice(0, n).flatMap(m => [m.from, m.to]); b.from = c.fens[0]; b.end = c.fens[n]; b.phase = 'moves'; b.lab = `${n} moves`; b.nm = x[0].name; }
+  b.qs = bfQs(new Chess(b.end), b.touch); bf = b; renderBlind(); bfFocus();
+}
+const bfNo = (fen, i) => { const p = fen.split(' '), b = p[1] === 'b' ? 1 : 0, n = +p[5] || 1, k = i + b; return `${n + (k >> 1)}${k % 2 ? '...' : '.'}`; };
+function bfMindAns(v){ const q = bf.qs[bf.k]; if (bf.pick != null) return; bf.pick = v; bf.good = v === q.ans; if (bf.good) bf.ok++; bf.res.push(bf.good); renderBlind(); bfFocus(); }
+function bfMindEnd(){ const id = bf.id, all = bf.ok === bf.qs.length, a = (BF.last[id] = (BF.last[id] || []).concat([[all ? 1 : 0, 0]]).slice(-20)), run = a.slice(-2), step = id === 'follow' ? 2 : 1, lo = id === 'follow' ? 4 : 3, hi = id === 'follow' ? 30 : 9; bf.was = BF.lv[id]; if (run.length === 2 && run.every(x => x[0])) { BF.lv[id] = Math.min(hi, BF.lv[id] + step); a.push([0, 0]); a.pop(); BF.last[id] = a.slice(0, -1); } else if (run.length === 2 && run.every(x => !x[0]) && bf.ok < 2) { BF.lv[id] = Math.max(lo, BF.lv[id] - step); BF.last[id] = a.slice(0, -1); } bfSave(); bf.over = true; renderBlind(); bfFocus(); }
+function bfMindHtml(){
+  const s = bfStep(bf.id), top = `<p class="bfn"><span>${esc(s.name)}, ${esc(bf.lab)}</span><button class="btn sm" data-bfa="quit">Stop</button></p>`;
+  if (bf.over) { const l = BF.lv[bf.id], u = bf.id === 'follow' ? 'moves' : 'pieces'; return `<div class="bfr"><h2 class="bfa" tabindex="-1">${bf.ok} of ${bf.qs.length} right</h2><p>${l > bf.was ? `Two clean in a row. Next time: ${l} ${u}.` : l < bf.was ? `Next time: ${l} ${u}.` : bf.ok === bf.qs.length ? 'One more clean one and it gets longer.' : 'Here is what the position was.'}${bf.nm ? ` The opening was the ${esc(bf.nm.replace(/ \(as .*/, ''))}.` : ''}</p>${gBoard(bf.end, false, { alt: 'The final position' })}<div class="acts"><button class="btn pri bfgo" data-bfa="go">Another one</button><button class="btn" data-bfa="quit">Stop</button></div></div>`; }
+  if (bf.phase === 'read') return `<div class="bfr">${top}<p class="bfask bfa" tabindex="-1">Place these in your head. Take your time.</p>${bfListHtml(new Chess(bf.from))}<div class="acts"><button class="btn pri" data-bfa="ready">I have it</button></div></div>`;
+  if (bf.phase === 'moves') return `<div class="bfr">${top}<p class="bfask">${bf.id === 'follow' && !bf.step ? 'Start from the normal starting position. ' : ''}Move ${bf.step + 1} of ${bf.mv.length}</p><p class="bfbig bfa" tabindex="-1">${bfNo(bf.from, bf.step)} ${esc(bf.mv[bf.step])}</p><div class="acts"><button class="btn pri bfgo" data-bfa="mv">${bf.step + 1 < bf.mv.length ? 'Next move' : 'Ask me'}</button>${bf.step ? '<button class="btn" data-bfa="mvb">Back one</button>' : ''}</div></div>`;
+  const q = bf.qs[bf.k], p = bf.pick, no = p != null && !bf.good;
+  return `<div class="bfr">${top}<p class="bfask bfa" tabindex="-1">${esc(q.ask)}</p>${q.tap ? bfGrid({ off: p != null, good: p != null ? q.ans : '', bad: no ? p : '' }) : `<div class="bfo n4">${q.opts.map((o, i) => `<button type="button" data-bo="${esc(o)}" class="${p != null && o === q.ans ? 'ok' : no && o === p ? 'no' : ''}"${p != null ? ' disabled' : ''}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>`}<div class="bff" role="status">${p == null ? '' : bf.good ? '<p class="good">Right.</p>' : `<p class="bad">It is ${q.tap ? esc(q.ans) : esc(q.ans.toLowerCase().replace(/^(white|black)/, bfCap))}.</p>`}</div>${p != null ? `<div class="acts"><button class="btn pri bfgo" data-bfa="nextq">${bf.k + 1 < bf.qs.length ? 'Next question' : 'See the position'}</button></div>` : ''}</div>`;
+}
+
+/* ---------- solve unseen ---------- */
+const bfCount = f => (f.split(' ')[0].match(/[a-z]/gi) || []).length;
+async function bfSolve(){
+  bf = { id: 'solve', kind: 'solve', wait: true }; renderBlind(); if (!PZ.data) { await PZ.load(); for (let i = 0; i < 100 && !PZ.data && !PZ.err; i++) await new Promise(r => setTimeout(r, 100)); } if (!bf || bf.kind !== 'solve') return; if (!PZ.data) { bf.err = true; renderBlind(); return; }
+  const seen = BF.solved = BF.solved || [], n = BF.lv.solve, all = PZ.data.rows.filter(r => r[1] < 1500 && bfCount(r[4]) <= n + 1 && bfCount(r[4]) >= Math.min(n - 1, 7)); let pool = all.filter(r => !seen.includes(r[0])); if (!pool.length) { BF.solved = []; pool = all; } if (!pool.length) pool = PZ.data.rows.filter(r => r[1] < 1500 && bfCount(r[4]) <= 8);
+  pool.sort((a, b) => a[1] - b[1]); const r = bfPick(pool.slice(0, 40)), c = compileLine(Chess, r[5], r[4]); bf = { id: 'solve', kind: 'solve', r, c, at: 1, tries: 0, sel: '', msg: '' }; renderBlind(); bfFocus();
+}
+function bfTry(fen, from, to, promo){ const g = new Chess(fen); try { return g.move({ from, to, promotion: promo || 'q' }); } catch (e) { return null; } }
+function bfRead(fen, t){ // "nf3", "Ng1-f3", "e2e4", "0-0", "exd5"
+  const g = new Chess(fen); t = t.trim().replace(/^\d+\.+\s*/, '').replace(/[+#!?]/g, '').replace(/0/g, 'O'); if (!t) return null; const flat = x => x.replace(/[+#=x-]/g, '').toLowerCase(), ms = g.moves({ verbose: true }); const cas = /^o-?o(-?o)?$/i.test(t);
+  if (cas) { const w = t.replace(/-/g, '').length > 2 ? 'O-O-O' : 'O-O'; return ms.find(m => m.san.replace(/[+#]/g, '') === w) || null; }
+  let hit = ms.filter(m => m.san.replace(/[+#]/g, '') === t); if (hit.length !== 1) { const long = t.toLowerCase().match(/^([nbrqk])?([a-h][1-8])[-x]?([a-h][1-8])=?([qrbn])?$/); if (long) hit = ms.filter(m => m.from === long[2] && m.to === long[3] && (!m.promotion || m.promotion === (long[4] || 'q'))); }
+  if (hit.length !== 1) { const k = flat(t), big = /^[NBRQK]/.test(t); hit = ms.filter(m => flat(m.san) === k && (!/^b/i.test(t) || !/^b/i.test(m.san) || big === /^B/.test(m.san))); if (hit.length > 1) hit = hit.filter(m => big === /^[NBRQK]/.test(m.san)); if (!hit.length) hit = ms.filter(m => m.promotion === 'q' && flat(m.san).slice(0, -1) === k); } return hit.length === 1 ? hit[0] : null; }
+function bfSolveMove(m){ const c = bf.c, want = c.moves[bf.at], fen = c.fens[bf.at]; const mate = m && /#$/.test(m.san); if (!m) { bf.msg = 'That move is not possible here.'; bf.tries++; } else if (m.san === want.san || mate) { bf.at++; if (mate || bf.at >= c.moves.length) return bfSolveEnd(true); bf.msg = `Yes, ${m.san}. The reply is ${c.moves[bf.at].san}. Your move again.`; bf.at++; if (bf.at >= c.moves.length) return bfSolveEnd(true); } else { bf.tries++; bf.msg = `${m.san} is possible, but there is better.`; } bf.sel = ''; renderBlind(); const i = $('bfmove'); if (i && !matchMedia('(hover: none)').matches) i.focus({ preventScroll: true }); }
+function bfSolveEnd(won){ const clean = won && !bf.tries && !bf.looked, a = (BF.last.solve = (BF.last.solve || []).concat([[clean ? 1 : 0, 0]]).slice(-20)); (BF.solved = BF.solved || []).push(bf.r[0]); BF.solved = BF.solved.slice(-300); bf.was = BF.lv.solve; const l3 = a.slice(-3); if (l3.length === 3 && l3.every(x => x[0])) { BF.lv.solve = Math.min(12, BF.lv.solve + 1); BF.last.solve = a.slice(0, -2); } else if (l3.length === 3 && l3.every(x => !x[0])) { BF.lv.solve = Math.max(5, BF.lv.solve - 1); BF.last.solve = a.slice(0, -2); } bfSave(); bf.over = true; bf.won = won; renderBlind(); bfFocus(); }
+const bfForm = lab => `<form class="bff2" data-bform><label for="bfmove">${lab}</label><div><input id="bfmove" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Nf3"><button class="btn pri">Play</button></div></form>`;
+function bfSolveHtml(){
+  if (bf.err) return '<div class="bfr"><p class="bfask">The puzzles could not load. Check the connection and try again.</p><div class="acts"><button class="btn" data-bfa="quit">Back</button></div></div>'; if (bf.wait) return '<div class="bfr"><p class="bfask">Getting a position…</p></div>';
+  const c = bf.c, me = c.fens[1].split(' ')[1], g = new Chess(c.fens[1]);
+  if (bf.over) return `<div class="bfr"><h2 class="bfa" tabindex="-1">${bf.won ? 'Solved' : 'The answer'}</h2><p>${c.moves.slice(1).map((m, i) => `${bfNo(c.fens[1], i)} ${esc(m.san)}`).join(' ')}${BF.lv.solve > bf.was ? `. Three clean in a row, so next time up to ${BF.lv.solve} pieces.` : ''}</p>${gBoard(c.fens[1], me === 'b', { alt: 'The position' })}<div class="acts"><button class="btn pri bfgo" data-bfa="go">Another one</button><button class="btn" data-bfa="quit">Stop</button></div></div>`;
+  return `<div class="bfr"><p class="bfn"><span>${colorName(me)} to move. Rated ${bf.r[1]}.</span><button class="btn sm" data-bfa="quit">Stop</button></p>${bfListHtml(g)}<p class="bff bfa" role="status" tabindex="-1">${esc(bf.msg) || 'Tap the two squares of your move, or type it.'}</p>${bfGrid({ flip: me === 'b', on: bf.sel ? [bf.sel] : [] })}${bfForm('Your move')}<div class="acts"><button class="btn" data-bfa="giveup">Show the answer</button></div></div>`;
+}
+
+/* ---------- play unseen ---------- */
+let bfEng = null;
+const bfSay = t => { if (!bf || !bf.say || !('speechSynthesis' in window)) return; const w = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' }; let s = t.startsWith('O-O-O') ? 'castles queenside' : t.startsWith('O-O') ? 'castles kingside' : t.replace(/=([QRBN])/, (a, p) => ' promotes to ' + w[p]).replace(/^([NBRQK])/, a => w[a] + ' ').replace('x', ' takes ').replace(/([a-h])([1-8])/g, ' $1 $2 '); if (/#/.test(t)) s += ', checkmate'; else if (/\+/.test(t)) s += ', check'; const u = new SpeechSynthesisUtterance(s.replace(/[+#]/g, '').replace(/\ba\b/g, 'A')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+const bfKeep = () => store.set('bf_game', { mv: bf.mv, side: bf.side, lv: bf.lv, help: bf.help, say: bf.say, looks: bf.looks, wrong: bf.wrong });
+function bfPlay(o){ const g = new Chess(); (o.mv || []).forEach(m => g.move(m)); bf = Object.assign({ id: 'play', kind: 'play', looks: 0, wrong: 0, sel: '', msg: '' }, o, { mv: (o.mv || []).slice(), g }); BFS.sel = 'play'; renderBlind(); bfFocus(); if (g.isGameOver()) bfOver(); else if (g.turn() !== bf.side) bfReply(); }
+async function bfReply(){
+  const me = bf, fen = bf.g.fen(); bf.think = true; renderBlind();
+  if (!bfEng) bfEng = new Promise((ok, no) => { const x = new Engine(() => ok(x)); if (x.fail) no(x.fail); setTimeout(() => no(new Error('engine')), 60000); });
+  let e; try { e = await bfEng; } catch (x) { bfEng = null; if (bf === me) { bf.think = false; bf.msg = 'The computer could not start. Reload the page. Your game is saved.'; renderBlind(); } return; }
+  const r = await e.analyze(fen, { depth: [5, 7, 11][bf.lv], multipv: [8, 5, 3][bf.lv] }); if (bf !== me || bf.g.fen() !== fen) return; const s = bf.g.turn() === 'w' ? 1 : -1, val = x => { return s * x.score.v; }, ls = r.lines.filter(l => l.pv && l.pv[0]).map(l => [l.pv[0], val(l)]), best = Math.max(...ls.map(l => l[1])), T = [130, 55, 12][bf.lv], w = ls.map(l => Math.exp((Math.max(l[1], best - 900) - best) / T)); let k = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && (k -= w[i]) > 0) i++;
+  const u = ls.length ? ls[i][0] : r.best, m = bf.g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); bf.mv.push(m.san); bf.think = false; bf.msg = ''; bf.lastOpp = m.san; bfKeep(); bfSay(m.san); if (bf.g.isGameOver()) return bfOver(); renderBlind(); const f = $('bfmove'); if (f && !matchMedia('(hover: none)').matches) f.focus({ preventScroll: true });
+}
+function bfMine(m){ if (bf.think) return; if (!m) { bf.wrong++; bf.msg = bf.g.inCheck() ? 'That move is not possible. You are in check.' : 'That move is not possible. Check where the piece really is.'; bf.sel = ''; bfKeep(); renderBlind(); return; } bf.g.move(m.san); bf.mv.push(m.san); bf.sel = ''; bf.msg = ''; bfKeep(); if (bf.g.isGameOver()) return bfOver(); bfReply(); }
+function bfOver(quit){ const g = bf.g, mate = g.isCheckmate(), won = mate && g.turn() !== bf.side; bf.res = quit || (mate && !won) ? (bf.side === 'w' ? '0-1' : '1-0') : won ? (bf.side === 'w' ? '1-0' : '0-1') : '1/2-1/2'; bf.end = quit ? 'You resigned' : mate ? (won ? 'You won by checkmate' : 'Checkmate. The computer won') : g.isStalemate() ? 'A draw by stalemate' : 'A draw'; bf.over = true; bf.think = false; const n = Math.ceil(bf.mv.length / 2); if (bf.mv.length > 5) { BF.games.push({ d: Date.now(), help: bf.help, looks: bf.looks, wrong: bf.wrong, n, res: bf.res, side: bf.side }); BF.games = BF.games.slice(-60); bfSave(); } store.set('bf_game', null); if (bfEng) { bfEng.then(e => e.kill(), () => {}); bfEng = null; } renderBlind(); bfFocus(); }
+const bfPgn = () => { const me = MY.user || S.user || 'You', d = new Date(), p = x => String(x).padStart(2, '0'); return `[Event "Blindfold practice"]\n[Date "${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}"]\n[White "${bf.side === 'w' ? me : 'Stockfish'}"]\n[Black "${bf.side === 'b' ? me : 'Stockfish'}"]\n[Result "${bf.res}"]\n\n${bf.mv.map((m, i) => (i % 2 ? '' : i / 2 + 1 + '. ') + m).join(' ')} ${bf.res}`; };
+function bfPlayHtml(){
+  const g = bf.g, flip = bf.side === 'b', n = Math.ceil(bf.mv.length / 2);
+  if (bf.over) return `<div class="bfr"><h2 class="bfa" tabindex="-1">${bf.end}</h2><p>${n} moves, ${bf.looks} look${bf.looks === 1 ? '' : 's'}, ${bf.wrong} impossible move${bf.wrong === 1 ? '' : 's'}.${bf.looks <= 3 && bf.help < 3 && n >= 20 ? ` You are ready for less help: ${BF_HELP[bf.help + 1][0].toLowerCase()}.` : ''}</p>${gBoard(g.fen(), flip, { alt: 'The final position' })}<div class="acts">${bf.mv.length > 3 ? '<button class="btn pri bfgo" data-bfa="review">Review this game</button>' : ''}<button class="btn" data-bfa="quit">Done</button></div></div>`;
+  const i = bf.mv.length - 1, start = new Chess().fen(), oppLast = i >= 0 && g.turn() === bf.side;
+  return `<div class="bfr"><p class="bfn"><span>${BF_HELP[bf.help][0]}. ${bf.looks} look${bf.looks === 1 ? '' : 's'}.</span><button class="btn sm" data-bfa="leave">Leave</button></p>
+    <p class="bfbig bfa" role="status" tabindex="-1">${bf.think ? 'Thinking…' : oppLast ? `${bfNo(start, i)} ${esc(bf.mv[i])}` : 'Your move'}</p><p class="bff">${bf.msg ? `<span class="bad">${esc(bf.msg)}</span>` : bf.think ? `You played ${esc(bf.mv[i] || '')}.` : g.inCheck() ? 'You are in check.' : bf.help < 3 ? 'Tap the two squares of your move, or type it.' : 'Type your move.'}</p>
+    ${bf.peek ? gBoard(g.fen(), flip, { alt: 'A look at the board' }) : bf.help < 3 ? bfGrid({ flip, on: bf.sel ? [bf.sel] : [], discs: bf.help < 2 ? g.fen() : '', one: bf.help === 1, off: bf.think }) : ''}${bfForm('Your move')}
+    <div class="acts"><button class="btn" data-bfa="look"${bf.peek ? ' disabled' : ''}>Look for 3 seconds</button><button class="btn" data-bfa="list" aria-expanded="${!!bf.list}">${bf.list ? 'Hide the moves' : 'Show the moves'}</button>${bf.say ? '<button class="btn" data-bfa="again">Say it again</button>' : ''}<button class="btn" data-bfa="resign">${bf.sure ? 'Really resign?' : 'Resign'}</button></div>${bf.list ? `<p class="bfmv">${bf.mv.map((m, k) => (k % 2 ? '' : `<b>${k / 2 + 1}.</b> `) + esc(m)).join(' ')}</p>` : ''}</div>`;
+}
+
+/* ---------- wiring ---------- */
+const BFS = { sel: '' };
+function renderBlind(){ const el = $('blind'); if (!el) return; const s = bfStep(BFS.sel), keep = $('bfmove') ? $('bfmove').value : ''; el.innerHTML = bf ? `<h2 class="sr">${esc(bfStep(bf.id).name)}</h2>` + ({ round: bfRoundHtml, mind: bfMindHtml, solve: bfSolveHtml, play: bfPlayHtml }[bf.kind])() : s ? bfPage(s) : bfIndex(); if (keep && bf && !bf.sel && $('bfmove') && bf.peek) $('bfmove').value = keep; }
+function bfQuit(){ bf = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (bfEng) { bfEng.then(e => e.kill(), () => {}); bfEng = null; } renderBlind(); scrollTo({ top: 0, behavior: 'instant' }); }
+function bfOpen(id){ bf = null; BFS.sel = id; renderBlind(); scrollTo({ top: 0, behavior: 'instant' }); if (id) { const t = $('bfT'); if (t) t.focus({ preventScroll: true }); } }
+const bfGo = id => { scrollTo({ top: 0, behavior: 'instant' }); if (bfStep(id).fast) bfRound(id); else if (id === 'solve') bfSolve(); else bfMind(id); };
+$('blind').addEventListener('click', e => {
+  const b = e.target.closest('[data-bf],[data-bfa],[data-bo],[data-bs],[data-bfs]'); if (!b || b.disabled) return; const d = b.dataset;
+  if ('bf' in d) { if (d.bf && !BFS.sel && b.classList.contains('pri') && (BF.last[d.bf] || []).length && d.bf !== 'play') { BFS.sel = d.bf; bfGo(d.bf); return; } bfOpen(d.bf); return; }
+  if (d.bo) { bf.kind === 'round' ? bfAnswer(d.bo) : bfMindAns(d.bo); return; }
+  if (d.bs) { if (bf.kind === 'round') { bfAnswer(d.bs); return; } if (bf.kind === 'mind') { bfMindAns(d.bs); return; } if (!bf.sel) { bf.sel = d.bs; bf.msg = ''; renderBlind(); const f = document.querySelector(`#blind [data-bs="${d.bs}"]`); if (f) f.focus({ preventScroll: true }); return; } if (bf.sel === d.bs) { bf.sel = ''; renderBlind(); return; } const m = bfTry(bf.kind === 'play' ? bf.g.fen() : bf.c.fens[bf.at], bf.sel, d.bs); bf.kind === 'play' ? bfMine(m) : bfSolveMove(m); return; }
+  if (d.bfs) { const c = bfSet(); if (d.bfs === 'say') c.say = b.checked; else c[d.bfs] = d.bfs === 'side' ? d.v : +d.v; store.set('bf_set', c); if (d.bfs !== 'say') { renderBlind(); const f = document.querySelector(`#blind [data-bfs="${d.bfs}"][data-v="${d.v}"]`); if (f) f.focus({ preventScroll: true }); } return; }
+  const a = d.bfa;
+  if (a === 'go') bfGo(bf ? bf.id : BFS.sel); else if (a === 'quit') bfQuit(); else if (a === 'next') { bf.i++; bfAsk(); }
+  else if (a === 'due') { const k = bfMix(Object.keys(BF.box).filter(x => BF.box[x].t && BF.box[x].t <= Date.now())); bfRound(null, k); }
+  else if (a === 'ready') { bf.phase = 'moves'; renderBlind(); bfFocus(); } else if (a === 'mv') { if (++bf.step >= bf.mv.length) { bf.phase = 'ask'; bf.pick = null; } renderBlind(); bfFocus(); } else if (a === 'mvb') { bf.step--; renderBlind(); bfFocus(); }
+  else if (a === 'nextq') { bf.k++; bf.pick = null; if (bf.k >= bf.qs.length) bfMindEnd(); else { renderBlind(); bfFocus(); } }
+  else if (a === 'giveup') bfSolveEnd(false);
+  else if (a === 'new') { scrollTo({ top: 0, behavior: 'instant' }); bfPlay(bfSet()); } else if (a === 'resume') { const g = store.get('bf_game', null); if (g) { scrollTo({ top: 0, behavior: 'instant' }); bfPlay(g); } } else if (a === 'leave') { bfQuit(); toast('Your game is saved.'); }
+  else if (a === 'look') { const me = bf; bf.looks++; bf.peek = true; bf.sel = ''; bfKeep(); renderBlind(); setTimeout(() => { me.peek = false; if (bf === me && !bf.over) renderBlind(); }, 3000); }
+  else if (a === 'list') { bf.list = !bf.list; renderBlind(); } else if (a === 'again') { if (bf.mv.length) bfSay(bf.mv[bf.mv.length - 1]); }
+  else if (a === 'resign') { if (bf.sure || bf.mv.length < 2) bfOver(true); else { const me = bf; bf.sure = true; renderBlind(); setTimeout(() => { if (bf === me && !bf.over && bf.sure) { bf.sure = false; renderBlind(); } }, 4000); } }
+  else if (a === 'review') { const p = bfPgn(); bf = null; BFS.sel = ''; loadPgnText(p); }
+});
+$('blind').addEventListener('submit', e => { e.preventDefault(); if (!bf) return; const v = $('bfmove').value; if (!v.trim()) return; if (bf.kind === 'play') { if (!bf.think) bfMine(bfRead(bf.g.fen(), v)); } else bfSolveMove(bfRead(bf.c.fens[bf.at], v)); });
+document.addEventListener('keydown', e => { if (S.tab !== 'blind' || !bf || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const o = [...document.querySelectorAll('#blind [data-bo]:not([disabled])')]; if (o.length && +e.key >= 1 && +e.key <= o.length) { e.preventDefault(); o[+e.key - 1].click(); } });
+/*</blind_ui.js>*/
 /*<weekly_ui.js>*/
 /* ---------------- weekly update of the second account (only on the copy hosted outside Claude, see standalone.py) ---------------- */
 const WK = { busy: false, stop: false, pct: 0 };
@@ -2300,12 +2520,12 @@ if (window.RB_HOSTED) { setTimeout(weekly, 4000); document.addEventListener('vis
 /*</weekly_ui.js>*/
 /*<mobile_ui.js>*/
 /* ---------------- copy progress between devices, or keep it safe ---------------- */
-const PK = ['user', 'who', 'rating', 'side', 'depth', 'pieces', 'coach', 'recent', 'an_tree', 'cn_q', 'cn_sel', 'op_custom', 'op_sel', 'op_sort', 'op_stats', 'op_xp', 'pz_done', 'pz_lv', 'pz_me', 'pz_seen', 'pz_th'];
+const PK = ['user', 'who', 'rating', 'side', 'depth', 'pieces', 'coach', 'recent', 'an_tree', 'bf', 'bf_set', 'cn_q', 'cn_sel', 'op_custom', 'op_sel', 'op_sort', 'op_stats', 'op_xp', 'pz_done', 'pz_lv', 'pz_me', 'pz_seen', 'pz_th'];
 const pkHtml = () => `<div class="opcard" id="pk"><h3 class="h3">Move or back up your progress</h3><p class="note">Solved puzzles, opening scores and saved games stay on this device. Copy them here, then paste them into the board on another device.</p><div class="acts"><button class="btn sm" data-pk="copy">Copy my progress</button><button class="btn sm" data-pk="paste">Paste progress</button></div><div id="pkBox"></div></div>`;
 const pkPack = () => { const d = {}; for (const k of PK) { const v = store.get(k, null); if (v != null) d[k] = v; } if (d.who === 'mine') delete d.who; return JSON.stringify({ reviewBoard: 1, saved: new Date().toISOString(), d }); };
 function pkRead(t){ let j; try { j = JSON.parse(t.trim()); } catch (e) { return null; } if (!j || j.reviewBoard !== 1 || !j.d || typeof j.d !== 'object') return null; const base = pkKinds(); const d = {}; for (const k of PK) if (k in j.d && j.d[k] != null && (!(k in base) || base[k] === kindOf(j.d[k]))) d[k] = j.d[k]; return Object.keys(d).length ? { d, saved: j.saved } : null; }
 const kindOf = v => Array.isArray(v) ? 'array' : typeof v;
-const pkKinds = () => ({ user: 'string', who: 'string', rating: 'number', recent: 'array', op_custom: 'array', op_stats: 'object', op_xp: kindOf(store.get('op_xp', 0)), pz_done: kindOf(store.get('pz_done', PZ.done || {})), pz_me: kindOf(PZ.me) });
+const pkKinds = () => ({ user: 'string', who: 'string', rating: 'number', recent: 'array', op_custom: 'array', op_stats: 'object', bf: 'object', bf_set: 'object', op_xp: kindOf(store.get('op_xp', 0)), pz_done: kindOf(store.get('pz_done', PZ.done || {})), pz_me: kindOf(PZ.me) });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pk]'); if (!b) return; const a = b.dataset.pk, box = $('pkBox');
   if (a === 'copy') {
@@ -2318,7 +2538,7 @@ document.addEventListener('click', async e => {
 
 /* ---------------- things a browser does that the home screen app has to do itself (hosted copy only) ---------------- */
 if (window.RB_HOSTED) {
-  const TABS = ['home', 'review', 'report', 'analysis', 'openings', 'concepts', 'puzzles', 'stats', 'load'], at = {};
+  const TABS = ['home', 'review', 'report', 'analysis', 'openings', 'concepts', 'blind', 'puzzles', 'stats', 'load'], at = {};
   document.documentElement.classList.toggle('tch', matchMedia('(hover: none)').matches);
   // the phone's Back button and the swipe from the edge
   try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -2330,6 +2550,7 @@ if (window.RB_HOSTED) {
     const t = e.state && TABS.includes(e.state.t) ? e.state.t : 'home', sheet = !$('optSheet').hidden;
     if (sheet) { $('optClose').click(); again(t); return; }
     if (S.op) { closeOp(); again(t); return; }
+    if (S.tab === 'blind' && (bf || BFS.sel)) { const g = bf && bf.kind === 'play' && !bf.over; if (bf) bfQuit(); else bfOpen(''); again(t); if (g) toast('Your game is saved.'); return; }
     const y = at[t] || 0; back = true; try { setTab(t); } finally { back = false; } requestAnimationFrame(() => scrollTo(0, y));
   });
   $('bOpt').addEventListener('click', () => history.pushState({ t: S.tab }, ''));

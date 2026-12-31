@@ -65,8 +65,8 @@ const all=f=>`<button class="btn" data-tabgo="openings">All ${f.nop} openings</b
 
 
 /* where you can go; drawn as the front row of seats */
-const ROOMS=[['home','Home'],['review','Replay'],['analysis','Explore'],['openings','Openings'],['concepts','Concepts'],['puzzles','Solve'],['stats','Progress'],['load','Add games']];
-const HEADS={analysis:'Analysis board',openings:'Openings',concepts:'Concepts',puzzles:'Puzzles',stats:'Progress',load:'Add games'};
+const ROOMS=[['home','Home'],['review','Replay'],['analysis','Explore'],['openings','Openings'],['concepts','Concepts'],['blind','Blindfold'],['puzzles','Solve'],['stats','Progress'],['load','Add games']];
+const HEADS={analysis:'Analysis board',openings:'Openings',concepts:'Concepts',blind:'Blindfold',puzzles:'Puzzles',stats:'Progress',load:'Add games'};
 /* One film poster per opening: a chess pun for a title, pieces for a cast, drawn in flat deco shapes. All original art. */
 const T=(x,y,s,t,f,o='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-family="Antonio,Impact,sans-serif" font-weight="700" ${o}>${E(t)}</text>`;
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
@@ -120,7 +120,7 @@ const f0=o=>o.m||'from your games';
 const pst=o=>opb(o,`${svg('0 0 120 170',poster(o))}<small><b>${E(o.name)}</b>${o.two||''}${o.n?`${o.n} games, ${o.p}%`:f0(o)}</small>`,'pst');
 const SOON=()=>R(0,0,120,170,'#1b1012')+rays(60,92,20,'#26171a',0,360)+R(7,7,106,2,'#d9a02f')+R(7,161,106,2,'#d9a02f')+R(7,7,2,156,'#d9a02f')+R(111,7,2,156,'#d9a02f')+R(36,88,48,8,'#d9a02f')+R(56,68,8,48,'#d9a02f')+W(38,22,'COMING','#f4e6cc',22,76)+W(150,24,'SOON','#f4e6cc',22,76);
 /* change this with every update, so a phone showing an old copy is easy to spot */
-const VERSION='Dec 30, 2026, 11:45 PM';
+const VERSION='Dec 31, 2026, 3:30 PM';
 const CINEMA={
  scene(){const f=['#5c121d','#3c0b13','#6d1723'],w=[21,9,16,12,24,10],cur=(x,dir)=>{let a=0;return w.map((k,i)=>{const p=x+dir*a;a+=k;const q=x+dir*a;return `<path d="M${p} 0H${q}V900H${p}Z" fill="${f[i%3]}"/>`}).join('')};
   return `<svg class="cl" viewBox="0 0 92 900" preserveAspectRatio="none">${cur(0,1)}</svg><svg class="crt" viewBox="0 0 92 900" preserveAspectRatio="none">${cur(92,-1)}</svg>`},
