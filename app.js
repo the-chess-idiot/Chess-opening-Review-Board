@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798663436';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798663436';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798663436';
-import { GUIDES, trapLines } from './guides.js?v=1798663436';
-import { CONCEPTS } from './concepts.js?v=1798663436';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798663436';
+import { Chess } from './chess.js?v=1798691070';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798691070';
+import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798691070';
+import { GUIDES, trapLines } from './guides.js?v=1798691070';
+import { CONCEPTS } from './concepts.js?v=1798691070';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798691070';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -2114,7 +2114,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798663436')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798691070')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },
@@ -2337,6 +2337,9 @@ if (window.RB_HOSTED) {
   $('wn').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.getAttribute('aria-current') === 'true' && scrollY > 0) { e.stopPropagation(); e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, true);
   // phones close apps in the background: come back to the same place within half an hour
   { const go = new URLSearchParams(location.search).get('go'), l = store.get('last_tab', null); if (go) history.replaceState({ t: 'home' }, '', './'); const t = TABS.includes(go) ? go : l && Date.now() - l.at < 18e5 ? l.t : ''; if (!FIRST && t && t !== 'home' && TABS.includes(t)) setTab(t); }
+  // a game sent from chess.com by the look script (board/overlay): it arrives in the part of the address that is never sent to a server
+  const sent = () => { const h = location.hash; if (!h.startsWith('#pgn=')) return; history.replaceState({ t: S.tab }, '', location.pathname); let t = ''; try { t = decodeURIComponent(h.slice(5)); } catch (e) {} if (t.length > 2e5 || !/\d+\.\s*\S/.test(t)) { toast('That game did not arrive whole. Copy it from chess.com and paste it under Add games.'); return; } $('pgnIn').value = t; $('bLoadPgn').click(); };
+  sent(); addEventListener('hashchange', sent);
   // ask the phone not to clear saved progress when space runs low
   addEventListener('pointerup', () => { try { navigator.storage.persist().catch(() => {}); } catch (e) {} }, { once: true });
   // there is no reload button, so say when a new version is ready

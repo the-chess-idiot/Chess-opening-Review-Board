@@ -1,7 +1,7 @@
 // Offline support. Built by standalone.py. Every version has its own cache and file addresses, so an update can never mix with old files.
 // The page and mydata.js are fetched fresh when online; the full engine (sf19-full-*.wasm) is saved by the page itself.
-const V = 'rb-app-1798663436';
-const SHELL = ["./", "base.css?v=1798663436", "cinema.css?v=1798663436", "book.js?v=1798663436", "pieces.js?v=1798663436", "cinema.js?v=1798663436", "app.js?v=1798663436", "chess.js?v=1798663436", "openings.js?v=1798663436", "mydata.js?v=1798663436", "guides.js?v=1798663436", "concepts.js?v=1798663436", "scan.js?v=1798663436", "puzzles.js?v=1798663436", "stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "stockfish-19-single.js", "manifest.webmanifest", "icon-192.png"];
+const V = 'rb-app-1798691070';
+const SHELL = ["./", "base.css?v=1798691070", "cinema.css?v=1798691070", "book.js?v=1798691070", "pieces.js?v=1798691070", "cinema.js?v=1798691070", "app.js?v=1798691070", "chess.js?v=1798691070", "openings.js?v=1798691070", "mydata.js?v=1798691070", "guides.js?v=1798691070", "concepts.js?v=1798691070", "scan.js?v=1798691070", "puzzles.js?v=1798691070", "stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "stockfish-19-single.js", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
