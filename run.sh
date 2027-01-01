@@ -17,5 +17,7 @@ node make_gaps.mjs
 node gen_lines.mjs mine > data/gen.txt
 node build_mydata.mjs
 node freq.mjs
+python3 fetch_alt.py || true
+node build_alt.mjs
 node verify.mjs
 echo "OK: site/mydata.js is ready to publish"

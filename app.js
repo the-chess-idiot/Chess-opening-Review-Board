@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798771979';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798771979';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798771979';
-import { GUIDES, trapLines } from './guides.js?v=1798771979';
-import { CONCEPTS } from './concepts.js?v=1798771979';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798771979';
+import { Chess } from './chess.js?v=1798772610';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798772610';
+import * as MYDATA from './mydata.js?v=1798772610'; const HOME = MYDATA.MY, HOME_EXTRA = MYDATA.EXTRA, ALTB = MYDATA.ALT && MYDATA.ALT.v === 1 ? MYDATA.ALT : null; // ALTB: the second account, refreshed by the same weekly job
+import { GUIDES, trapLines } from './guides.js?v=1798772610';
+import { CONCEPTS } from './concepts.js?v=1798772610';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798772610';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -46,14 +46,16 @@ const store = {
 };
 
 /* ---------------- whose board is it? ---------------- */
+const ALTS = ['HesaplagueTony']; // other accounts of the built-in player
+const altName = u => ALTS.find(x => x.toLowerCase() === (u || '').trim().toLowerCase());
 const NOBODY = { user: '', custom: true, empty: true, ratings: {}, hist: [], fam: [], ops: {}, findings: [], trend: '', changes: [], freq: {}, tree: {} };
 let WHO = store.get('who', null); const FIRST = !WHO && !(() => { try { return Object.keys(localStorage).some(k => k.startsWith('rb_')); } catch (e) { return false; } })();
 if (!WHO && !FIRST) { WHO = 'home'; store.set('who', WHO); } // this browser used the board before players could be switched
-let PROFILE = WHO === 'mine' ? store.get('profile', null) : null; if (WHO === 'mine' && (!PROFILE || PROFILE.v !== 1)) { WHO = 'look'; PROFILE = null; }
+let PROFILE = WHO === 'mine' ? (store.get('alt_on', false) && bestAlt()) || store.get('profile', null) : null; if (PROFILE && PROFILE.v === 1 && PROFILE.MY && altName(PROFILE.MY.user)) PROFILE = bestAlt() || PROFILE; if (WHO === 'mine' && (!PROFILE || PROFILE.v !== 1)) { WHO = 'look'; PROFILE = null; }
+// the second account's newest data: from the weekly job, or games added on this device if those are newer and not just a few
+function bestAlt(){ const p = store.get('profile', null), s = p && p.v === 1 && p.MY && altName(p.MY.user) ? p : null, end = x => x.games && x.games.length ? +x.games[0].split('|')[2] : Date.parse(x.MY.asOf) / 1000; return !ALTB ? s : !s ? ALTB : end(s) > end(ALTB) && s.MY.scanned >= ALTB.MY.scanned * .8 ? s : ALTB; }
 let MY = WHO === 'home' ? HOME : PROFILE ? PROFILE.MY : NOBODY;
-const ALTS = ['HesaplagueTony']; // other accounts of the built-in player
 const FAMILY = [HOME.user, ...ALTS].map(x => x.toLowerCase());
-const altName = u => ALTS.find(x => x.toLowerCase() === (u || '').trim().toLowerCase());
 /* is this name the person using the board? Either account counts */
 const isMe = n => { const a = (n || '').trim().toLowerCase(), u = (S.user || '').trim().toLowerCase(); return !!a && (a === u || (FAMILY.includes(u) && FAMILY.includes(a))); };
 const homeName = u => (u || '').trim().toLowerCase() === HOME.user.toLowerCase();
@@ -1467,7 +1469,7 @@ function ratingSvg(hist){
 function renderStats(){
   const el = $('stats'); if (!el) return; const M = MY;
   if (M.empty || IM.open) { el.innerHTML = acctHtml() + importHtml(); return; }
-  let h = acctHtml() + `<div class="opcard"><h2>${esc(M.user)} <small>chess.com</small></h2><p class="note">${M.custom ? `Built in this browser on ${esc(M.asOf)} from ${M.scanned} ${esc(M.cls)} games. Wins and losses count only the games you added.` : `Your public chess.com games up to ${esc(M.asOf)}. Updated every Sunday.`}</p><div class="acts"><button class="btn sm" data-im="open">${M.custom ? 'Add newer games' : 'Use my own games'}</button>${M.custom ? '<button class="btn sm" data-im="switch">Switch player</button>' : ''}</div>
+  let h = acctHtml() + `<div class="opcard"><h2>${esc(M.user)} <small>chess.com</small></h2><p class="note">${PROFILE && PROFILE.auto ? `Your public chess.com games up to ${esc(M.asOf)}: ${M.scanned} ${esc(M.cls)} games from the last 6 months. Updated every week.` : M.custom ? `Built in this browser on ${esc(M.asOf)} from ${M.scanned} ${esc(M.cls)} games. Wins and losses count only the games you added.` : `Your public chess.com games up to ${esc(M.asOf)}. Updated every Sunday.`}</p><div class="acts"><button class="btn sm" data-im="open">${M.custom ? 'Add newer games' : 'Use my own games'}</button>${M.custom ? '<button class="btn sm" data-im="switch">Switch player</button>' : ''}</div>
     <div class="kpis">${(M.custom ? ['rapid', 'blitz', 'bullet', 'daily'] : ['rapid', 'blitz', 'bullet']).map(k => { const x = M.ratings[k]; return x ? `<div class="kpi${k === (M.cls || 'rapid') ? ' main' : ''}"><span>${k}</span><b>${x.cur || '?'}</b><small>best ${x.best || '?'} · +${x.W} =${x.D} −${x.L}</small></div>` : ''; }).join('')}</div></div>`;
   if (M.changes && M.changes.length) h += `<div class="opcard"><h3 class="h3">${M.custom ? 'Since last time' : "This week's update"}</h3><ul class="finds">${M.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
   h += `<div class="opcard"><h3 class="h3">${esc((M.cls || 'rapid').replace(/^./, c => c.toUpperCase()))} rating by month</h3>${ratingSvg(M.hist)}<p class="note">${esc(M.trend)}</p></div>`;
@@ -1491,7 +1493,7 @@ function renderStats(){
 const IM = { open: false, step: 'name', user: S.user && !homeName(S.user) ? S.user : '', games: [], cls: '', msg: '', bad: false, busy: false, stop: false, pct: 0, what: '', eng: [] };
 const monthsBack = n => { const d = new Date(), out = []; for (let i = 0; i < n; i++) out.push(new Date(d.getFullYear(), d.getMonth() - i, 1)); return out; };
 const countBy = (a, f) => a.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
-const savedFor = u => { const p = store.get('profile', null); return p && p.v === 1 && p.MY && altName(p.MY.user) === altName(u) ? p : null; };
+const savedFor = u => altName(u) ? bestAlt() : null;
 function acctHtml(){
   const now = IM.open ? IM.user : MY.user; if (!(MY === HOME || altName(now) || altName(MY.user))) return '';
   return `<div class="accts" role="group" aria-label="Your accounts">${[HOME.user, ...ALTS].map(u => `<button data-im="acct" data-u="${esc(u)}" aria-pressed="${(now || '').toLowerCase() === u.toLowerCase()}">${esc(u)}</button>`).join('')}</div>${wkLine()}`;
@@ -1559,7 +1561,7 @@ async function imBuild(){
   finally { IM.eng.forEach(e => e.kill()); IM.eng = []; try { if (lock) lock.release(); } catch (e) {} }
 }
 function usePlayer(w){
-  WHO = w; store.set('who', w); if (w !== 'mine') PROFILE = null; MY = w === 'home' ? HOME : PROFILE ? PROFILE.MY : NOBODY; IM.open = false; IM.step = 'name'; IM.msg = ''; if (S.op) closeOp();
+  WHO = w; store.set('who', w); if (w !== 'mine') PROFILE = null; store.set('alt_on', !!(PROFILE && altName(PROFILE.MY.user))); MY = w === 'home' ? HOME : PROFILE ? PROFILE.MY : NOBODY; IM.open = false; IM.step = 'name'; IM.msg = ''; if (S.op) closeOp();
   if (MY.user) { S.user = MY.user; store.set('user', S.user); $('userIn').value = S.user; const r = MY.ratings[MY.cls || 'rapid']; if (r && r.cur) { S.rating = r.cur; store.set('rating', r.cur); $('ratingIn').value = r.cur; } }
   applyPlayer(); if (S.g) { S.player = guessPlayer(S.g.headers); S.flipped = S.player === 'b'; buildSquares(); prevPieces = null; renderAll(); } setTab('stats');
 }
@@ -2172,7 +2174,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798771979')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798772610')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },
@@ -2548,10 +2550,12 @@ document.addEventListener('keydown', e => { if (S.tab !== 'blind' || !bf || e.ct
 /*<weekly_ui.js>*/
 /* ---------------- weekly update of the second account (only on the copy hosted outside Claude, see standalone.py) ---------------- */
 const WK = { busy: false, stop: false, pct: 0 };
-const wkLine = () => { if (!window.RB_HOSTED) return ''; const t = store.get('alt_at', 0); return `<p class="note" id="wkLine">${WK.busy ? `Updating ${ALTS[0]}, ${WK.pct}%. Keep the app open.` : t ? `${ALTS[0]} last checked ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. New games are added once a week, when you open the app.` : `${ALTS[0]} updates once a week, when you open the app.`}</p>`; };
+const altFresh = () => !!ALTB && Date.now() - Date.parse(ALTB.MY.asOf) < 12 * 864e5;
+const wkLine = () => { if (altFresh()) return '<p class="note" id="wkLine">Both accounts update by themselves every week.</p>'; if (!window.RB_HOSTED) return ''; const t = store.get('alt_at', 0); return `<p class="note" id="wkLine">${WK.busy ? `Updating ${ALTS[0]}, ${WK.pct}%. Keep the app open.` : t ? `${ALTS[0]} last checked ${new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}. New games are added once a week, when you open the app.` : `${ALTS[0]} updates once a week, when you open the app.`}</p>`; };
 const wkDraw = () => { const e = $('wkLine'); if (e) e.outerHTML = wkLine(); };
 async function weekly(){
   const u = ALTS[0], now = Date.now(), had = store.get('profile', null), mine = WHO === 'home' || !!altName(MY.user);
+  if (altFresh()) return; // the weekly job already did it
   if (!window.RB_HOSTED || WK.busy || IM.busy || document.hidden || !mine || (had && had.MY && !altName(had.MY.user))) return;
   if ((now - store.get('alt_at', 0) < 7 * 864e5 && !(had && !had.games)) || now - store.get('alt_try', 0) < 36e5) return;
   Object.assign(WK, { busy: true, stop: false, pct: 0 }); store.set('alt_try', now); wkDraw(); let e = null;

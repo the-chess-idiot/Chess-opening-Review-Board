@@ -121,7 +121,7 @@ const f0=o=>o.m||'from your games';
 const pst=o=>opb(o,`${svg('0 0 120 170',poster(o))}<small><b>${E(o.name)}</b>${o.two||''}${o.n?`${o.n} games, ${o.p}%`:f0(o)}</small>`,'pst');
 const SOON=()=>R(0,0,120,170,'#1b1012')+rays(60,92,20,'#26171a',0,360)+R(7,7,106,2,'#d9a02f')+R(7,161,106,2,'#d9a02f')+R(7,7,2,156,'#d9a02f')+R(111,7,2,156,'#d9a02f')+R(36,88,48,8,'#d9a02f')+R(56,68,8,48,'#d9a02f')+W(38,22,'COMING','#f4e6cc',22,76)+W(150,24,'SOON','#f4e6cc',22,76);
 /* change this with every update, so a phone showing an old copy is easy to spot */
-const VERSION='Dec 31, 2026, 9:52 PM';
+const VERSION='Dec 31, 2026, 10:03 PM';
 const CINEMA={
  scene(){const f=['#5c121d','#3c0b13','#6d1723'],w=[21,9,16,12,24,10],cur=(x,dir)=>{let a=0;return w.map((k,i)=>{const p=x+dir*a;a+=k;const q=x+dir*a;return `<path d="M${p} 0H${q}V900H${p}Z" fill="${f[i%3]}"/>`}).join('')};
   return `<svg class="cl" viewBox="0 0 92 900" preserveAspectRatio="none">${cur(0,1)}</svg><svg class="crt" viewBox="0 0 92 900" preserveAspectRatio="none">${cur(92,-1)}</svg>`},
