@@ -1,10 +1,10 @@
 
-import { Chess } from './chess.js?v=1798749884';
-import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798749884';
-import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798749884';
-import { GUIDES, trapLines } from './guides.js?v=1798749884';
-import { CONCEPTS } from './concepts.js?v=1798749884';
-import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798749884';
+import { Chess } from './chess.js?v=1798771979';
+import { OPENINGS, SOURCES, compileLine, researchPrompt, parseImported } from './openings.js?v=1798771979';
+import { MY as HOME, EXTRA as HOME_EXTRA } from './mydata.js?v=1798771979';
+import { GUIDES, trapLines } from './guides.js?v=1798771979';
+import { CONCEPTS } from './concepts.js?v=1798771979';
+import { readPgn, gamesOf, buildProfile } from './scan.js?v=1798771979';
 
 /* ---------------- constants ---------------- */
 const ENGINE_URL = 'stockfish-19-lite-single.js';
@@ -1378,19 +1378,77 @@ document.addEventListener('click', e => {
   else if (a === 'import') { const err = anImport($('anIn').value); $('anMsg').textContent = err || ''; if (!err) toast('Loaded.'); }
 });
 
+/*<both_ui.js>*/
+/* ---------------- both accounts together: every tab except Progress counts the games of IXXXIXI and HesaplagueTony as one player ---------------- */
+// A side is one account's data. With its games saved (games: ["w|W|time|c4 e5 ..."]) counts are exact; without them they come from the totals the scan left (freq, tree).
+const BO = { on: false, alt: null, sides: [], done: new Set(), alias: new Map() };
+const boFamily = () => MY === HOME || !!altName(MY.user);
+const boTrie = list => {
+  const now = Date.now() / 1000, mk = () => ({ n: 0, W: 0, D: 0, L: 0, wk: 0, mo: 0, last: 0, kids: new Map() }), root = { w: mk(), b: mk() };
+  for (const s of list) { const [me, r, end, mv] = s.split('|'); if (!root[me] || !mv) continue; const t = +end || 0; let x = root[me];
+    const hit = y => { y.n++; y[r]++; if (now - t <= 6048e2) y.wk++; if (now - t <= 2592e3) y.mo++; if (t > y.last) y.last = t; }; hit(x);
+    for (const m of mv.split(' ')) { let k = x.kids.get(m); if (!k) x.kids.set(m, k = mk()); x = k; hit(x); } }
+  return root;
+};
+// games of one account that followed these moves; exact is false when wins and losses are not known
+function boNode(sd, op, as, path, id){
+  if (sd.trie) { let x = sd.trie[as]; for (const m of path) { x = x && x.kids.get(m); } return x ? Object.assign({ exact: true }, x) : { n: 0, W: 0, D: 0, L: 0, wk: 0, mo: 0, last: 0, exact: true }; }
+  const T = sd.my.tree && sd.my.tree[op], f = id && sd.my.freq && sd.my.freq[id], row = T && path.length && T[as + '|' + path.slice(0, -1).join(' ')], n = row ? row[path[path.length - 1]] || 0 : f ? f.n : 0;
+  if (!n) return { n: 0, W: 0, D: 0, L: 0, wk: 0, mo: 0, last: 0, exact: true };
+  return f && f.n === n ? Object.assign({ exact: true }, f) : { n, W: 0, D: 0, L: 0, wk: 0, mo: 0, last: f ? f.last : 0, exact: false };
+}
+const boKids = (sd, op, as, path) => { if (sd.trie) { let x = sd.trie[as]; for (const m of path) x = x && x.kids.get(m); return x ? [...x.kids].map(([m, k]) => [m, k.n]) : []; } const T = sd.my.tree && sd.my.tree[op]; return Object.entries((T && T[as + '|' + path.join(' ')]) || {}); };
+function boSetup(){
+  const fam = boFamily(); BO.alt = fam ? (PROFILE && altName(PROFILE.MY.user) ? PROFILE : savedFor(ALTS[0])) : null; BO.on = !!BO.alt; BO.done = new Set(); BO.alias = new Map(); CB = MY; BO.sides = [];
+  if (!BO.on) return;
+  const A = HOME, B = BO.alt.MY; BO.sides = [{ my: A, trie: A.games && boTrie(A.games) }, { my: B, trie: BO.alt.games && boTrie(BO.alt.games) }];
+  const ops = {}, gm = {}; for (const m of [A, B]) { for (const [k, v] of Object.entries(m.ops || {})) { const o = ops[k] || (ops[k] = { n: 0, W: 0, D: 0, L: 0 }); for (const f of ['n', 'W', 'D', 'L']) o[f] += v[f]; } for (const [k, v] of Object.entries((m.freqInfo && m.freqInfo.games) || {})) { const o = gm[k] || (gm[k] = { w: 0, b: 0 }); o.w += v.w || 0; o.b += v.b || 0; } }
+  CB = { user: MY.user, both: true, cls: B.cls && B.cls !== 'rapid' ? `rapid and ${B.cls}` : 'rapid', ops, freqInfo: { asOf: A.asOf < B.asOf ? A.asOf : B.asOf, games: gm }, scanned: A.scanned + B.scanned, fams: [A.fam || [], B.fam || []], rat: [A, B].map(m => [m.user, m.cls || 'rapid', ((m.ratings || {})[m.cls || 'rapid'] || {}).cur]).filter(r => r[2]) };
+}
+// one opening: put both accounts' lines side by side, drop the ones that say the same thing, and count everything again
+function boMerge(o){
+  if (!BO.on || o.custom || BO.done.has(o.id)) return; BO.done.add(o.id);
+  const sans = l => { const c = compileLine(Chess, l.pgn, l.fen); return c.ok ? c.moves.map(m => m.san) : null; }, mv = new Map();
+  const altIds = new Set((BO.alt.EXTRA[o.id] || []).map(l => l.id)); for (const l of o.lines) mv.set(l.id, sans(l));
+  const wrong = l => (l.name.match(/(\S+)\s*$/) || [])[1].replace(/^\d+\.+/, ''), own = o.lines.filter(l => l.mine && !altIds.has(l.id));
+  const same = l => { const s = mv.get(l.id); if (!s) return null;
+    if (isPuzzle(l)) return own.find(x => isPuzzle(x) && x.puzzleAt === l.puzzleAt && x.as === l.as && mv.get(x.id) && mv.get(x.id).slice(0, x.puzzleAt).join(' ') === s.slice(0, l.puzzleAt).join(' ') && wrong(x) === wrong(l));
+    const k = l.name.replace(' (corrected)', '').split(/\s+/).filter(Boolean).length; return own.find(x => !isPuzzle(x) && x.as === l.as && mv.get(x.id) && k <= mv.get(x.id).length && mv.get(x.id).slice(0, k).join(' ') === s.slice(0, k).join(' ')); };
+  o.lines = o.lines.filter(l => { if (!altIds.has(l.id)) return true; const d = same(l); if (d) BO.alias.set(l.id, d.id); return !d; });
+  // numbers written into the lines themselves ("in 9 games") also get the other account's games added
+  o.lines = o.lines.map(l => { const s = mv.get(l.id); if (!l.mine || !s) return l; const T = BO.sides[altIds.has(l.id) ? 0 : 1], at = p => boNode(T, o.id, l.as, p); let pgn = l.pgn; const c = compileLine(Chess, l.pgn, l.fen);
+    c.moves.forEach((m, i) => { if (!m.note) return; const inc = s.slice(0, i + 1), a = at(inc), up = at(s.slice(0, i)); const t = m.note
+      .replace(/Reached in (\d+) of your \w+ games \(you scored \+(\d+) =(\d+) [-−](\d+)\)/, (_, n, w, d, x) => `Reached in ${+n + a.n} of your games` + (a.exact ? ` (you scored +${+w + a.W} =${+d + a.D} -${+x + a.L})` : ''))
+      .replace(/\((\d+) of your games\)/, (_, n) => `(${+n + a.n} of your games)`).replace(/(usual reply|often play this) \((\d+) games\)/, (_, q, n) => `${q} (${+n + a.n} games)`)
+      .replace(/play this in (\d+) of (\d+) games here/, (_, n, k) => `play this in ${+n + a.n} of ${+k + up.n} games here`)
+      .replace(/You played (\S+) here in (\d+) games?/, (_, q, n) => { const z = +n + at(inc.concat(q)).n; return `You played ${q} here in ${z} game${z === 1 ? '' : 's'}`; })
+      .replace(/You usually play(ed)? (\S+) here \((\d+) games\)/, (_, e, q, n) => `You usually play${e || ''} ${q} here (${+n + at(s.slice(0, i).concat(q)).n} games)`);
+      if (t !== m.note) pgn = pgn.replace(m.note, () => t); });
+    let sum = l.summary || ''; if (isPuzzle(l)) sum = sum.replace(/^(\d+) of your games/, (_, n) => `${+n + at(s.slice(0, l.puzzleAt).concat(wrong(l))).n} of your games`); else sum = sum.replace(/^\d+ of your games(, \+\d+ =\d+ [−-]\d+)?\. /, '');
+    opCache.delete(l.id); return Object.assign({}, l, { pgn, summary: sum }); });
+  // how often each line comes up, over both accounts
+  const all = o.lines.filter(l => mv.get(l.id) && !l.fen).map(l => ({ l, s: mv.get(l.id), z: isPuzzle(l) })), com = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++; return k; }, g = (CB.freqInfo.games[o.id]) || {}, T = TREE[o.id] = {};
+  for (const x of all) { let d = 1; for (const y of all) if (y !== x && y.l.as === x.l.as && !y.z) d = Math.max(d, com(x.s, y.s) + 1); d = Math.min(d, x.s.length); let need = (d - 1) % 2 === (x.l.as === 'w' ? 0 : 1) ? d - 1 : d; if (x.z) need = x.l.puzzleAt; need = Math.min(x.s.length, Math.max(2, need));
+    const f = { n: 0, W: 0, D: 0, L: 0, wk: 0, mo: 0, last: 0 }; for (const sd of BO.sides) { const q = boNode(sd, o.id, x.l.as, x.s.slice(0, need), x.l.id); for (const k of ['n', 'W', 'D', 'L', 'wk', 'mo']) f[k] += q[k]; f.last = Math.max(f.last, q.last); }
+    f.sh = +(f.n / Math.max(f.n, g[x.l.as] || 0, 1)).toFixed(4); FREQ[x.l.id] = f;
+    if (!x.z) for (let i = 0; i < x.s.length; i++) { const k = x.l.as + '|' + x.s.slice(0, i).join(' '); if (T[k]) continue; const r = {}; for (const sd of BO.sides) for (const [m, n] of boKids(sd, o.id, x.l.as, x.s.slice(0, i))) r[m] = (r[m] || 0) + n; if (!Object.keys(r).length) break; T[k] = r; } }
+}
+/*</both_ui.js>*/
 /* ---------------- my stats (data baked in from chess.com by Claude) ---------------- */
 const BASE = OPENINGS.map(o => ({ o, lines: o.lines.slice() }));
-let FREQ = {}, TREE = {};
+let FREQ = {}, TREE = {}, CB = MY; // CB: the numbers every tab but Progress uses
 function applyPlayer(){
   OPENINGS.length = 0; for (const b of BASE) { b.o.lines = b.lines.slice(); OPENINGS.push(b.o); }
-  if (PROFILE) for (const d of PROFILE.dyn || []) OPENINGS.unshift(Object.assign({}, d, { lines: [] }));
-  const ex = MY === HOME ? HOME_EXTRA : PROFILE ? PROFILE.EXTRA : {};
+  const dynOf = PROFILE || (boFamily() ? savedFor(ALTS[0]) : null); if (dynOf) for (const d of dynOf.dyn || []) OPENINGS.unshift(Object.assign({}, d, { lines: [] }));
+  boSetup(); const A2 = BO.on ? BO.alt : null;
+  const ex = A2 || MY === HOME ? HOME_EXTRA : PROFILE ? PROFILE.EXTRA : {};
   for (const o of OPENINGS) {
     if (MY !== HOME) for (const l of HOME_EXTRA[o.id] || []) if (l.master) o.lines.push(l); // master games are for everyone
     for (const l of trapLines(o.id)) o.lines.push(l);
     for (const l of ex[o.id] || []) if (!o.lines.some(x => x.id === l.id)) o.lines.push(l);
+    if (A2) for (const l of A2.EXTRA[o.id] || []) if (!o.lines.some(x => x.id === l.id)) o.lines.push(l);
   }
-  FREQ = MY.freq || {}; TREE = MY.tree || {}; if (typeof opCache !== 'undefined') opCache.clear();
+  FREQ = A2 ? {} : MY.freq || {}; TREE = A2 ? {} : MY.tree || {}; if (typeof opCache !== 'undefined') opCache.clear();
   const n = MY.user || S.user || 'Chess'; $('brandName').textContent = n; $('brandName2').textContent = n; $('meName').textContent = MY.user || S.user || 'Guest'; window.World.home();
 }
 
@@ -1493,9 +1551,9 @@ async function imBuild(){
     IM.eng = await Promise.all(Array.from({ length: n }, () => new Promise((ok, no) => { const e = new Engine(() => ok(e)); if (e.fail) no(new Error('engine')); setTimeout(() => no(new Error('engine')), 60000); })));
     const analyze = (fen, depth, multipv) => { const e = IM.eng.slice().sort((a, b) => a.q.length - b.q.length)[0]; return e.analyze(fen, { depth, multipv }); };
     const onProgress = (k, x) => { IM.pct = Math.round(k === 'read' ? 2 + x * 18 : 20 + x * 75); IM.what = k === 'read' ? 'Reading your games…' : 'Checking the moves you repeat with Stockfish…'; const b = $('imBar'); if (b) b.style.width = IM.pct + '%'; const w = $('imWhat'); if (w && !IM.stop) w.textContent = IM.what; };
-    const p = await buildProfile({ user, games: IM.games, cls, openings: BASE.map(b => Object.assign({}, b.o, { lines: b.lines })), compileLine, Chess, analyze, onProgress, stopped: () => IM.stop, old: PROFILE && PROFILE.MY });
+    const p = await buildProfile({ user, games: IM.games, cls, openings: BASE.map(b => Object.assign({}, b.o, { lines: b.lines })), compileLine, Chess, analyze, onProgress, stopped: () => IM.stop, also: altName(user) ? HOME.games : null, old: savedFor(user) ? savedFor(user).MY : PROFILE && PROFILE.MY });
     IM.busy = false; if (!p) { IM.msg = 'Stopped. Nothing was changed.'; imDraw(); return; }
-    store.set('profile', p); const kept = store.get('profile', null); if (!kept || kept.MY.asOf !== p.MY.asOf || kept.MY.scanned !== p.MY.scanned) toast('This browser could not save the board, so it will be gone after you close the page.');
+    store.set('profile', p); let kept = store.get('profile', null); if (!kept || kept.MY.scanned !== p.MY.scanned || kept.MY.asOf !== p.MY.asOf) { delete p.games; store.set('profile', p); kept = store.get('profile', null); } if (!kept || kept.MY.asOf !== p.MY.asOf || kept.MY.scanned !== p.MY.scanned) toast('This browser could not save the board, so it will be gone after you close the page.');
     PROFILE = p; usePlayer('mine'); const x = Object.values(p.MY.ops).reduce((a, o) => a + o.mistakes.length, 0); toast(`Your board is ready. ${x ? `${x} repeat mistake${x > 1 ? 's' : ''} to drill.` : ''}`);
   } catch (e) { console.warn(e); IM.busy = false; IM.bad = true; IM.msg = 'The board could not be built. Reload the page and try again, or add fewer files.'; imDraw(); }
   finally { IM.eng.forEach(e => e.kill()); IM.eng = []; try { if (lock) lock.release(); } catch (e) {} }
@@ -1546,9 +1604,9 @@ function nextUp(o){
   return ls.sort((a, b) => score(b) - score(a))[0];
 }
 /* real-game drill: walk your repertoire the way your real opponents do */
-const scopeTxt = () => MY.custom ? `the ${MY.scanned} ${MY.cls} games you added` : 'your last 6 months of rapid';
+const scopeTxt = () => CB.both ? (BO.alt.hosted ? `your last 6 months on both accounts` : `IXXXIXI's last 6 months of rapid and ${BO.alt.MY.scanned} ${BO.alt.MY.cls} game${BO.alt.MY.scanned === 1 ? '' : 's'} from ${BO.alt.MY.user}`) : MY.custom ? `the ${MY.scanned} ${MY.cls} games you added` : 'your last 6 months of rapid';
 function realGameLine(o){
-  const games = (MY.freqInfo && MY.freqInfo.games[o.id]) || {}; let side = (games.b || 0) > (games.w || 0) ? 'b' : (games.w || 0) > (games.b || 0) ? 'w' : o.side;
+  const games = (CB.freqInfo && CB.freqInfo.games[o.id]) || {}; let side = (games.b || 0) > (games.w || 0) ? 'b' : (games.w || 0) > (games.b || 0) ? 'w' : o.side;
   let pool = validLines(o).filter(l => !isPuzzle(l) && l.as === side); if (!pool.length) { side = o.side; pool = validLines(o).filter(l => !isPuzzle(l) && l.as === side); } if (!pool.length) return null;
   const T = TREE[o.id] || {}; const path = []; const notes = []; const opp = [];
   for (let guard = 0; guard < 40; guard++) {
@@ -1569,7 +1627,7 @@ function realGameLine(o){
 function allOpenings(){ return OPENINGS.concat(OP.custom); }
 function getOpening(id){ return allOpenings().find(o => o.id === id) || OPENINGS[0]; }
 function compiled(l){ if (!opCache.has(l.id)) opCache.set(l.id, compileLine(Chess, l.pgn, l.fen)); return opCache.get(l.id); }
-function validLines(o){ return o.lines.filter(l => compiled(l).ok); }
+function validLines(o){ boMerge(o); return o.lines.filter(l => compiled(l).ok); }
 const isPuzzle = l => l.kind === 'puzzle';
 function mastery(l){ const s = OP.stats[l.id] || { runs: 0, clean: 0 }; return isPuzzle(l) ? (s.clean >= 1 ? 3 : s.runs ? 1 : 0) : Math.min(3, s.clean); }
 const fmtN = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n);
@@ -1610,7 +1668,7 @@ function renderOpenings(){
   if (OP.sel === '__add') { el.innerHTML = h + addOpeningHtml(); return; }
   const done = lines.filter(l => mastery(l) >= (isPuzzle(l) ? 3 : 2)).length;
   if (!S.op) h += opTop(o, lines); else h += `<div class="opcard"><h2>${esc(o.name)} ${o.short ? `<small>${esc(o.short)}</small>` : ''}<span class="tag ${o.side}">${o.side === 'b' ? 'You: Black' : 'You: White'}</span></h2><p>${esc(o.blurb || '')}</p>
-    ${MY.ops[o.id] ? `<div class="row"><span>Your ${esc(MY.cls || 'rapid')} record: ${MY.ops[o.id].n} games · +${MY.ops[o.id].W} =${MY.ops[o.id].D} −${MY.ops[o.id].L} · ${pct(MY.ops[o.id].W, MY.ops[o.id].D, MY.ops[o.id].L)}%</span><button class="btn sm" style="margin-left:auto" onclick="document.getElementById('tStats').click()">Progress</button></div>` : ''}
+    ${CB.ops[o.id] ? `<div class="row"><span>Your ${esc(CB.cls || 'rapid')} record: ${CB.ops[o.id].n} games · +${CB.ops[o.id].W} =${CB.ops[o.id].D} −${CB.ops[o.id].L} · ${pct(CB.ops[o.id].W, CB.ops[o.id].D, CB.ops[o.id].L)}%</span><button class="btn sm" style="margin-left:auto" onclick="document.getElementById('tStats').click()">Progress</button></div>` : ''}
     <div class="row"><span>Mastered ${done} of ${lines.length}</span><div class="meter" style="flex:1"><b style="width:${lines.length ? Math.round(done / lines.length * 100) : 0}%"></b></div></div>
     <p class="note">Study steps through a line with the idea behind each move. Drill hides the moves: you play your side, the board answers. A line counts as mastered after two clean drills.</p></div>`;
   if (S.op && lines.some(l => fq(l).n > 0)) h += trainerHtml(o, lines);
@@ -1651,7 +1709,7 @@ function renderOpenings(){
       h += '</div></details>';
     });
   }
-  if (hasFreq && MY.freqInfo) h += `<p class="note">"Met" counts the games that reached the line, from ${esc(scopeTxt())}, scanned on ${esc(MY.freqInfo.asOf)}. When two lines differ only in your own move, both count the games where you reached that choice.</p>`;
+  if (hasFreq && CB.freqInfo) h += `<p class="note">"Met" counts the games that reached the line, from ${esc(scopeTxt())}, scanned on ${esc(CB.freqInfo.asOf)}.${boFamily() && !BO.on ? ` ${ALTS[0]} is not counted yet: add its games under Progress.` : ''} When two lines differ only in your own move, both count the games where you reached that choice.</p>`;
   const bad = o.lines.filter(l => !compiled(l).ok);
   if (bad.length) h += `<p class="err" style="color:var(--c-miss)">${bad.length} line${bad.length > 1 ? 's' : ''} could not be read and ${bad.length > 1 ? 'are' : 'is'} hidden: ${bad.map(l => esc(compiled(l).error)).join('; ')}</p>`;
   if (o.custom) h += `<div class="acts"><button class="btn sm" data-opdel="${o.id}">Remove this opening</button></div>`;
@@ -1688,9 +1746,9 @@ function gWalkHtml(G){
 function gMoves(G){ const c = compileLine(Chess, G.walk.pgn); return c.moves.map((m, i) => `<li><button data-gp="${i + 1}" aria-current="${gWalk.ply === i + 1}"><b>${gL(i)}${esc(m.san)}</b><span>${esc(m.note)}</span></button></li>`).join(''); }
 function guideHtml(o, G){
   if (gWalk.id !== o.id) gWalk = { id: o.id, ply: 1 };
-  const me = MY === HOME, use = G.traps.filter(t => t.kind === 'use'), avoid = G.traps.filter(t => t.kind === 'avoid');
+  const me = boFamily(), use = G.traps.filter(t => t.kind === 'use'), avoid = G.traps.filter(t => t.kind === 'avoid');
   const card = t => { const l = o.lines.find(x => x.id === t.id); if (!l || !compiled(l).ok) return ''; const c = compiled(l), prev = c.moves[t.at - 1], ok = mastery(l) >= 3;
-    return `<article class="gt">${gBoard(c.fens[t.at], l.as === 'b', { last: [prev.from, prev.to], alt: t.name })}<div><h4>${esc(t.name)}${ok ? ' <em>Solved</em>' : ''}</h4><p>${ok || t.kind === 'avoid' ? esc(t.text) : `${l.as === 'b' ? 'Black' : 'White'} to play. ${esc(t.hint)}`}</p>${me && t.mine ? `<p class="gmine">${esc(t.mine)}</p>` : ''}${ok || t.kind === 'avoid' ? '' : `<details><summary>Show the idea</summary><p>${esc(t.text)}</p><p class="tacm">${esc(t.pgn)}</p></details>`}${ok || t.kind === 'avoid' ? `<p class="tacm">${esc(t.pgn)}</p>` : ''}<button class="btn ${ok ? '' : 'pri '}sm" data-opopen="${o.id}|${t.id}">${t.kind === 'avoid' ? 'Play the punishment' : ok ? 'Play it again' : 'Play it'}</button></div></article>`; };
+    return `<article class="gt">${gBoard(c.fens[t.at], l.as === 'b', { last: [prev.from, prev.to], alt: t.name })}<div><h4>${esc(t.name)}${ok ? ' <em>Solved</em>' : ''}</h4><p>${ok || t.kind === 'avoid' ? esc(t.text) : `${l.as === 'b' ? 'Black' : 'White'} to play. ${esc(t.hint)}`}</p>${me && t.mine ? `<p class="gmine">${BO.on ? `As ${esc(HOME.user)}: ` : ''}${esc(t.mine)}</p>` : ''}${ok || t.kind === 'avoid' ? '' : `<details><summary>Show the idea</summary><p>${esc(t.text)}</p><p class="tacm">${esc(t.pgn)}</p></details>`}${ok || t.kind === 'avoid' ? `<p class="tacm">${esc(t.pgn)}</p>` : ''}<button class="btn ${ok ? '' : 'pri '}sm" data-opopen="${o.id}|${t.id}">${t.kind === 'avoid' ? 'Play the punishment' : ok ? 'Play it again' : 'Play it'}</button></div></article>`; };
   const also = (G.also || []).filter(a => o.lines.some(l => l.id === a[0]));
   const secs = [['idea', 'The idea'], ['walk', 'Move by move'], ['setup', 'Where pieces go'], ['traps', 'Traps'], ['tips', 'Tips']];
   return `<article class="guide" data-gid="${o.id}">
@@ -1701,7 +1759,7 @@ function guideHtml(o, G){
     <section id="g-setup"><h3>${esc(G.setup.title)}</h3><div class="gw">${gBoard(gFen(G.setup.pgn), G.as === 'b', { marks: G.setup.marks, alt: 'The set-up to aim for' })}<div><ol class="gk">${G.setup.marks.map(m => `<li><b>${m[0]}</b> ${esc(m[1])}</li>`).join('')}</ol><h4>The plan</h4><ul>${G.setup.plan.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
     <section id="g-traps"><h3>Traps you can set</h3><div class="gts">${use.map(card).join('')}</div>${also.length ? `<ul class="ga">${also.map(a => `<li><span><b>${esc(a[1])}.</b> ${esc(a[2])}</span><button class="btn sm" data-opopen="${o.id}|${a[0]}">Play it</button></li>`).join('')}</ul>` : ''}
       <h3>Traps to watch out for</h3><p class="gs">You play the other side here, so you learn what the danger looks like.</p><div class="gts">${avoid.map(card).join('')}</div></section>
-    <section id="g-tips" class="g2"><div><h3>Tips to remember</h3><ul>${G.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>${me && G.mine ? `<div class="gyou"><h3>From your own games</h3><ul>${G.mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</section>
+    <section id="g-tips" class="g2"><div><h3>Tips to remember</h3><ul>${G.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>${me && G.mine ? `<div class="gyou"><h3>${BO.on ? `From your games as ${esc(HOME.user)}` : 'From your own games'}</h3><ul>${G.mine.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</section>
   </article><div id="g-lines"></div>`;
 }
 function guideShort(G){ return `<details class="opd"><summary>Tips to remember</summary><div class="body"><ul>${G.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`; }
@@ -1902,9 +1960,9 @@ function cnLesson(L){
     <nav class="cnn" aria-label="Other lessons">${pv ? `<button data-cn="${pv.id}"><small>Before</small>${esc(pv.name)}</button>` : '<i></i>'}${nx ? `<button data-cn="${nx.id}"><small>Next</small>${esc(nx.name)}</button>` : ''}</nav></article>`;
 }
 function cnIndex(){
-  const me = MY === HOME, seen = CONCEPTS.lessons.reduce((a, l) => { const c = cnCount(l); a.ok += c.ok; a.n += c.n; return a; }, { ok: 0, n: 0 });
+  const me = boFamily(), seen = CONCEPTS.lessons.reduce((a, l) => { const c = cnCount(l); a.ok += c.ok; a.n += c.n; return a; }, { ok: 0, n: 0 });
   return `<div class="cnx"><p class="lede">Short lessons on the ideas behind good moves. Read one, step through the board, then solve positions from real games.${seen.ok ? ` You have ${seen.ok} of ${seen.n} right so far.` : ''}</p>
-    ${me ? `<p class="cnme"><b>From your own games:</b> nine games you were winning ended in stalemate. Start with <button data-cn="stalemate">Stalemate</button>, then <button data-cn="kq">King and queen against king</button>.</p>` : ''}
+    ${me ? `<p class="cnme"><b>${BO.on ? `From your games as ${esc(HOME.user)}` : 'From your own games'}:</b> nine games you were winning ended in stalemate. Start with <button data-cn="stalemate">Stalemate</button>, then <button data-cn="kq">King and queen against king</button>.</p>` : ''}
     ${CONCEPTS.groups.map(g => { const ls = CONCEPTS.lessons.filter(l => l.g === g[0]); return `<section><h2>${esc(g[1])}</h2><p>${esc(g[2])}</p><ul>${ls.map(l => { const c = cnCount(l); return `<li><button data-cn="${l.id}"><b>${esc(l.name)}</b><span>${esc(l.one)}</span><i>${!c.n ? '' : c.ok >= c.n ? 'Done' : c.ok ? `${c.ok} of ${c.n}` : ''}</i></button></li>`; }).join('')}</ul></section>`; }).join('')}</div>`;
 }
 function renderConcepts(){
@@ -1936,8 +1994,8 @@ function opPicker(cur){
     <div class="opsel"><label for="opPick">Opening</label><select id="opPick">${OP_SETS.map(([t, f]) => { const L = all.filter(f); return L.length ? `<optgroup label="${t}">${L.map(x => `<option value="${x.id}"${x.id === cur ? ' selected' : ''}>${esc(opNm(x))}</option>`).join('')}</optgroup>` : ''; }).join('')}<option value="__add"${cur === '__add' ? ' selected' : ''}>Add an opening…</option></select></div>`;
 }
 function opTop(o, lines){
-  const r = MY.ops[o.id], done = lines.filter(l => mastery(l) >= (isPuzzle(l) ? 3 : 2)).length, tot = lines.reduce((a, l) => a + fq(l).n, 0), cov = lines.filter(l => mastery(l) >= (isPuzzle(l) ? 3 : 2)).reduce((a, l) => a + fq(l).n, 0);
-  const n = [r && r.n ? [pct(r.W, r.D, r.L) + '%', 'your score', `${r.n} ${MY.cls || 'rapid'} games: ${r.W} won, ${r.D} drawn, ${r.L} lost`] : null, [`${done}<i>/${lines.length}</i>`, 'lines mastered', 'two clean drills each'], tot ? [Math.round(cov / tot * 100) + '%', 'prepared', 'of what opponents play against you'] : null].filter(Boolean);
+  const r = CB.ops[o.id], done = lines.filter(l => mastery(l) >= (isPuzzle(l) ? 3 : 2)).length, tot = lines.reduce((a, l) => a + fq(l).n, 0), cov = lines.filter(l => mastery(l) >= (isPuzzle(l) ? 3 : 2)).reduce((a, l) => a + fq(l).n, 0);
+  const n = [r && r.n ? [pct(r.W, r.D, r.L) + '%', 'your score', `${r.n} ${CB.cls || 'rapid'} games${CB.both ? ' on both accounts' : ''}: ${r.W} won, ${r.D} drawn, ${r.L} lost`] : null, [`${done}<i>/${lines.length}</i>`, 'lines mastered', 'two clean drills each'], tot ? [Math.round(cov / tot * 100) + '%', 'prepared', 'of what opponents play against you'] : null].filter(Boolean);
   const nx = tot ? nextUp(o) : null, f = nx && fq(nx);
   return `<header class="optop"><div class="opart" aria-hidden="true">${window.World.poster(o)}</div><div class="opmain"><h2>${esc(opNm(o))}</h2><p class="opmv">${esc(o.short || '')}<span>You play ${o.side === 'b' ? 'Black' : 'White'}</span></p><p class="opbl">${esc(o.blurb || '')}</p>
       <dl class="opnum">${n.map(x => `<div><dd>${x[0]}</dd><dt>${x[1]}<small>${x[2]}</small></dt></div>`).join('')}</dl></div>
@@ -1979,7 +2037,7 @@ function sessionHtml(){
     ${l.real ? '<button class="btn pri sm" data-opact="rgnew">New game</button>' : '<button class="btn sm" data-opact="restart">Restart</button>'}${l.lp ? `<button class="btn pri sm" data-pz="next">Next puzzle</button>` : ''}${l.cl && cnL(l.lesson).pr.length ? `<button class="btn ${s.done ? 'pri ' : ''}sm" data-cnnext>Next one</button>` : ''}<button class="btn sm" data-opact="flip">Flip</button><button class="btn sm" data-opact="exit" style="margin-left:auto">Close</button></div>
     <p class="note" style="margin:0">Move ${s.idx} of ${N} · drag or click pieces on the board${s.mode !== 'study' && s.mode !== 'practice' ? (l.lp || l.cl ? '' : ' · ★ ' + mastery(l) + '/3') : ''}</p></div>`;
 }
-function findLine(id){ if (id.startsWith('lp-')) return PZ.line(id); if (id.startsWith('cl-')) return cnLine(id); if (OP.temp && OP.temp.l.id === id) return OP.temp; for (const o of allOpenings()) { const l = o.lines.find(x => x.id === id); if (l) return { o, l }; } return null; }
+function findLine(id){ if (BO.on) { for (const o of OPENINGS) if (!BO.done.has(o.id) && o.lines.some(x => x.id === id)) { boMerge(o); break; } id = BO.alias.get(id) || id; } if (id.startsWith('lp-')) return PZ.line(id); if (id.startsWith('cl-')) return cnLine(id); if (OP.temp && OP.temp.l.id === id) return OP.temp; for (const o of allOpenings()) { const l = o.lines.find(x => x.id === id); if (l) return { o, l }; } return null; }
 let opBack = null;
 const isStacked = () => matchMedia('(max-width: 980px)').matches;
 function toBoard(){ if (S.op) $('board').closest('.stage').scrollIntoView({ behavior: 'instant', block: 'start' }); }
@@ -2114,7 +2172,7 @@ const PZ_LV = [['you', 'For you', ''], ['0', 'Beginner', 'under 1000'], ['1', 'E
 const PZ_NAME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', sacrifice: 'Sacrifice', deflection: 'Deflection', intermezzo: 'In-between move', defensiveMove: 'Defense', quietMove: 'Quiet move', promotion: 'Promotion', advancedPawn: 'Advanced pawn', kingsideAttack: 'Kingside attack', pawnEndgame: 'Pawn endgame', rookEndgame: 'Rook endgame', endgame: 'Endgames' };
 const PZ_HINT = { mateIn1: 'One move ends the game.', mateIn2: 'Start with a check that leaves the king few squares.', mateIn3: 'Keep giving checks and count the escape squares.', backRankMate: 'Look at the back rank.', smotheredMate: 'The king is boxed in by its own pieces.', fork: 'One piece can attack two things.', pin: 'A piece that cannot move cannot defend.', skewer: 'Attack the bigger piece with something behind it.', discoveredAttack: 'Move one piece to open a line for another.', doubleCheck: 'Two checks at once force the king to move.', hangingPiece: 'Something is not defended.', trappedPiece: 'One of their pieces has no safe square.', deflection: 'Pull a defender away from its job.', intermezzo: 'Before taking back, look for a bigger threat.', defensiveMove: 'Find the move that keeps you safe.', sacrifice: 'Giving something up may win more.', promotion: 'A pawn wants to become a queen.', advancedPawn: 'Your far pawn is the key.', quietMove: 'The best move is not a check or a capture.' };
 const PZ = { data: null, loading: false, err: false, lv: store.get('pz_lv', 'you'), th: store.get('pz_th', 'mix'), done: store.get('pz_done', {}), me: store.get('pz_me', { r: 1200, n: 0, run: 0, best: 0 }), cache: new Map(),
-  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798749884')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
+  async load(){ if (this.data || this.loading) return; this.loading = true; this.err = false; try { this.data = (await import('./puzzles.js?v=1798771979')).PUZZLES; } catch (e) { this.err = true; } this.loading = false; if (S.tab === 'puzzles') renderPuz(); },
   level(r){ return r < 1000 ? 0 : r < 1300 ? 1 : r < 1600 ? 2 : r < 2000 ? 3 : 4; },
   byTheme(){ const D = this.data; if (this.th === 'mix') return D.rows; if (this.th.startsWith('op:')) { const k = this.th.slice(3); return D.rows.filter(x => x[3] === k); } const k = D.themes.indexOf(this.th); return D.rows.filter(x => x[2].includes(k)); },
   pool(lv = this.lv){ const b = this.byTheme(); if (lv !== 'you') return b.filter(x => this.level(x[1]) === +lv); return b.slice().sort((a, c) => Math.abs(a[1] - this.me.r) - Math.abs(c[1] - this.me.r)).slice(0, 2000); },
@@ -2264,7 +2322,7 @@ let engReadyRes; const engReady = new Promise(r => engReadyRes = r);
 const recent = store.get('recent', []);
 loadPgnText(recent.length ? recent[0].pgn : SAMPLE);
 /* what the worlds may read and do; everything else stays in this file */
-window.RB = { isMe, toast, get HOMEUSER(){ return HOME.user; }, refresh(){ prevPieces = null; buildSquares(); renderAll(); if (S.tab === 'analysis') renderAnalysis(); }, S, store, OPENINGS, OP, PZ, XP, CLS, BAD, esc, pct, winPct, fmtScore, moveLabel, setTab, goPly, opGo, nextUp, getOpening, levelOf, streak, mastery, validLines, resultFor, current, compiled, loadPgnText, SAMPLE, fq, scopeTxt, get MY(){ return MY; } };
+window.RB = { isMe, toast, get HOMEUSER(){ return HOME.user; }, refresh(){ prevPieces = null; buildSquares(); renderAll(); if (S.tab === 'analysis') renderAnalysis(); }, S, store, OPENINGS, OP, PZ, XP, CLS, BAD, esc, pct, winPct, fmtScore, moveLabel, setTab, goPly, opGo, nextUp, getOpening, levelOf, streak, mastery, validLines, resultFor, current, compiled, loadPgnText, SAMPLE, fq, scopeTxt, get CB(){ return CB; }, get MY(){ return MY; } };
 window.World.start();
 if (FIRST) { $('hiSheet').hidden = false; $('hiUser').focus({ preventScroll: true }); }
 /*<blind_ui.js>*/
@@ -2495,7 +2553,7 @@ const wkDraw = () => { const e = $('wkLine'); if (e) e.outerHTML = wkLine(); };
 async function weekly(){
   const u = ALTS[0], now = Date.now(), had = store.get('profile', null), mine = WHO === 'home' || !!altName(MY.user);
   if (!window.RB_HOSTED || WK.busy || IM.busy || document.hidden || !mine || (had && had.MY && !altName(had.MY.user))) return;
-  if (now - store.get('alt_at', 0) < 7 * 864e5 || now - store.get('alt_try', 0) < 36e5) return;
+  if ((now - store.get('alt_at', 0) < 7 * 864e5 && !(had && !had.games)) || now - store.get('alt_try', 0) < 36e5) return;
   Object.assign(WK, { busy: true, stop: false, pct: 0 }); store.set('alt_try', now); wkDraw(); let e = null;
   try {
     await engReady; while (S.g && !S.g.done) await new Promise(r => setTimeout(r, 1000));
@@ -2503,13 +2561,13 @@ async function weekly(){
     const a = await (await get(`https://api.chess.com/pub/player/${u.toLowerCase()}/games/archives`)).json(); let txt = '';
     for (const url of (a.archives || []).slice(-6).filter(x => String(x).startsWith('https://api.chess.com/'))) txt += '\n\n' + await (await get(url + '/pgn')).text();
     const all = gamesOf(readPgn(txt), u), sig = all.length + '|' + Math.max(0, ...all.map(x => +x.end || 0));
-    if (all.length && !(had && store.get('alt_sig', '') === sig)) {
+    if (all.length && !(had && had.games && store.get('alt_sig', '') === sig)) {
       const c = countBy(all, x => x.tc), cls = had && c[had.MY.cls] ? had.MY.cls : c.rapid >= 30 ? 'rapid' : Object.keys(c).sort((x, y) => c[y] - c[x])[0];
       e = await new Promise((ok, no) => { const x = new Engine(() => ok(x)); if (x.fail) no(x.fail); setTimeout(() => no(new Error('engine')), 60000); });
-      const p = await buildProfile({ user: u, games: all, cls, openings: BASE.map(b => Object.assign({}, b.o, { lines: b.lines })), compileLine, Chess, analyze: (fen, depth, multipv) => e.analyze(fen, { depth, multipv }), onProgress: (k, x) => { const n = Math.round(k === 'read' ? 2 + x * 18 : 20 + x * 78); if (n !== WK.pct) { WK.pct = n; wkDraw(); } }, stopped: () => WK.stop, old: had && had.MY });
-      if (!p || WK.stop) return;
+      const p = await buildProfile({ user: u, games: all, cls, openings: BASE.map(b => Object.assign({}, b.o, { lines: b.lines })), compileLine, Chess, analyze: (fen, depth, multipv) => e.analyze(fen, { depth, multipv }), onProgress: (k, x) => { const n = Math.round(k === 'read' ? 2 + x * 18 : 20 + x * 78); if (n !== WK.pct) { WK.pct = n; wkDraw(); } }, stopped: () => WK.stop, also: HOME.games, old: had && had.MY });
+      if (!p || WK.stop) return; p.hosted = 1;
       store.set('profile', p); const kept = store.get('profile', null); if (!kept || kept.MY.scanned !== p.MY.scanned) throw new Error('not saved');
-      if (altName(MY.user) && !S.op) { PROFILE = p; MY = p.MY; applyPlayer(); if (S.tab === 'stats' && !IM.open) renderStats(); }
+      if (!S.op && boFamily()) { if (altName(MY.user)) { PROFILE = p; MY = p.MY; } applyPlayer(); if (S.tab === 'stats' && !IM.open) renderStats(); else if (S.tab === 'openings') renderOpenings(); }
       toast(`${u} is up to date.`);
     }
     store.set('alt_sig', sig); store.set('alt_at', Date.now());

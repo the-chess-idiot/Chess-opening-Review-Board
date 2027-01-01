@@ -65,7 +65,7 @@ export function openingOf(me, m) {
 }
 
 /* ---------- building the profile ---------- */
-export async function buildProfile({ user, games, cls, openings, compileLine, Chess, analyze, onProgress = () => {}, stopped = () => false, old = null }) {
+export async function buildProfile({ user, games, cls, openings, compileLine, Chess, analyze, onProgress = () => {}, stopped = () => false, old = null, also = null }) {
   const now = Math.floor(Date.now() / 1000);
   const P = { user, custom: true, asOf: new Date(now * 1000).toISOString().slice(0, 10), cls, ratings: {}, hist: [], fam: [], ops: {}, findings: [], trend: '', changes: [], freq: {}, tree: {} };
   const EX = {}, dyn = [];
@@ -111,8 +111,12 @@ export async function buildProfile({ user, games, cls, openings, compileLine, Ch
     }
   }
 
+  // the same player's other account: a mistake made once on each counts as a repeat
+  for (const s of also || []) { const [me, , , mv] = s.split('|'), m = (mv || '').split(' '), op = openingOf(me, m); let node = trees.get(op + '|' + me); for (let i = 0; node && i < m.length; i++) { if (i && (i % 2 === 0 ? 'w' : 'b') === me) { const f = fens.get(op + '|' + key4(node.fen)), v = f && f.moves.get(m[i]); if (v) v.x = (v.x || 0) + 1; } node = node.kids.get(m[i]); } }
+  const reps = v => v.n + (v.x || 0);
   // engine: your repeated moves only, most frequent positions first
   const todo = [...fens.values()].filter(f => [...f.moves.values()].some(v => v.n >= REPEAT)).sort((a, b) => b.n - a.n).slice(0, MAX_FENS);
+  if (also) { const in1 = new Set(todo); todo.push(...[...fens.values()].filter(f => !in1.has(f) && [...f.moves.values()].some(v => reps(v) >= REPEAT)).sort((a, b) => b.n - a.n).slice(0, 60)); }
   const EV = new Map(); const sanOf = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' }).san; } catch (e) { return null; } };
   const lossOf = async (f, v, r, depth) => { const s = f.me === 'w' ? 1 : -1; const hit = r.lines.find(l => l.pv[0] === v.uci); let after;
     if (hit) after = hit.score.v; else { const c = new Chess(f.fen); c.move(v.san); if (c.isGameOver()) return c.isCheckmate() ? 0 : Math.max(0, wp(s * r.lines[0].score.v) - 50); const q = await analyze(c.fen(), depth - 1, 1); if (!q || !q.lines[0]) return null; after = q.lines[0].score.v; }
@@ -121,7 +125,7 @@ export async function buildProfile({ user, games, cls, openings, compileLine, Ch
   await Promise.all(todo.map(async f => {
     if (stopped()) return; let r = await analyze(f.fen, 12, 3); if (stopped() || !r || !r.lines[0]) return;
     const rec = { best: r.lines[0].pv[0], pv: r.lines[0].pv, cp: r.lines[0].score.v, moves: {} };
-    for (const v of f.moves.values()) { if (v.n < REPEAT) continue; let loss = await lossOf(f, v, r, 12); if (loss == null) return;
+    for (const v of f.moves.values()) { if (reps(v) < REPEAT) continue; let loss = await lossOf(f, v, r, 12); if (loss == null) return;
       if (loss >= BAD - 2) { const r2 = await analyze(f.fen, 16, 3); if (!r2 || !r2.lines[0]) return; loss = await lossOf(f, v, r2, 16); if (loss == null) return; rec.best = r2.lines[0].pv[0]; rec.pv = r2.lines[0].pv; rec.cp = r2.lines[0].score.v; rec.gap = r2.lines[1] ? Math.abs(wp(rec.cp) - wp(r2.lines[1].score.v)) : 99; }
       rec.moves[v.san] = loss; }
     rec.san = sanOf(f.fen, rec.best); EV.set(f.op + '|' + key4(f.fen), rec); onProgress('engine', ++ev / todo.length);
@@ -138,11 +142,11 @@ export async function buildProfile({ user, games, cls, openings, compileLine, Ch
     const bad = []; for (const f of todo) { if (f.op !== op) continue; const e = EV.get(op + '|' + key4(f.fen)); if (!e || !e.san) continue; const before = wp((f.me === 'w' ? 1 : -1) * e.cp); if (before > 92 || before < 12) continue;
       for (const v of f.moves.values()) if (e.moves[v.san] >= BAD && v.uci !== e.best) bad.push({ f, v, e, loss: e.moves[v.san] }); }
     bad.sort((a, b) => b.v.n - a.v.n || b.loss - a.loss);
-    for (const { f, v, e, loss } of bad.slice(0, 8)) {
+    const own = bad.filter(b => b.v.n >= REPEAT).slice(0, 8); for (const { f, v, e, loss } of own.concat(bad.filter(b => b.v.n < REPEAT).slice(0, 8))) {
       const id = uid(`me-pz-${op}-${slug(f.path.slice(-3).join('-') + '-' + v.san)}`); const c = new Chess(f.fen); const tail = []; for (const u of e.pv.slice(0, 4)) { try { tail.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }).san); } catch (x) { break; } }
-      const seq = f.path.concat(tail); let pg = ''; seq.forEach((x, i) => { if (i % 2 === 0) pg += `${i / 2 + 1}. `; pg += x + (i === f.path.length - 1 ? ` {You played ${v.san} here in ${v.n} games. It gives away about ${Math.round(loss)}% of your winning chances. Find the better move.}` : i === f.path.length ? ' {The better move.}' : '') + ' '; });
+      const seq = f.path.concat(tail); let pg = ''; seq.forEach((x, i) => { if (i % 2 === 0) pg += `${i / 2 + 1}. `; pg += x + (i === f.path.length - 1 ? ` {You played ${v.san} here in ${v.n} game${v.n === 1 ? '' : 's'}. It gives away about ${Math.round(loss)}% of your winning chances. Find the better move.}` : i === f.path.length ? ' {The better move.}' : '') + ' '; });
       X.push({ id, group: 'From your games', kind: 'puzzle', puzzleAt: f.path.length, name: `Your repeat mistake: ${short(f.path, v.san)}`, as: f.me, src: [], mine: true, hint: `You usually play ${v.san} here. Look for something more forcing or more central.${e.gap < 5 ? " (Another move is nearly as good, but this drill wants the engine's first choice.)" : ''}`, summary: `${v.n} of your games. Find the move to play instead of ${v.san}.`, pgn: pg.trim() });
-      st.mistakes.push({ t: `${short(f.path, v.san)}? → ${e.san}`, n: v.n, loss: Math.round(loss), line: id });
+      if (v.n >= REPEAT) st.mistakes.push({ t: `${short(f.path, v.san)}? → ${e.san}`, n: v.n, loss: Math.round(loss), line: id });
     }
     // lines: your usual moves, one branch for each reply your opponents play often
     for (const me of ['w', 'b']) {
@@ -199,5 +203,5 @@ export async function buildProfile({ user, games, cls, openings, compileLine, Ch
     if (o && n) P.changes.push(`${cls[0].toUpperCase() + cls.slice(1)} rating ${n - o >= 0 ? '+' : ''}${n - o} since ${old.asOf} (now ${n}).`);
     const add = [...b].filter(t => !a.has(t)), gone = [...a].filter(t => !b.has(t)); if (add.length) P.changes.push(`New to drill: ${add.join('; ')}.`); if (gone.length) P.changes.push(`No longer repeating: ${gone.join('; ')}.`);
   }
-  return { v: 1, MY: P, EXTRA: EX, dyn };
+  return { v: 1, MY: P, EXTRA: EX, dyn, games: G.map(g => `${g.me}|${g.s}|${g.end}|${g.san.slice(0, MAXPLY).join(' ')}`) };
 }

@@ -54,6 +54,8 @@ for (const l of lines) {
   }
 }
 MY.freq = freq; MY.tree = tree;
+// the games themselves (moves only, no names), so the site can count this account and the player's other account together
+MY.games = rows.filter(r => r.tc === 'rapid' && r.m >= SINCE).map(r => { const c = new Chess(), san = []; for (const s of r.mv.slice(0, PLIES)) { try { san.push(c.move(s).san); } catch (e) { break; } } return `${r.me}|${r.s}|${r.end}|${san.join(' ')}`; });
 MY.freqInfo = { asOf: new Date(now * 1000).toISOString().slice(0, 10), games: Object.fromEntries(['english', 'scandi', 'd4d5'].map(op => [op, { w: games.filter(g => g.op === op && g.me === 'w').length, b: games.filter(g => g.op === op && g.me === 'b').length }])) };
 const src = fs.readFileSync('site/mydata.js', 'utf8'); const head = src.split('\n')[0].startsWith('//') ? src.split('\n')[0] + '\n' : '';
 fs.writeFileSync('site/mydata.js', `${head}export const MY = ${JSON.stringify(MY)};\nexport const EXTRA = ${JSON.stringify(EXTRA)};\n`);
